@@ -39,7 +39,7 @@ import org.jetbrains.compose.resources.stringResource
 fun TaskScreen(
     task: GameTask,
     activePlayerName: String,
-    partner1Name: String,
+    partner1Name: String?,
     partner2Name: String?,
     onDone: () -> Unit,
     onPass: () -> Unit,
@@ -119,12 +119,12 @@ fun TaskScreen(
     val formattedSafetyNote = task.safetyNote
         ?.replace(
             oldValue = "the receiving partner",
-            newValue = receiverName ?: partner1Name,
+            newValue = receiverName ?: (partner1Name ?: ""),
             ignoreCase = true
         )
         ?.replace(
             oldValue = "the receiver",
-            newValue = receiverName ?: partner1Name,
+            newValue = receiverName ?: (partner1Name ?: ""),
             ignoreCase = true
         )
         ?.let { note ->
@@ -175,14 +175,16 @@ fun TaskScreen(
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        Text(
-            text = "$partner1Name — ${
-                formatTaskRole(task.partner1Role)
-            }",
-            color = MaterialTheme.colorScheme.onBackground,
-            fontSize = 17.sp,
-            textAlign = TextAlign.Center
-        )
+        if (partner1Name != null) {
+            Text(
+                text = "$partner1Name — ${
+                    formatTaskRole(task.partner1Role)
+                }",
+                color = MaterialTheme.colorScheme.onBackground,
+                fontSize = 17.sp,
+                textAlign = TextAlign.Center
+            )
+        }
 
         if (partner2Name != null) {
             Spacer(modifier = Modifier.height(4.dp))
@@ -202,7 +204,7 @@ fun TaskScreen(
         Text(
             text = formatTaskText(
                 text = task.text,
-                partner1Name = partner1Name,
+                partner1Name = partner1Name ?: "",
                 partner2Name = partner2Name,
                 partner1Role = task.partner1Role,
                 partner2Role = task.partner2Role

@@ -28,6 +28,7 @@ import onlysex.shared.generated.resources.back
 import onlysex.shared.generated.resources.player_count_description
 import onlysex.shared.generated.resources.player_count_title
 import onlysex.shared.generated.resources.three_players
+import onlysex.shared.generated.resources.one_player
 import onlysex.shared.generated.resources.two_players
 import org.jetbrains.compose.resources.stringResource
 
@@ -66,6 +67,17 @@ fun PlayerCountScreen(
             fontSize = 17.sp,
             textAlign = TextAlign.Center
         )
+
+        PlayerCountButton(
+            text = stringResource(
+                Res.string.one_player
+            ),
+            onClick = {
+                onPlayerCountSelected(1)
+            }
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
 
         PlayerCountButton(
             text = stringResource(

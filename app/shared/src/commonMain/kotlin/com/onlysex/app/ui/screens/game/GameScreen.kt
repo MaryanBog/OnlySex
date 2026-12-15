@@ -219,7 +219,11 @@ fun GameScreen(
                 taskSelectionError = null
 
                 if (newLevel != session.intensityLevel) {
-                    pendingIntensityLevel = newLevel
+                    if (session.players.size == 1) {
+                        session = session.copy(intensityLevel = newLevel, currentTask = null, activePenalty = null)
+                    } else {
+                        pendingIntensityLevel = newLevel
+                    }
                 }
             },
             onRequestTask = {
@@ -271,9 +275,7 @@ fun GameScreen(
             activePlayerName = playerName(
                 selectedTask.activePlayerIndex
             ),
-            partner1Name = playerName(
-                selectedTask.partner1Index
-            ),
+            partner1Name = if (selectedTask.partner1Index >= 0) playerName(selectedTask.partner1Index) else null,
             partner2Name = selectedTask.partner2Index?.let { index ->
                 playerName(index)
             },
@@ -281,6 +283,10 @@ fun GameScreen(
                 finishTurn()
             },
             onPass = {
+                if (session.players.size == 1) {
+                    finishTurn()
+                    return@TaskScreen
+                }
                 val activePlayer =
                     session.players[
                         session.activePlayerIndex

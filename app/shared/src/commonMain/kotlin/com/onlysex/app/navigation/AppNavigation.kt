@@ -143,7 +143,7 @@ fun AppNavigation() {
             IntensityScreen(
                 onContinue = { level ->
                     selectedIntensityLevel = level
-                    currentScreen = AppScreen.PENALTY_SELECTION
+                    currentScreen = if (selectedPlayerCount == 1) AppScreen.SETUP_SUMMARY else AppScreen.PENALTY_SELECTION
                 },
                 onBack = {
                     currentScreen = AppScreen.TOY_SELECTION
@@ -175,7 +175,7 @@ fun AppNavigation() {
                     currentScreen = AppScreen.GAME
                 },
                 onBack = {
-                    currentScreen = AppScreen.PENALTY_SELECTION
+                    currentScreen = if (selectedPlayerCount == 1) AppScreen.INTENSITY else AppScreen.PENALTY_SELECTION
                 }
             )
         }

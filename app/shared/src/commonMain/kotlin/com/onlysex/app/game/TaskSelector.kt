@@ -83,6 +83,15 @@ object TaskSelector {
             }
             .shuffled()
 
+        if (task.participantCount == 1 && players.size == 1) {
+            return SelectedGameTask(
+                task = task,
+                activePlayerIndex = activePlayerIndex,
+                partner1Index = -1,
+                partner2Index = null
+            )
+        }
+
         if (task.participantCount == 2) {
             val partnerIndex = otherPlayerIndices.firstOrNull { index ->
                 task.partner1Gender.matches(

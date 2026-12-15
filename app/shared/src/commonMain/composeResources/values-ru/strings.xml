@@ -5,6 +5,7 @@
 
     <string name="player_count_title">СКОЛЬКО ИГРОКОВ?</string>
     <string name="player_count_description">Выберите, кто играет сегодня.</string>
+    <string name="one_player">1 ИГРОК (СОЛО)</string>
     <string name="two_players">2 ИГРОКА</string>
     <string name="three_players">3 ИГРОКА</string>
 
