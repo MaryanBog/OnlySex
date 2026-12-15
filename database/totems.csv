@@ -1,0 +1,9 @@
+﻿totem_id,name_male_en,name_female_en,name_neutral_en,description_en,name_male_ru,name_female_ru,name_neutral_ru,description_ru,image_asset,sort_order,enabled
+rabbit,Rabbit,Rabbit,Rabbit,"Energetic, playful and insatiable.",Кролик,Крольчиха,Кролик,"Энергичный, игривый и ненасытный.",totem_rabbit,1,1
+panther,Panther,Panther,Panther,"Sensual, confident and graceful.",Пантера,Пантера,Пантера,"Чувственная, уверенная и грациозная.",totem_panther,2,1
+wolf,Wolf,She-Wolf,Wolf,"Passionate, dominant and instinctive.",Волк,Волчица,Волк,"Страстный, доминирующий и инстинктивный.",totem_wolf,3,1
+fox,Fox,Vixen,Fox,"Cunning, seductive and unpredictable.",Лис,Лисица,Лиса,"Хитрый, соблазнительный и непредсказуемый.",totem_fox,4,1
+tiger,Tiger,Tigress,Tiger,"Wild, assertive and fearless.",Тигр,Тигрица,Тигр,"Дикий, напористый и бесстрашный.",totem_tiger,5,1
+snake,Serpent,Serpent,Serpent,"Flexible, tempting and mysterious.",Змея,Змея,Змея,"Гибкая, искушающая и загадочная.",totem_snake,6,1
+lion,Lion,Lioness,Lion,"Powerful, proud and commanding.",Лев,Львица,Лев,"Властный, гордый и требовательный.",totem_lion,7,1
+black_cat,Black Cat,Black Cat,Black Cat,"Playful, provocative and enigmatic.",Чёрная кошка,Чёрная кошка,Чёрная кошка,"Игривая, провокационная и загадочная.",totem_black_cat,8,1

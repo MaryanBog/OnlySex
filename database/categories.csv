@@ -1,0 +1,25 @@
+﻿category_id,name_en,content_type,description_en,name_ru,description_ru,enabled
+kissing,Kissing,both,"Kissing the lips, neck or body.",Поцелуи,"Поцелуи губ, шеи или тела.",1
+touching,Touching,both,Sensual or sexual touching without a more specific category.,Прикосновения,Чувственные или сексуальные прикосновения без более конкретной категории.,1
+undressing,Undressing,both,Removing clothing from oneself or another player.,Раздевание,Снятие одежды с себя или другого игрока.,1
+body_display,Body Display,both,"Nudity, provocative poses and watching without required physical contact.",Демонстрация тела,"Обнажение, провокационные позы и наблюдение без обязательного физического контакта.",1
+buttocks,Buttocks,both,"Touching, kissing or stimulating the buttocks.",Ягодицы,"Прикосновения, поцелуи или стимуляция ягодиц.",1
+inner_thighs,Inner Thighs,task,Touching or kissing the inner thighs.,Внутренняя сторона бёдер,Прикосновения или поцелуи внутренней стороны бёдер.,1
+clothed_genital_touch,Genital Touching Through Clothing,both,Stimulating the genitals through clothing.,Стимуляция гениталий через одежду,Стимуляция гениталий через одежду.,1
+hand_stimulation,Manual Genital Stimulation,both,Stimulating the genitals with hands.,Ручная стимуляция гениталий,Стимуляция гениталий руками.,1
+breast_chest,Breasts and Chest,task,"Touching, kissing or stimulating the chest, breasts or nipples.",Грудь и соски,"Прикосновения, поцелуи или стимуляция груди и сосков.",1
+erotic_massage,Erotic Massage,both,Sensual massage intended to produce sexual arousal.,Эротический массаж,"Чувственный массаж, предназначенный для сексуального возбуждения.",1
+grinding,Grinding,task,Sexual body movement and rubbing without penetration.,Трение телами,Сексуальные движения и трение телами без проникновения.,1
+teasing,Sexual Teasing,both,Building arousal through delayed or interrupted stimulation.,Сексуальное дразнение,Усиление возбуждения с помощью отложенной или прерываемой стимуляции.,1
+dirty_talk,Dirty Talk,both,"Explicit sexual words, descriptions or instructions.",Откровенные разговоры,"Откровенные сексуальные слова, описания или указания.",1
+control,Sexual Control,both,"Temporarily controlling a partner’s movement, touching or access.",Сексуальный контроль,"Временный контроль движений, прикосновений или возможностей партнёра.",1
+domination,Domination,both,"Consensual commanding, obedience and power exchange.",Доминирование,"Согласованные команды, подчинение и обмен властью.",1
+oral,Oral Sex,both,Stimulation of the genitals using the mouth or tongue.,Оральный секс,Стимуляция гениталий ртом или языком.,1
+vaginal,Vaginal Sex,both,"Vaginal penetration with a penis, fingers or a toy.",Вагинальный секс,"Вагинальное проникновение пенисом, пальцами или игрушкой.",1
+anal,Anal Play,both,"Anal touching, stimulation or penetration.",Анальные практики,"Анальные прикосновения, стимуляция или проникновение.",1
+toys,Sex Toys,both,Tasks or penalties requiring a sex toy.,Секс-игрушки,"Задания или наказания, для которых требуется секс-игрушка.",1
+bondage,Bondage,both,Consensual restraint or restriction of movement.,Связывание,Согласованная фиксация или ограничение движений.,1
+orgasm_control,Orgasm Control,both,"Delaying, denying, controlling or permitting orgasm.",Контроль оргазма,"Откладывание, запрещение, контроль или разрешение оргазма.",1
+group,Group Interaction,both,Simultaneous sexual interaction involving three players.,Групповое взаимодействие,Одновременное сексуальное взаимодействие трёх игроков.,1
+observation,Observation,task,One player watches sexual activity performed by the others.,Наблюдение,Один игрок наблюдает за сексуальными действиями других.,1
+penalty,Penalty,penalty,A preselected sexual consequence for refusing a random task.,Наказание,Заранее выбранное сексуальное последствие отказа от случайного задания.,1

@@ -24,4 +24,4 @@ photo_*.jpg
 *.apk
 *.aab
 app/androidApp/release/
-build/
+build/.onlysex-tools/
