@@ -5,7 +5,7 @@
 
     <string name="player_count_title">HOW MANY PLAYERS?</string>
     <string name="player_count_description">Choose who is playing tonight.</string>
-    <string name="one_player">1 PLAYER (SOLO)</string>
+    <string name="one_player">SOLO</string>
     <string name="two_players">2 PLAYERS</string>
     <string name="three_players">3 PLAYERS</string>
 

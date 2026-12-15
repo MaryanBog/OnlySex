@@ -42,6 +42,7 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ToySelectionScreen(
+    playerCount: Int = 2,
     onContinue: (Set<String>) -> Unit,
     onBack: () -> Unit
 ) {
@@ -97,7 +98,7 @@ fun ToySelectionScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
         } else {
-            toys.orEmpty().forEach { toy ->
+            toys.orEmpty().filter { playerCount > 1 || it.id != "strap_on" }.forEach { toy ->
                 ToyButton(
                     toy = toy,
                     selected = toy.id in selectedToyIds,

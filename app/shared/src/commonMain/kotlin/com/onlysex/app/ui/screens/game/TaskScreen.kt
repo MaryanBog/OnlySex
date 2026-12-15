@@ -164,9 +164,7 @@ fun TaskScreen(
         Spacer(modifier = Modifier.height(20.dp))
 
         Text(
-            text = "$activePlayerName — ${
-                formatTaskRole(task.activeRole)
-            }",
+            text = if (partner1Name == null) activePlayerName else "$activePlayerName — ${formatTaskRole(task.activeRole)}",
             color = MaterialTheme.colorScheme.primary,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,

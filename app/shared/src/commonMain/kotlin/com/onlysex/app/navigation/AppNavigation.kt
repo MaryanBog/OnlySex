@@ -129,6 +129,7 @@ fun AppNavigation() {
 
         AppScreen.TOY_SELECTION -> {
             ToySelectionScreen(
+                playerCount = selectedPlayerCount,
                 onContinue = { toyIds ->
                     selectedToyIds = toyIds
                     currentScreen = AppScreen.INTENSITY
