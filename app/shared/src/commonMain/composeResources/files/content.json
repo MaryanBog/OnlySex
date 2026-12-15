@@ -3774,7 +3774,7 @@
       ],
       "duration_seconds": 60,
       "orgasm_allowed": false,
-      "text_en": "Wear a blindfold and let your partner explore your permitted body areas with their hands and lips.",
+      "text_en": "Wear a blindfold and let your partner explore your chest, thighs and buttocks with their hands and lips.",
       "text_ru": "Наденьте повязку на глаза и позвольте партнёру исследовать разрешённые части вашего тела руками и губами.",
       "safety_note": "The blindfold must be removable immediately.",
       "safety_note_ru": "Повязку должно быть возможно немедленно снять.",
@@ -4004,7 +4004,7 @@
       "text_ru": "По очереди стимулируйте друг друга рукой или ртом. Партнёр решает, разрешить ли разрядку.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L2_2P_031",
@@ -4550,7 +4550,7 @@
       "toy_ids": null,
       "duration_seconds": 75,
       "orgasm_allowed": false,
-      "text_en": "Let both partners stimulate you with their hands, with each partner responsible for a different permitted area.",
+      "text_en": "Let both partners stimulate you with their hands, with each partner responsible for a different chest, thighs or buttocks.",
       "text_ru": "Позвольте обоим партнёрам стимулировать вас руками, поручив каждому отдельную разрешённую часть тела.",
       "safety_note": null,
       "safety_note_ru": null,
@@ -4822,7 +4822,7 @@
       ],
       "duration_seconds": 60,
       "orgasm_allowed": false,
-      "text_en": "Blindfold one partner and tease their body while the observing partner silently points to the next permitted area.",
+      "text_en": "Blindfold one partner and tease their body while the observing partner silently points to the next chest, thighs or buttocks.",
       "text_ru": "Завяжите одному партнёру глаза и дразните его тело, пока наблюдающий партнёр молча указывает следующую разрешённую часть тела.",
       "safety_note": "Agree on permitted areas and a nonverbal stop signal first.",
       "safety_note_ru": "Сначала согласуйте разрешённые части тела и невербальный сигнал остановки.",
@@ -5078,7 +5078,7 @@
       "text_ru": "Выберите одного игрока, которого будут стимулировать оба партнёра. Перед сменой ролей получатель решает, разрешить ли разрядку.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L2_3P_031",
@@ -5499,7 +5499,7 @@
       "duration_seconds": 90,
       "orgasm_allowed": true,
       "text_en": "Bring yourself right to the edge twice, pausing briefly each time, then finish on the third wave.",
-      "text_ru": "Дважды доведите себя до самого края с короткой паузой, а на третьей волне разрешите себе кончить.",
+      "text_ru": "Дважды доведите себя до самого края с короткой паузой, а на третьей волне доведите себя рукой до оргазма.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -6706,7 +6706,7 @@
       "text_ru": "По очереди контролируйте возбуждение друг друга. После двух запрещённых оргазмов контролирующий игрок решает, разрешить ли разрядку.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L3_2P_031",
@@ -6966,8 +6966,8 @@
       "toy_ids": null,
       "duration_seconds": 90,
       "orgasm_allowed": true,
-      "text_en": "Tell your partner to stop each time you get close; on the third wave, give permission to finish.",
-      "text_ru": "Говорите партнёру «стоп» каждый раз на пике; на третьей волне разрешите довести вас до финала.",
+      "text_en": "Tell your partner to stop each time you get close; on the third wave, let your partner bring you to orgasm with their hand or mouth.",
+      "text_ru": "Говорите партнёру «стоп» каждый раз на пике; на третьей волне позвольте партнёру довести вас рукой или ртом до оргазма.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -7708,7 +7708,7 @@
       "text_ru": "Позвольте обоим партнёрам поочерёдно стимулировать вас. После трёх пауз решите, разрешить ли разрядку.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L3_3P_028",
@@ -9230,7 +9230,7 @@
       "text_ru": "Держите руки за спиной и не используйте их, пока партнёр стимулирует вас любым выбранным способом.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L4_2P_023",
@@ -10122,7 +10122,7 @@
       "text_ru": "Подчинитесь обоим партнёрам, пока они контролируют вашу позу, стимуляцию и разрешение кончить.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L4_3P_015",
@@ -10526,8 +10526,8 @@
       "toy_ids": null,
       "duration_seconds": 150,
       "orgasm_allowed": true,
-      "text_en": "Kneel between both partners and obey every sexual command they give until they let you climax.",
-      "text_ru": "Встаньте на колени между обоими партнёрами и выполняйте каждую их команду, пока не разрешат кончить.",
+      "text_en": "Kneel between both partners and obey every sexual command they give until they bring you to orgasm with their hands and mouth.",
+      "text_ru": "Встаньте на колени между обоими партнёрами и выполняйте каждую их команду, пока не доведут вас рукой и ртом до оргазма.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -10724,7 +10724,7 @@
       "toy_ids": null,
       "duration_seconds": 150,
       "orgasm_allowed": true,
-      "text_en": "Keep both partners on the edge simultaneously with hands and mouth before allowing both to climax.",
+      "text_en": "Keep both partners on the edge simultaneously with hands and mouth before bringing both partners to orgasm with your hands and mouth.",
       "text_ru": "Удерживайте обоих партнёров на грани одновременно руками и ртом, прежде чем разрешить обоим кончить.",
       "safety_note": null,
       "safety_note_ru": null,
@@ -11280,7 +11280,7 @@
       "text_ru": "Отпусти себя полностью — не сдерживая ни звука, ни дыхания, ни движений бёдер — до самого мощного оргазма.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L5_1P_024",
@@ -11416,7 +11416,7 @@
       "text_ru": "Держи медленный, глубокий темп 30 секунд, а затем перейди на максимальную скорость до самого оргазма.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L5_1P_030",
@@ -11438,7 +11438,7 @@
       "text_ru": "Сочетай любимую позу, самое глубокое давление и самый быстрый ритм без сдерживаний до финала.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L5_2P_001",
@@ -12165,7 +12165,7 @@
       "text_ru": "Полностью подчинитесь властным командам, позам и жёсткой стимуляции партнёра, пока он не разрешит финал.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L5_2P_033",
@@ -12473,7 +12473,7 @@
       "text_ru": "Марафон на максимуме: сочетайте глубокий вагинальный секс, оральные перерывы и ручную стимуляцию до полного истощения.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L5_2P_047",
@@ -12517,7 +12517,7 @@
       "text_ru": "Доведите друг друга до оргазма дважды любым сочетанием рта, рук и поз без каких-либо сдерживаний.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L5_3P_001",
@@ -12813,7 +12813,7 @@
       "text_ru": "Проведите обоих партнёров через последовательность согласованных сексуальных действий и решайте, когда им разрешено кончить.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L5_3P_014",
@@ -13308,7 +13308,7 @@
       "text_ru": "Никаких тормозов в рамках согласия: все трое непрерывно стимулируют друг друга на максимуме до оргазма каждого.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     },
     {
       "task_id": "L5_3P_036",
@@ -13462,7 +13462,7 @@
       "text_ru": "Марафон втроём на максимуме: по очереди жёстко доминируйте над обоими партнёрами до полного удовлетворения всех троих.",
       "safety_note": null,
       "safety_note_ru": null,
-      "enabled": true
+      "enabled": false
     }
   ],
   "penalties": [
