@@ -24,7 +24,7 @@ object PenaltySelector {
         val activePlayer = players[activePlayerIndex]
 
         val compatiblePenalties = penalties.filter { penalty ->
-            penalty.mode == players.size &&
+            (penalty.mode == players.size || (players.size == 3 && penalty.mode == 2 && penalty.recipientCount == 1)) &&
                     penalty.intensityLevel <= intensityLevel &&
                     penalty.activeGender.matches(activePlayer.gender) &&
                     penalty.toyIds.all { toyId ->
