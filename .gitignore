@@ -23,5 +23,5 @@ OnlySex-testers.csv
 photo_*.jpg
 *.apk
 *.aab
-app/androidApp/release/
+androidApp/release/
 build/.onlysex-tools/
