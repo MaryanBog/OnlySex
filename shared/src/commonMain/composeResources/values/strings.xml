@@ -1,100 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_tagline">No questions. No truth.\nOnly action.</string>
-    <string name="start_game">START GAME</string>
+    <string name="onlysex_welcome_tagline">No questions. No truth.\nOnly action.</string>
+    <string name="onlysex_start_game">START GAME</string>
 
-    <string name="player_count_title">HOW MANY PLAYERS?</string>
-    <string name="player_count_description">Choose who is playing tonight.</string>
-    <string name="one_player">SOLO</string>
-    <string name="two_players">2 PLAYERS</string>
-    <string name="three_players">3 PLAYERS</string>
+    <string name="onlysex_player_count_title">HOW MANY PLAYERS?</string>
+    <string name="onlysex_player_count_description">Choose who is playing tonight.</string>
+    <string name="onlysex_one_player">SOLO</string>
+    <string name="onlysex_two_players">2 PLAYERS</string>
+    <string name="onlysex_three_players">3 PLAYERS</string>
 
-    <string name="player_setup_title">CHOOSE EACH PLAYER</string>
-    <string name="player_setup_description">Select the gender used to match game roles.</string>
-    <string name="player_number">PLAYER %1$d</string>
-    <string name="gender_male">MALE</string>
-    <string name="gender_female">FEMALE</string>
-    <string name="gender_non_binary">NON-BINARY</string>
+    <string name="onlysex_player_setup_title">CHOOSE EACH PLAYER</string>
+    <string name="onlysex_player_setup_description">Select the gender used to match game roles.</string>
+    <string name="onlysex_player_number">PLAYER %1$d</string>
+    <string name="common_gender_male">MALE</string>
+    <string name="common_gender_female">FEMALE</string>
+    <string name="common_gender_non_binary">NON-BINARY</string>
 
-    <string name="totem_selection_title">CHOOSE YOUR TOTEM</string>
-    <string name="totem_selection_description">Each player must choose a different animal.</string>
-    <string name="next_player">NEXT PLAYER</string>
-    <string name="toy_selection_title">WHAT DO YOU HAVE?</string>
-    <string name="toy_selection_description">Select available toys. You can continue without choosing any.</string>
-    <string name="continue_button">CONTINUE</string>
-    <string name="back">BACK</string>
+    <string name="onlysex_totem_selection_title">CHOOSE YOUR TOTEM</string>
+    <string name="onlysex_totem_selection_description">Each player must choose a different animal.</string>
+    <string name="onlysex_next_player">NEXT PLAYER</string>
+    <string name="onlysex_toy_selection_title">WHAT DO YOU HAVE?</string>
+    <string name="onlysex_toy_selection_description">Select available toys. You can continue without choosing any.</string>
+    <string name="common_continue_button">CONTINUE</string>
+    <string name="common_back">BACK</string>
 
-    <string name="intensity_title">CHOOSE YOUR LEVEL</string>
-    <string name="intensity_description">You can change the level between turns.</string>
-    <string name="intensity_level">LEVEL %1$d</string>
+    <string name="onlysex_intensity_title">CHOOSE YOUR LEVEL</string>
+    <string name="onlysex_intensity_description">You can change the level between turns.</string>
+    <string name="onlysex_intensity_level">LEVEL %1$d</string>
 
-    <string name="intensity_1_name">SEXUAL WARM-UP</string>
-    <string name="intensity_1_description">Undressing, explicit touching and intense stimulation.</string>
+    <string name="onlysex_intensity_1_name">SEXUAL WARM-UP</string>
+    <string name="onlysex_intensity_1_description">Undressing, explicit touching and intense stimulation.</string>
 
-    <string name="intensity_2_name">EXPLICIT PLEASURE</string>
-    <string name="intensity_2_description">Direct genital stimulation, oral play and sex toys.</string>
+    <string name="onlysex_intensity_2_name">EXPLICIT PLEASURE</string>
+    <string name="onlysex_intensity_2_description">Direct genital stimulation, oral play and sex toys.</string>
 
-    <string name="intensity_3_name">FULL SEX</string>
-    <string name="intensity_3_description">Sexual positions, penetration and orgasm control.</string>
+    <string name="onlysex_intensity_3_name">FULL SEX</string>
+    <string name="onlysex_intensity_3_description">Sexual positions, penetration and orgasm control.</string>
 
-    <string name="intensity_4_name">HARD EXPERIMENTS</string>
-    <string name="intensity_4_description">Anal play, bondage, domination and controlled pain.</string>
+    <string name="onlysex_intensity_4_name">HARD EXPERIMENTS</string>
+    <string name="onlysex_intensity_4_description">Anal play, bondage, domination and controlled pain.</string>
 
-    <string name="intensity_5_name">MAXIMUM INTENSITY</string>
-    <string name="intensity_5_description">The most explicit and intense scenarios in the game.</string>
+    <string name="onlysex_intensity_5_name">MAXIMUM INTENSITY</string>
+    <string name="onlysex_intensity_5_description">The most explicit and intense scenarios in the game.</string>
 
-    <string name="penalty_selection_title">CHOOSE YOUR PENALTY</string>
-    <string name="penalty_selection_description">Choose what you will do if you press PASS.</string>
-    <string name="no_compatible_penalties">No compatible penalties were found.</string>
-    <string name="confirm_and_pass_phone">CONFIRM AND PASS PHONE</string>
-    <string name="duration_seconds">%1$d seconds</string>
-    <string name="database_error">DATABASE ERROR</string>
-    <string name="unable_to_load_penalties">Unable to load penalties.</string>
+    <string name="onlysex_penalty_selection_title">CHOOSE YOUR PENALTY</string>
+    <string name="onlysex_penalty_selection_description">Choose what you will do if you press PASS.</string>
+    <string name="onlysex_no_compatible_penalties">No compatible penalties were found.</string>
+    <string name="onlysex_confirm_and_pass_phone">CONFIRM AND PASS PHONE</string>
+    <string name="common_duration_seconds">%1$d seconds</string>
+    <string name="common_database_error">DATABASE ERROR</string>
+    <string name="onlysex_unable_to_load_penalties">Unable to load penalties.</string>
 
-    <string name="summary_title">READY TO PLAY</string>
-    <string name="summary_description">Check the game setup before starting.</string>
-    <string name="summary_intensity">INTENSITY</string>
-    <string name="summary_level">Level %1$d</string>
-    <string name="summary_available_toys">AVAILABLE TOYS</string>
-    <string name="summary_no_toys">None selected</string>
-    <string name="summary_no_totem">No totem</string>
-    <string name="summary_penalty_private">Penalty selected privately</string>
+    <string name="onlysex_summary_title">READY TO PLAY</string>
+    <string name="onlysex_summary_description">Check the game setup before starting.</string>
+    <string name="onlysex_summary_intensity">INTENSITY</string>
+    <string name="onlysex_summary_level">Level %1$d</string>
+    <string name="onlysex_summary_available_toys">AVAILABLE TOYS</string>
+    <string name="onlysex_summary_no_toys">None selected</string>
+    <string name="onlysex_summary_no_totem">No totem</string>
+    <string name="onlysex_summary_penalty_private">Penalty selected privately</string>
 
-    <string name="turn_title">YOUR TURN</string>
-    <string name="turn_intensity_level">INTENSITY LEVEL</string>
-    <string name="turn_shake_instruction">Shake the phone to reveal your task</string>
-    <string name="get_task">GET TASK</string>
+    <string name="onlysex_turn_title">YOUR TURN</string>
+    <string name="onlysex_turn_intensity_level">INTENSITY LEVEL</string>
+    <string name="onlysex_turn_shake_instruction">Shake the phone to reveal your task</string>
+    <string name="onlysex_get_task">GET TASK</string>
 
-    <string name="task_start">START</string>
-    <string name="task_time_is_up">TIME IS UP</string>
-    <string name="task_done">DONE</string>
-    <string name="task_wait">WAIT</string>
-    <string name="task_pass">PASS</string>
-    <string name="task_stop">STOP</string>
+    <string name="onlysex_task_start">START</string>
+    <string name="onlysex_task_time_is_up">TIME IS UP</string>
+    <string name="onlysex_task_done">DONE</string>
+    <string name="onlysex_task_wait">WAIT</string>
+    <string name="onlysex_task_pass">PASS</string>
+    <string name="onlysex_task_stop">STOP</string>
 
-    <string name="role_participant">PARTICIPANT</string>
-    <string name="role_performer">PERFORMER</string>
-    <string name="role_receiver">RECEIVER</string>
-    <string name="role_observer">OBSERVER</string>
-    <string name="role_takes_turns">TAKES TURNS</string>
+    <string name="onlysex_role_participant">PARTICIPANT</string>
+    <string name="onlysex_role_performer">PERFORMER</string>
+    <string name="onlysex_role_receiver">RECEIVER</string>
+    <string name="onlysex_role_observer">OBSERVER</string>
+    <string name="onlysex_role_takes_turns">TAKES TURNS</string>
 
-    <string name="active_penalty_title">PENALTY</string>
-    <string name="active_player_role">ACTIVE PLAYER</string>
-    <string name="penalty_partner_role">PARTNER</string>
-    <string name="two_player_names">%1$s and %2$s</string>
+    <string name="onlysex_active_penalty_title">PENALTY</string>
+    <string name="onlysex_active_player_role">ACTIVE PLAYER</string>
+    <string name="onlysex_penalty_partner_role">PARTNER</string>
+    <string name="onlysex_two_player_names">%1$s and %2$s</string>
 
-    <string name="stop_dialog_title">Stop the game?</string>
-    <string name="stop_dialog_description">The current game session will end.</string>
-    <string name="stop_game">STOP GAME</string>
-    <string name="continue_game">CONTINUE</string>
+    <string name="onlysex_stop_dialog_title">Stop the game?</string>
+    <string name="onlysex_stop_dialog_description">The current game session will end.</string>
+    <string name="onlysex_stop_game">STOP GAME</string>
+    <string name="onlysex_continue_game">CONTINUE</string>
 
-    <string name="game_over_title">GAME OVER</string>
-    <string name="game_over_message">Tonight isn\'t the night — board games are still an option 😏</string>
-    <string name="end_session">END SESSION</string>
+    <string name="onlysex_game_over_title">GAME OVER</string>
+    <string name="onlysex_game_over_message">Tonight isn\'t the night — board games are still an option 😏</string>
+    <string name="onlysex_end_session">END SESSION</string>
 
-    <string name="loading_game">Loading game...</string>
-    <string name="no_compatible_task">NO COMPATIBLE TASK FOUND</string>
-    <string name="no_compatible_task_hint">Try another level or change the available toys.</string>
+    <string name="common_loading_game">Loading game...</string>
+    <string name="onlysex_no_compatible_task">NO COMPATIBLE TASK FOUND</string>
+    <string name="onlysex_no_compatible_task_hint">Try another level or change the available toys.</string>
 
     <!-- Hub / Table -->
     <string name="hub_subtitle">Choose an experience on the table</string>
@@ -152,4 +152,16 @@
     <string name="desires_back_single">Back to single card</string>
     <string name="desires_view_all">View all matches (%1$d)</string>
     <string name="desires_play_again">Play Again</string>
+    <string name="desires_category_romance_tag">Massage, kisses &amp; touch</string>
+    <string name="desires_category_oral_tag">Oral play, edging &amp; 69</string>
+    <string name="desires_category_domination_tag">Authority, orders &amp; control</string>
+    <string name="desires_category_bondage_tag">Restraints, blindfold &amp; toys</string>
+    <string name="desires_category_bold_tag">Anal, mirror &amp; bold places</string>
+    <string name="desires_category_roleplay_tag">Scenarios, filming &amp; dirty talk</string>
+    <string name="desires_category_romance_title">Romance &amp; Massage</string>
+    <string name="desires_category_oral_title">Oral &amp; Teasing</string>
+    <string name="desires_category_domination_title">Domination &amp; Control</string>
+    <string name="desires_category_bondage_title">Bondage &amp; Toys</string>
+    <string name="desires_category_bold_title">Bold &amp; Anal Play</string>
+    <string name="desires_category_roleplay_title">Roleplay &amp; Dirty Talk</string>
 </resources>

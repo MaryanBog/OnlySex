@@ -1,6 +1,10 @@
 import csv, json, os, sys
 
-OUT_PATH = "app/shared/src/commonMain/composeResources/files/content.json"
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATABASE_DIR = PROJECT_ROOT / "database"
+OUT_PATH = PROJECT_ROOT / "shared/src/commonMain/composeResources/files/content.json"
 
 def init_csv():
     with open(OUT_PATH, encoding="utf-8") as f:
@@ -16,7 +20,7 @@ def init_csv():
             t["name_male_ru"], t["name_female_ru"], t["name_neutral_ru"], t["description_ru"] = fixes[t["totem_id"]]
     for sec in ["tasks", "penalties", "totems", "toys", "categories"]:
         rows = data[sec]
-        with open(f"database/{sec}.csv", "w", newline="", encoding="utf-8-sig") as f:
+        with open(DATABASE_DIR / f"{sec}.csv", "w", newline="", encoding="utf-8-sig") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
             w.writeheader()
             for r in rows:
@@ -30,7 +34,7 @@ def init_csv():
     print("CSV экспортированы в database/")
 
 def read_csv(name):
-    with open(f"database/{name}.csv", encoding="utf-8-sig") as f:
+    with open(DATABASE_DIR / f"{name}.csv", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 
 to_int = lambda v: int(v) if v != "" else None

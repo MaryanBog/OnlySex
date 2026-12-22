@@ -1,23 +1,23 @@
 package com.onlysex.app.navigation
 
 import androidx.compose.runtime.*
-import com.onlysex.app.localization.AppLanguage
-import com.onlysex.app.localization.LocalAppLanguage
-import com.onlysex.app.localization.LocalAppLocale
-import com.onlysex.app.localization.customAppLocale
-import com.onlysex.app.model.Player
-import com.onlysex.app.ui.screens.desires.DesiresScreen
-import com.onlysex.app.ui.screens.game.GameOverScreen
-import com.onlysex.app.ui.screens.game.GameScreen
-import com.onlysex.app.ui.screens.hub.HubScreen
-import com.onlysex.app.ui.screens.intensity.IntensityScreen
-import com.onlysex.app.ui.screens.penalty.PenaltySelectionScreen
-import com.onlysex.app.ui.screens.playercount.PlayerCountScreen
-import com.onlysex.app.ui.screens.players.PlayerSetupScreen
-import com.onlysex.app.ui.screens.summary.SetupSummaryScreen
-import com.onlysex.app.ui.screens.totems.TotemSelectionScreen
-import com.onlysex.app.ui.screens.toys.ToySelectionScreen
-import com.onlysex.app.ui.screens.welcome.WelcomeScreen
+import com.onlysex.app.core.localization.AppLanguage
+import com.onlysex.app.core.localization.LocalAppLanguage
+import com.onlysex.app.core.localization.LocalAppLocale
+import com.onlysex.app.core.localization.customAppLocale
+import com.onlysex.app.games.onlysex.model.Player
+import com.onlysex.app.games.secretdesires.ui.DesiresScreen
+import com.onlysex.app.games.onlysex.ui.game.GameOverScreen
+import com.onlysex.app.games.onlysex.ui.game.GameScreen
+import com.onlysex.app.hub.HubScreen
+import com.onlysex.app.games.onlysex.ui.intensity.IntensityScreen
+import com.onlysex.app.games.onlysex.ui.penalty.PenaltySelectionScreen
+import com.onlysex.app.games.onlysex.ui.playercount.PlayerCountScreen
+import com.onlysex.app.games.onlysex.ui.players.PlayerSetupScreen
+import com.onlysex.app.games.onlysex.ui.summary.SetupSummaryScreen
+import com.onlysex.app.games.onlysex.ui.totems.TotemSelectionScreen
+import com.onlysex.app.games.onlysex.ui.toys.ToySelectionScreen
+import com.onlysex.app.games.onlysex.ui.welcome.WelcomeScreen
 
 private enum class AppScreen {
     HUB,
@@ -61,7 +61,7 @@ fun AppNavigation() {
                     selectedLanguage = selectedLanguage,
                     onLanguageChange = { language -> customAppLocale = language.code },
                     onOpenGame = { currentScreen = AppScreen.WELCOME },
-                    onOpenKamaSutra = { currentScreen = AppScreen.DESIRES }
+                    onOpenSecretDesires = { currentScreen = AppScreen.DESIRES }
                 )
             }
 

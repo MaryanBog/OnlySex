@@ -7,9 +7,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.onlysex.app.localization.AppEnvironment
+import com.onlysex.app.core.localization.AppEnvironment
 import com.onlysex.app.navigation.AppNavigation
-import com.onlysex.app.ui.theme.OnlySexTheme
+import com.onlysex.app.core.theme.OnlySexTheme
 
 @Composable
 fun App() {

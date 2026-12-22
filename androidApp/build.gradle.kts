@@ -11,7 +11,6 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.compose.uiToolingPreview)
     implementation(libs.compose.foundation)
-    implementation(libs.ktor.client.okhttp)
 }
 
 android {

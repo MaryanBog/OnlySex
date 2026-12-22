@@ -7,7 +7,7 @@ from openpyxl import load_workbook
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 SOURCE_FILE = (
-    PROJECT_ROOT.parent
+    PROJECT_ROOT
     / "OnlySex-Content-Database.xlsx"
 )
 

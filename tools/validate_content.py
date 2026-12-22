@@ -3,7 +3,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-CONTENT_FILE = Path(
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+CONTENT_FILE = PROJECT_ROOT / Path(
     "shared/src/commonMain/composeResources/files/content.json"
 )
 

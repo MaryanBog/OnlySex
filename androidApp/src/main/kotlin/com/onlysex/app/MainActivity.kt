@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.onlysex.app.alert.initializeTimerAlert
+import com.onlysex.app.core.alert.initializeTimerAlert
 
 class MainActivity : ComponentActivity() {
 

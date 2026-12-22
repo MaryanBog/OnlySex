@@ -1,14 +1,14 @@
 package com.onlysex.app
 
-import com.onlysex.app.data.dto.ContentDatabaseDto
-import com.onlysex.app.game.PenaltySelector
-import com.onlysex.app.game.TaskSelector
-import com.onlysex.app.game.TurnManager
-import com.onlysex.app.model.GameTask
-import com.onlysex.app.model.Gender
-import com.onlysex.app.model.Penalty
-import com.onlysex.app.model.Player
-import com.onlysex.app.ui.screens.game.formatTaskText
+import com.onlysex.app.games.onlysex.data.dto.ContentDatabaseDto
+import com.onlysex.app.games.onlysex.engine.PenaltySelector
+import com.onlysex.app.games.onlysex.engine.TaskSelector
+import com.onlysex.app.games.onlysex.engine.TurnManager
+import com.onlysex.app.games.onlysex.model.GameTask
+import com.onlysex.app.core.model.Gender
+import com.onlysex.app.games.onlysex.model.Penalty
+import com.onlysex.app.games.onlysex.model.Player
+import com.onlysex.app.games.onlysex.ui.game.formatTaskText
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
