@@ -3,6 +3,8 @@ package com.onlysex.app.hub
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -39,7 +41,8 @@ fun HubScreen(
     selectedLanguage: AppLanguage,
     onLanguageChange: (AppLanguage) -> Unit,
     onOpenGame: () -> Unit,
-    onOpenSecretDesires: () -> Unit
+    onOpenSecretDesires: () -> Unit,
+    onOpenEdgingDuel: () -> Unit
 ) {
     BoxWithConstraints(
         modifier = Modifier
@@ -55,6 +58,8 @@ fun HubScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .safeDrawingPadding()
+            .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = if (isLandscape) 8.dp else 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(if (isLandscape) 10.dp else 16.dp)
@@ -102,34 +107,79 @@ fun HubScreen(
 
             val cardHeight = if (isLandscape) 235.dp else 255.dp
 
-            Row(
-                modifier = Modifier
-                    .widthIn(max = if (isLandscape) 420.dp else 380.dp)
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)
-            ) {
-                TableArtCard(
-                    title = "OnlySex",
-                    subtitle = stringResource(Res.string.hub_onlysex_subtitle),
-                    buttonText = stringResource(Res.string.hub_play),
-                    imageRes = Res.drawable.card_onlysex,
-                    borderColor = Color(0xFFFF3D7F),
-                    onClick = onOpenGame,
+            if (isLandscape) {
+                Row(
                     modifier = Modifier
-                        .weight(1f)
-                        .height(cardHeight)
-                )
+                        .widthIn(max = 640.dp)
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)
+                ) {
+                    TableArtCard(
+                        title = "OnlySex",
+                        subtitle = stringResource(Res.string.hub_onlysex_subtitle),
+                        buttonText = stringResource(Res.string.hub_play),
+                        imageRes = Res.drawable.card_onlysex,
+                        borderColor = Color(0xFFFF3D7F),
+                        onClick = onOpenGame,
+                        modifier = Modifier.weight(1f).height(cardHeight)
+                    )
+
+                    TableArtCard(
+                        title = stringResource(Res.string.hub_desires_title),
+                        subtitle = stringResource(Res.string.hub_desires_subtitle),
+                        buttonText = stringResource(Res.string.hub_open),
+                        imageRes = Res.drawable.card_secret_desires,
+                        borderColor = Color(0xFF38BDF8),
+                        onClick = onOpenSecretDesires,
+                        modifier = Modifier.weight(1f).height(cardHeight)
+                    )
+
+                    TableArtCard(
+                        title = "Edging Duel",
+                        subtitle = stringResource(Res.string.duel_subtitle),
+                        buttonText = stringResource(Res.string.hub_open),
+                        imageRes = Res.drawable.card_edging_duel,
+                        borderColor = Color(0xFFF59E0B),
+                        onClick = onOpenEdgingDuel,
+                        modifier = Modifier.weight(1f).height(cardHeight)
+                    )
+                }
+            } else {
+                Row(
+                    modifier = Modifier
+                        .widthIn(max = 380.dp)
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)
+                ) {
+                    TableArtCard(
+                        title = "OnlySex",
+                        subtitle = stringResource(Res.string.hub_onlysex_subtitle),
+                        buttonText = stringResource(Res.string.hub_play),
+                        imageRes = Res.drawable.card_onlysex,
+                        borderColor = Color(0xFFFF3D7F),
+                        onClick = onOpenGame,
+                        modifier = Modifier.weight(1f).height(cardHeight)
+                    )
+
+                    TableArtCard(
+                        title = stringResource(Res.string.hub_desires_title),
+                        subtitle = stringResource(Res.string.hub_desires_subtitle),
+                        buttonText = stringResource(Res.string.hub_open),
+                        imageRes = Res.drawable.card_secret_desires,
+                        borderColor = Color(0xFF38BDF8),
+                        onClick = onOpenSecretDesires,
+                        modifier = Modifier.weight(1f).height(cardHeight)
+                    )
+                }
 
                 TableArtCard(
-                    title = stringResource(Res.string.hub_desires_title),
-                    subtitle = stringResource(Res.string.hub_desires_subtitle),
+                    title = "Edging Duel",
+                    subtitle = stringResource(Res.string.duel_subtitle),
                     buttonText = stringResource(Res.string.hub_open),
-                    imageRes = Res.drawable.card_secret_desires,
-                    borderColor = Color(0xFF38BDF8),
-                    onClick = onOpenSecretDesires,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(cardHeight)
+                    imageRes = Res.drawable.card_edging_duel,
+                    borderColor = Color(0xFFF59E0B),
+                    onClick = onOpenEdgingDuel,
+                    modifier = Modifier.widthIn(max = 184.dp).fillMaxWidth().height(cardHeight)
                 )
             }
         }

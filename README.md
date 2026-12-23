@@ -7,7 +7,7 @@ A private, 100% offline intimate game hub ("The Table") for consenting adults, b
 ---
 
 ## 1. Core Architecture & Design Rules
-* **1.1 Unified Offline Hub (`HubScreen`):** A dark tabletop screen (`#12090F`) with a hexagonal grid background, quick 1-tap `EN` / `RU` language toggle, and illustrated vertical cards (`card_onlysex.webp`, `card_secret_desires.webp`, plus upcoming mode artworks) that adapt to both portrait and landscape orientations.
+* **1.1 Unified Offline Hub (`HubScreen`):** A dark tabletop screen (`#12090F`) with a hexagonal grid background, quick 1-tap `EN` / `RU` language toggle, and illustrated vertical cards (`card_onlysex.webp`, `card_secret_desires.webp`, the Edging Duel artwork, plus upcoming mode artworks) that adapt to both portrait and landscape orientations.
 * **1.2 Independent Experiences:** All modes share the dark theme, bundled typography (`OnlySexTheme` with `app_regular.ttf`, `app_semibold.ttf`, `app_bold.ttf`), and localized strings (`values/strings.xml` + `values-ru/strings.xml`), while keeping their gameplay mechanics completely separate.
 * **1.3 Privacy First:** Zero cloud storage, zero analytics, and instant session wipe.
 
@@ -40,14 +40,38 @@ A pass-and-play card-swiping game for **2** or **3** participants on a single de
 
 ---
 
-## 4. Edging Duel (Hold-to-Resist Control Game) — *Planned*
+## 4. Edging Duel (Hold-to-Resist Control Game) — *In Development*
 **Hold the button. Resist the edge. Don't break first.**  
-A real-time tactile endurance game for **2 Players** where the phone acts as a live stimulation controller and stop-signal.
+A real-time, two-player tactile endurance game.
 
-### 4.1 Planned Mechanics
-* **Touch-Hold Controller:** While Partner A stimulates Partner B (by hand or orally), Partner B holds their finger on a pulsing neon button on the screen.
-* **Instant Stop Signal:** The moment Partner B reaches the edge of climax, they lift their finger—triggering an immediate visual/vibration **STOP** pause (15-second cooldown) and a penalty point.
-* **Multi-Round Escalation:** Survive 3 timed rounds with increasing intensity prompts without releasing the hold button prematurely.
+### 4.1 Implemented — Patch 007: Edging Duel Setup
+* Third illustrated card in the hub and navigation to the new game.
+* Dedicated welcome screen and three-step setup flow.
+* Two players with distinct temporary animal totems.
+* Three selectable modes: **Duel**, **Together**, and **Chaos**.
+* Five difficulty levels and **Fixed / Progressive** difficulty progression.
+* Session length: **5 / 10 / 20 / Endless** rounds.
+* **Quick Game** option.
+* English and Russian UI localization.
+* Patch 007 was applied successfully; Android debug build completed in 38 seconds without errors (reported by the developer).
+
+### 4.2 Next — Patch 008: Edging Duel Engine
+* Implement the independent game engine and session state using the setup options.
+* Implement round sequencing, player roles, timers, scoring and mode-specific rules.
+* Implement the touch-and-hold controller, release detection, visual and vibration feedback, and cooldown handling. An unconditional STOP must remain available without penalty.
+* Apply the selected difficulty, progression and round limit; support Endless sessions.
+* Implement gameplay state controls, round transitions and the results screen.
+* Clear temporary session data when the game ends.
+* Verify the Android build and test all three modes, difficulty settings, round limits, Quick Game and interruption handling.
+* Cards, events and mini-games are explicitly outside patch 008.
+
+### 4.3 Remaining Work After Patch 008
+* Implement the game-specific cards, events and mini-games in subsequent patches; their detailed rules and content still need to be finalized.
+* Integrate these features with the engine and validate their behavior across all three modes.
+* Complete EN/RU localization, UI polish, portrait/landscape testing, offline/privacy checks and end-to-end gameplay testing.
+* Mark the third game as **Active** only after its full gameplay flow is implemented and verified.
+
+**Current status:** Setup is implemented. Patch 008 has not been created or verified. Full gameplay is not yet complete.
 
 ---
 
@@ -64,8 +88,8 @@ A private pass-and-play messenger for **2** or **3** participants sitting in the
 
 ## 6. Project Structure
 ### 6.1 Kotlin Multiplatform Source (`shared/src/commonMain/kotlin/com/onlysex/app/`)
-* `navigation/AppNavigation.kt` — Central navigation between `HUB`, `OnlySex` party game flow, and `DESIRES` flow.
-* `hub/HubScreen.kt` — Main tabletop hub with illustrated mode cards.
+* `navigation/AppNavigation.kt` — Central navigation between `HUB`, `OnlySex` party game flow, `DESIRES` flow, and the Edging Duel setup flow.
+* `hub/HubScreen.kt` — Main tabletop hub with three illustrated mode cards.
 * `games/secretdesires/ui/DesiresScreen.kt` — Complete flow for *Secret Desires* (Welcome, Players, Categories, Pass Device, Swipe Deck, Results).
 * `games/onlysex/ui/welcome/`, `game/`, `players/`, `totems/`, `toys/`, `intensity/`, `penalty/`, `summary/` — *OnlySex* party game screens.
 * `games/secretdesires/model/DesireCard.kt` — 60 bilingual desire cards across 6 categories.

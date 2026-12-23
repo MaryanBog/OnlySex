@@ -1,6 +1,10 @@
 package com.onlysex.app.navigation
 
 import androidx.compose.runtime.*
+import com.onlysex.app.games.edgingduel.engine.DuelPlayerInfo
+import com.onlysex.app.games.edgingduel.model.DuelSettings
+import com.onlysex.app.games.edgingduel.ui.DuelGameScreen
+import com.onlysex.app.games.edgingduel.ui.DuelSetupScreen
 import com.onlysex.app.core.localization.AppLanguage
 import com.onlysex.app.core.localization.LocalAppLanguage
 import com.onlysex.app.core.localization.LocalAppLocale
@@ -21,7 +25,6 @@ import com.onlysex.app.games.onlysex.ui.welcome.WelcomeScreen
 
 private enum class AppScreen {
     HUB,
-    // Party Game screens
     WELCOME,
     PLAYER_COUNT,
     PLAYER_SETUP,
@@ -32,8 +35,9 @@ private enum class AppScreen {
     SETUP_SUMMARY,
     GAME,
     GAME_OVER,
-    // Secret Desires game
-    DESIRES
+    DESIRES,
+    EDGING_DUEL,
+    EDGING_DUEL_GAME
 }
 
 @Composable
@@ -53,6 +57,8 @@ fun AppNavigation() {
     var players by remember { mutableStateOf<List<Player>>(emptyList()) }
     var selectedToyIds by remember { mutableStateOf<Set<String>>(emptySet()) }
     var selectedIntensityLevel by remember { mutableStateOf(1) }
+    var duelSettings by remember { mutableStateOf(DuelSettings()) }
+    var duelPlayers by remember { mutableStateOf<List<DuelPlayerInfo>>(emptyList()) }
 
     CompositionLocalProvider(LocalAppLanguage provides selectedLanguage) {
         when (currentScreen) {
@@ -61,11 +67,11 @@ fun AppNavigation() {
                     selectedLanguage = selectedLanguage,
                     onLanguageChange = { language -> customAppLocale = language.code },
                     onOpenGame = { currentScreen = AppScreen.WELCOME },
-                    onOpenSecretDesires = { currentScreen = AppScreen.DESIRES }
+                    onOpenSecretDesires = { currentScreen = AppScreen.DESIRES },
+                    onOpenEdgingDuel = { currentScreen = AppScreen.EDGING_DUEL }
                 )
             }
 
-            // --- PARTY GAME FLOW ---
             AppScreen.WELCOME -> {
                 WelcomeScreen(
                     selectedLanguage = selectedLanguage,
@@ -174,7 +180,26 @@ fun AppNavigation() {
                 )
             }
 
-            // --- SECRET DESIRES FLOW ---
+            AppScreen.EDGING_DUEL -> DuelSetupScreen(
+                onStartGame = { settings, playersList ->
+                    duelSettings = settings
+                    duelPlayers = playersList
+                    currentScreen = AppScreen.EDGING_DUEL_GAME
+                },
+                onBackToHub = { currentScreen = AppScreen.HUB }
+            )
+
+            AppScreen.EDGING_DUEL_GAME -> DuelGameScreen(
+                settings = duelSettings,
+                players = duelPlayers,
+                onBackToSetup = { currentScreen = AppScreen.EDGING_DUEL },
+                onExitAndClear = {
+                    duelSettings = DuelSettings()
+                    duelPlayers = emptyList()
+                    currentScreen = AppScreen.HUB
+                }
+            )
+
             AppScreen.DESIRES -> {
                 DesiresScreen(
                     selectedLanguage = selectedLanguage,
