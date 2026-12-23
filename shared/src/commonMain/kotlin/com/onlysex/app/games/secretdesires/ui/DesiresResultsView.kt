@@ -65,8 +65,8 @@ internal fun MatchesResultView(
             Text(
                 text = stringResource(Res.string.desires_result_title),
                 color = DesiresText,
-                fontSize = 20.sp,
-                lineHeight = 26.sp,
+                fontSize = 28.sp,
+                lineHeight = 34.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
@@ -85,8 +85,8 @@ internal fun MatchesResultView(
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = DesiresSurface,
-                border = BorderStroke(1.dp, DesiresOutline.copy(alpha = 0.4f)),
-                modifier = Modifier.fillMaxWidth()
+                border = null,
+                modifier = Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState())
             ) {
                 Column(
                     modifier = Modifier.padding(28.dp),
@@ -118,20 +118,20 @@ internal fun MatchesResultView(
                 modifier = Modifier
                     .weight(1f)
                     .padding(vertical = 12.dp),
-                verticalArrangement = Arrangement.Center,
+                verticalArrangement = Arrangement.spacedBy(10.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 if (!showAllList) {
+                    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Center) {
                     Surface(
                         shape = RoundedCornerShape(20.dp),
-                        color = DesiresSurface,
-                        border = BorderStroke(2.dp, cardAccent),
+                        color = cardAccent.copy(alpha = 0.12f),
+                        border = null,
                         modifier = Modifier
                             .fillMaxWidth()
                     ) {
                         Column(
                             modifier = Modifier
-                                .background(DesiresSurface)
                                 .padding(24.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -139,7 +139,7 @@ internal fun MatchesResultView(
                             Surface(
                                 shape = CircleShape,
                                 color = cardAccent.copy(alpha = 0.2f),
-                                border = BorderStroke(1.dp, cardAccent)
+                                border = null
                             ) {
                                 Text(
                                     text = if (isExact) {
@@ -178,7 +178,7 @@ internal fun MatchesResultView(
                                     onClick = { currentWinnerIndex = (currentWinnerIndex + 1) % combinedPool.size },
                                     shape = RoundedCornerShape(12.dp),
                                     color = DesiresBackground,
-                                    border = BorderStroke(1.dp, cardAccent.copy(alpha = 0.5f))
+                                    border = null
                                 ) {
                                     Text(
                                         text = stringResource(
@@ -195,17 +195,18 @@ internal fun MatchesResultView(
                             }
                         }
                     }
+                    }
                 } else {
                     LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier.weight(1f).fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         items(combinedPool) { item ->
                             val itemColor = if (item in exactMatches) DesiresPink else DesiresCyan
                             Surface(
                                 shape = RoundedCornerShape(20.dp),
-                                color = DesiresSurface,
-                                border = BorderStroke(1.dp, itemColor.copy(alpha = 0.5f)),
+                                color = itemColor.copy(alpha = 0.12f),
+                                border = null,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

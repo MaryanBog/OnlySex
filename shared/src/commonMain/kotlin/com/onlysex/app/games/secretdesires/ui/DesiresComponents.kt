@@ -102,7 +102,7 @@ internal fun DesiresPrimaryButton(
 ) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(ModuleCardRadius),
+        shape = CircleShape,
         color = accent,
         modifier = modifier
             .fillMaxWidth()
@@ -134,9 +134,9 @@ internal fun DesiresSecondaryButton(
 ) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(ModuleCardRadius),
+        shape = CircleShape,
         color = DesiresSurface.copy(alpha = 0.55f),
-        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.14f)),
+        border = null,
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)

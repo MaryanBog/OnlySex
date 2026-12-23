@@ -17,8 +17,8 @@ import androidx.compose.ui.unit.sp
 
 private data class ReflectionQuestion(val title: StringResource, val options: List<StringResource>, val exclusive: StringResource? = null)
 private val reflectionQuestions = listOf(
-    ReflectionQuestion(Res.string.signals_065, listOf(Res.string.signals_066, Res.string.signals_067, Res.string.signals_004, Res.string.signals_068, Res.string.signals_069, Res.string.signals_070)),
-    ReflectionQuestion(Res.string.signals_071, listOf(Res.string.signals_011, Res.string.signals_072, Res.string.signals_073, Res.string.signals_074, Res.string.signals_075, Res.string.signals_076)),
+    ReflectionQuestion(Res.string.signals_065, listOf(Res.string.signals_066, Res.string.signals_067, Res.string.signals_after_neutral, Res.string.signals_068, Res.string.signals_069, Res.string.signals_070)),
+    ReflectionQuestion(Res.string.signals_071, listOf(Res.string.signals_after_affection, Res.string.signals_072, Res.string.signals_073, Res.string.signals_074, Res.string.signals_075, Res.string.signals_076, Res.string.signals_after_initiative)),
     ReflectionQuestion(Res.string.signals_077, listOf(Res.string.signals_078, Res.string.signals_079, Res.string.signals_080, Res.string.signals_081, Res.string.signals_082, Res.string.signals_083, Res.string.signals_084), exclusive = Res.string.signals_084)
 )
 private val AfterAccent = Color(0xFF5EEAD4)
@@ -62,12 +62,7 @@ internal fun AfterScreen(wide: Boolean, onFinish: () -> Unit) {
             TextButton(onClick = { session = session.advance(true) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(Res.string.signals_035), color = AfterAccent) }
         } else {
             Text(stringResource(Res.string.signals_090), color = AfterLight, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-            val discomfort = (session.summaryAnswer(0, 0) + session.summaryAnswer(1, 0)).contains(Res.string.signals_070)
-            SignalSummaryCards(wide, AfterAccent, listOf(Res.string.signals_summary_mood, Res.string.signals_summary_enjoyed, Res.string.signals_summary_next), listOf(SignalGlyph.SUN, SignalGlyph.HEART, SignalGlyph.TALK), false) { player, index ->
-                val answer = session.summaryAnswer(player, index)
-                answer.orEmpty().map { stringResource(it) }
-            }
-            SignalSummaryAdvice(AfterAccent, afterAdvice(discomfort, session.summaryEmpty))
+            AfterResultCard(afterResult(session))
             SignalSummaryPrivacy(AfterAccent)
             Button(onClick = {
                 session = session.reset()

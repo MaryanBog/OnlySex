@@ -15,41 +15,15 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-internal fun SignalSummaryCards(wide: Boolean, accent: Color, labels: List<StringResource>, glyphs: List<SignalGlyph>, limits: Boolean, values: @Composable (Int, Int) -> List<String>) {
-    @Composable fun Partner(player: Int, modifier: Modifier) {
-        Surface(modifier = modifier, color = Color(0xFF1C292B), shape = RoundedCornerShape(20.dp)) {
-            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(stringResource(Res.string.signals_002, player + 1), color = accent, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                for (index in labels.indices) {
-                    val items = values(player, index)
-                    val tint = if (limits && index == 2) Color(0xFFF1ADB9) else if (index == 1) Color(0xFFA8E2CF) else accent
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SignalIcon(glyphs[index], tint, Modifier.size(20.dp))
-                        Text(stringResource(labels[index]), color = tint, fontWeight = FontWeight.Medium, fontSize = 13.sp)
-                    }
-                    if (items.isEmpty()) Text(stringResource(Res.string.signals_summary_skipped), color = Color(0xFFA8BDB8), fontSize = 13.sp)
-                    else items.forEach { item ->
-                        Surface(color = tint.copy(alpha = 0.12f), shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) {
-                            Text(item, color = Color(0xFFE7F7F3), modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp))
-                        }
-                    }
+internal fun SignalResultCard(accent: Color, advice: List<StringResource>) {
+    Surface(color = Color(0xFF1C292B), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            advice.forEach { item ->
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+                    SignalIcon(SignalGlyph.TALK, accent, Modifier.size(22.dp))
+                    Text(stringResource(item), color = Color(0xFFE7F7F3), modifier = Modifier.weight(1f))
                 }
             }
-        }
-    }
-    if (wide) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Partner(0, Modifier.weight(1f)); Partner(1, Modifier.weight(1f))
-    } else Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Partner(0, Modifier.fillMaxWidth()); Partner(1, Modifier.fillMaxWidth())
-    }
-}
-
-@Composable
-internal fun SignalSummaryAdvice(accent: Color, advice: StringResource) {
-    Surface(color = accent.copy(alpha = 0.10f), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
-        Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            SignalIcon(SignalGlyph.TALK, accent, Modifier.size(24.dp))
-            Text(stringResource(advice), color = Color(0xFFE7F7F3), modifier = Modifier.weight(1f))
         }
     }
 }
@@ -60,5 +34,24 @@ internal fun SignalSummaryPrivacy(accent: Color) {
         SignalIcon(SignalGlyph.SHIELD, accent, Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
         Text(stringResource(Res.string.signals_094), color = Color(0xFFA8BDB8), fontSize = 13.sp)
+    }
+}
+
+@Composable
+internal fun AfterResultCard(advice: List<StringResource>) {
+    val future = setOf(Res.string.signals_result_kind, Res.string.signals_result_communicate,
+        Res.string.signals_result_moretime, Res.string.signals_result_variety,
+        Res.string.signals_result_spontaneous, Res.string.signals_result_feedback,
+        Res.string.signals_result_maintain, Res.string.signals_result_next_discuss,
+        Res.string.signals_result_after_different, Res.string.signals_result_after_missing)
+    val next = advice.filter { it in future }
+    val reflection = advice.filterNot { it in future }
+    if (reflection.isNotEmpty()) {
+        Text(stringResource(Res.string.signals_after_result_reflection), color = Color(0xFF5EEAD4), fontWeight = FontWeight.Bold)
+        SignalResultCard(Color(0xFF5EEAD4), reflection)
+    }
+    if (next.isNotEmpty()) {
+        Text(stringResource(Res.string.signals_after_result_next), color = Color(0xFF5EEAD4), fontWeight = FontWeight.Bold)
+        SignalResultCard(Color(0xFF5EEAD4), next)
     }
 }

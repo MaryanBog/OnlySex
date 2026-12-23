@@ -60,13 +60,7 @@ internal fun BeforeScreen(wide: Boolean, onFinish: () -> Unit) {
             TextButton(onClick = { session = session.advance(true) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(Res.string.signals_035), color = Gold) }
         } else {
             Text(stringResource(Res.string.signals_036), color = Light, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-            SignalSummaryCards(wide, Gold, listOf(Res.string.signals_summary_mood, Res.string.signals_summary_wishes, Res.string.signals_summary_limits), listOf(SignalGlyph.SUN, SignalGlyph.HEART, SignalGlyph.SHIELD), true) { player, index ->
-                session.summaryAnswer(player, index).map { stringResource(it) }
-            }
-            val sharedLimits = session.summaryAnswer(0, 2) + session.summaryAnswer(1, 2)
-            val sharedMoods = session.summaryAnswer(0, 0) + session.summaryAnswer(1, 0)
-            val advice = beforeAdvice(sharedLimits, sharedMoods)
-            SignalSummaryAdvice(Gold, advice)
+            SignalResultCard(Gold, beforeResult(session))
             Text(stringResource(Res.string.signals_summary_consent), color = Muted, fontSize = 13.sp)
             SignalSummaryPrivacy(Gold)
             Button(onClick = { session = session.reset(); onFinish() }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), colors = ButtonDefaults.buttonColors(containerColor = Gold, contentColor = Color(0xFF101719))) { Text(stringResource(Res.string.signals_043)) }

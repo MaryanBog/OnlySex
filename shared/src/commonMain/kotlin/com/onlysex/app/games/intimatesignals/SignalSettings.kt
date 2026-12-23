@@ -15,10 +15,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-internal data class SignalSettings(val voice: Boolean = false, val vibration: Boolean = false, val awake: Boolean = true, val dim: Boolean = true)
+internal data class SignalSettings(val voice: Boolean = true, val vibration: Boolean = true, val awake: Boolean = true, val dim: Boolean = true)
 
 internal fun readSignalSettings(read: (String, Boolean) -> Boolean) = SignalSettings(
-    read("voice", false), read("vibration", false), read("awake", true), read("dim", true)
+    read("voice", true), read("vibration", true), read("awake", true), read("dim", true)
 )
 
 internal fun writeSignalSettings(settings: SignalSettings, write: (String, Boolean) -> Unit) {
@@ -28,17 +28,19 @@ internal fun writeSignalSettings(settings: SignalSettings, write: (String, Boole
     write("dim", settings.dim)
 }
 
+internal enum class SignalFeedback { NORMAL, PAUSE, STOP }
+
 internal class SignalControls(initial: SignalSettings, private val save: (SignalSettings) -> Unit,
-    private val speak: (String) -> Unit, private val vibrate: () -> Unit, val stopVoice: () -> Unit,
+    private val speak: (String) -> Unit, private val vibrate: (SignalFeedback) -> Unit, val stopVoice: () -> Unit,
     val voiceSupported: Boolean = true, val vibrationSupported: Boolean = true, val dimSupported: Boolean = true) {
     var settings by mutableStateOf(initial)
         private set
     var voiceReady by mutableStateOf(false)
     fun update(value: SignalSettings) { settings = value; save(value); if (!value.voice) stopVoice() }
-    fun send(message: String) {
+    fun send(message: String, feedback: SignalFeedback = SignalFeedback.NORMAL) {
         stopVoice()
         if (settings.voice && voiceReady && voiceSupported) speak(message)
-        if (settings.vibration && vibrationSupported) vibrate()
+        if (settings.vibration && vibrationSupported) vibrate(feedback)
     }
 }
 

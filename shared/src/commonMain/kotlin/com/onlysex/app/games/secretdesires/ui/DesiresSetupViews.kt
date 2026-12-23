@@ -1,5 +1,7 @@
 package com.onlysex.app.games.secretdesires.ui
 
+import com.onlysex.app.games.intimatesignals.SignalGlyph
+import com.onlysex.app.games.intimatesignals.SignalIcon
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -47,10 +49,11 @@ internal fun DesiresWelcomeView(
         val heading: @Composable () -> Unit = {
             Column(horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(if (wide) 6.dp else 12.dp)) {
+            SignalIcon(SignalGlyph.HEART, DesiresViolet, Modifier.size(36.dp))
             Surface(
                 shape = CircleShape,
                 color = DesiresCyan.copy(alpha = 0.15f),
-                border = BorderStroke(1.dp, DesiresCyan.copy(alpha = 0.4f))
+                border = null
             ) {
                 Text(
                     text = stringResource(Res.string.desires_badge),
@@ -65,8 +68,8 @@ internal fun DesiresWelcomeView(
             Text(
                 text = stringResource(Res.string.hub_desires_title),
                 color = DesiresText,
-                fontSize = 20.sp,
-                lineHeight = 26.sp,
+                fontSize = 28.sp,
+                lineHeight = 34.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
@@ -147,8 +150,8 @@ internal fun HowItWorksStep(
 ) {
     Surface(
         shape = RoundedCornerShape(20.dp),
-        color = DesiresSurface.copy(alpha = 0.75f),
-        border = BorderStroke(1.dp, DesiresOutline.copy(alpha = 0.35f)),
+        color = accent.copy(alpha = 0.10f),
+        border = null,
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
@@ -166,7 +169,7 @@ internal fun HowItWorksStep(
                 Text(
                     text = number,
                     color = accent,
-                    fontSize = 14.sp,
+                    fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -174,14 +177,14 @@ internal fun HowItWorksStep(
                 Text(
                     text = title,
                     color = DesiresText,
-                    fontSize = 14.sp,
+                    fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = subtitle,
                     color = DesiresSecondaryText,
-                    fontSize = 12.sp,
-                    lineHeight = 17.sp
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp
                 )
             }
         }
@@ -211,8 +214,8 @@ internal fun DesiresPlayersView(
             Text(
                 text = stringResource(Res.string.desires_who_playing),
                 color = DesiresText,
-                fontSize = 20.sp,
-                lineHeight = 26.sp,
+                fontSize = 28.sp,
+                lineHeight = 34.sp,
                 fontWeight = FontWeight.Bold
             )
             Text(
@@ -226,7 +229,7 @@ internal fun DesiresPlayersView(
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = DesiresSurface,
-                border = BorderStroke(1.dp, DesiresOutline.copy(alpha = 0.35f)),
+                border = null,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(modifier = Modifier.padding(5.dp)) {
@@ -235,16 +238,13 @@ internal fun DesiresPlayersView(
                         Surface(
                             onClick = { onPlayerCountChange(count) },
                             shape = RoundedCornerShape(12.dp),
-                            color = if (selected) DesiresCyan.copy(alpha = 0.22f) else Color.Transparent,
-                            border = BorderStroke(
-                                1.dp,
-                                if (selected) DesiresCyan else Color.Transparent
-                            ),
+                            color = if (selected) DesiresViolet.copy(alpha = 0.25f) else Color.Transparent,
+                            border = null,
                             modifier = Modifier.weight(1f)
                         ) {
                             Text(
                                 text = stringResource(Res.string.desires_players_count, count),
-                                color = if (selected) DesiresCyan else DesiresSecondaryText,
+                                color = if (selected) DesiresViolet else DesiresSecondaryText,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold,
                                 textAlign = TextAlign.Center,
@@ -268,8 +268,8 @@ internal fun DesiresPlayersView(
                     Surface(
                         onClick = { onGenderCycle(i) },
                         shape = RoundedCornerShape(20.dp),
-                        color = DesiresSurface.copy(alpha = 0.85f),
-                        border = BorderStroke(1.5.dp, dotColor.copy(alpha = 0.55f)),
+                        color = dotColor.copy(alpha = 0.12f),
+                        border = null,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
@@ -277,7 +277,7 @@ internal fun DesiresPlayersView(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 Box(modifier = Modifier.size(14.dp).clip(CircleShape).background(dotColor))
                                 Text(
                                     text = stringResource(Res.string.desires_partner_num, i + 1),
@@ -351,8 +351,8 @@ internal fun DesiresCategoriesView(
                 Text(
                     text = stringResource(Res.string.desires_deck_vibes),
                     color = DesiresText,
-                    fontSize = 20.sp,
-                    lineHeight = 26.sp,
+                    fontSize = 24.sp,
+                    lineHeight = 30.sp,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -377,7 +377,7 @@ internal fun DesiresCategoriesView(
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = DesiresCyan.copy(alpha = 0.16f),
-                    border = BorderStroke(1.dp, DesiresCyan.copy(alpha = 0.4f))
+                    border = null
                 ) {
                     Text(
                         text = stringResource(Res.string.desires_pool_count, roundCount, totalPoolCount),
@@ -410,30 +410,34 @@ internal fun DesiresCategoriesView(
                         Surface(
                             onClick = { onToggleCategory(cat) },
                             shape = RoundedCornerShape(20.dp),
-                            color = if (checked) accent.copy(alpha = 0.18f) else DesiresSurface.copy(alpha = 0.55f),
-                            border = BorderStroke(
-                                width = if (checked) 1.5.dp else 1.dp,
-                                color = if (checked) accent else DesiresOutline.copy(alpha = 0.35f)
-                            ),
+                            color = if (checked) accent.copy(alpha = 0.20f) else DesiresSurface.copy(alpha = 0.55f),
+                            border = null,
                             modifier = Modifier
                                 .weight(1f)
-                                .heightIn(min = 132.dp)
+                                .heightIn(min = 144.dp)
                         ) {
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(14.dp),
-                                verticalArrangement = Arrangement.SpaceBetween
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text(
-                                        text = categoryIcon(cat),
-                                        color = if (checked) accent else DesiresSecondaryText.copy(alpha = 0.4f),
-                                        fontSize = 18.sp
+                                    SignalIcon(
+                                        glyph = when (cat) {
+                                            DesireCategory.ROMANCE -> SignalGlyph.HEART
+                                            DesireCategory.ORAL -> SignalGlyph.SUN
+                                            DesireCategory.DOMINATION -> SignalGlyph.PULSE
+                                            DesireCategory.BONDAGE -> SignalGlyph.SHIELD
+                                            DesireCategory.BOLD -> SignalGlyph.CHANGE
+                                            DesireCategory.ROLEPLAY -> SignalGlyph.TALK
+                                        },
+                                        tint = if (checked) accent else DesiresSecondaryText,
+                                        modifier = Modifier.size(24.dp)
                                     )
                                     Surface(
                                         shape = CircleShape,
@@ -455,17 +459,13 @@ internal fun DesiresCategoriesView(
                                         color = DesiresText,
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Bold,
-                                        lineHeight = 19.sp,
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis
+                                        lineHeight = 20.sp
                                     )
                                     Text(
                                         text = categoryTag(cat),
                                         color = DesiresSecondaryText,
                                         fontSize = 12.sp,
-                                        lineHeight = 16.sp,
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis
+                                        lineHeight = 18.sp
                                     )
                                 }
                             }
@@ -511,8 +511,8 @@ internal fun PassDeviceView(
 
         Surface(
             shape = RoundedCornerShape(20.dp),
-            color = DesiresSurface,
-            border = BorderStroke(2.dp, color),
+            color = color.copy(alpha = 0.12f),
+            border = null,
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
@@ -520,7 +520,7 @@ internal fun PassDeviceView(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Box(modifier = Modifier.size(20.dp).clip(CircleShape).background(color))
+                SignalIcon(SignalGlyph.CHANGE, color, Modifier.size(36.dp))
                 Text(
                     text = stringResource(Res.string.desires_pass_phone),
                     color = DesiresSecondaryText,
@@ -529,8 +529,8 @@ internal fun PassDeviceView(
                 Text(
                     text = stringResource(Res.string.desires_partner_gender, playerIndex + 1, genderLabel),
                     color = DesiresText,
-                    fontSize = 20.sp,
-                    lineHeight = 26.sp,
+                    fontSize = 24.sp,
+                    lineHeight = 30.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )

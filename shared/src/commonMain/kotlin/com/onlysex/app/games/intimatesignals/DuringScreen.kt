@@ -40,7 +40,11 @@ internal class DuringSession(private val controls: SignalControls) {
     fun send(item: Signal, message: String) {
         if (selected == Signal.STOP) return
         selected = item
-        controls.send(message)
+        controls.send(message, when (item) {
+            Signal.PAUSE -> SignalFeedback.PAUSE
+            Signal.STOP -> SignalFeedback.STOP
+            else -> SignalFeedback.NORMAL
+        })
     }
 
     fun resume() {

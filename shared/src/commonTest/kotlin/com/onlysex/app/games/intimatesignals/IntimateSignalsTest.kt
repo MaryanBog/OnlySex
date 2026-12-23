@@ -49,13 +49,13 @@ class IntimateSignalsTest {
 
     @Test fun defaultSettingsAndPersistenceCallback() {
         val defaults = SignalSettings()
-        assertFalse(defaults.voice)
-        assertFalse(defaults.vibration)
+        assertTrue(defaults.voice)
+        assertTrue(defaults.vibration)
         assertTrue(defaults.awake)
         assertTrue(defaults.dim)
         val saved = mutableListOf<SignalSettings>()
         val controls = SignalControls(defaults, { saved.add(it) }, {}, {}, {})
-        val changed = defaults.copy(voice = true, vibration = true, awake = false, dim = false)
+        val changed = defaults.copy(voice = false, vibration = false, awake = false, dim = false)
         controls.update(changed)
         assertEquals(changed, controls.settings)
         assertEquals(listOf(changed), saved)

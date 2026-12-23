@@ -55,4 +55,14 @@ class DuringSessionTest {
         val unsupported = SignalControls(SignalSettings(), {}, {}, {}, {}, dimSupported = false)
         assertFalse(DuringSession(unsupported).dim)
     }
+    @Test fun feedbackDistinguishesPauseAndStop() {
+        val feedback = mutableListOf<SignalFeedback>()
+        val controls = SignalControls(SignalSettings(), {}, {}, { feedback.add(it) }, {})
+        val session = DuringSession(controls)
+        session.send(Signal.LIKE, "like")
+        session.resume()
+        session.send(Signal.PAUSE, "pause")
+        session.send(Signal.STOP, "stop")
+        assertEquals(listOf(SignalFeedback.NORMAL, SignalFeedback.PAUSE, SignalFeedback.STOP), feedback)
+    }
 }
