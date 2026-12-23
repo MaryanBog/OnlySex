@@ -125,6 +125,7 @@ fun ActivePenaltyScreen(
             text = "$activePlayerName — $activePlayerRole",
             color = MaterialTheme.colorScheme.primary,
             fontSize = 20.sp,
+            lineHeight = 25.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
@@ -155,6 +156,7 @@ fun ActivePenaltyScreen(
             text = formattedPenaltyText,
             color = MaterialTheme.colorScheme.onBackground,
             fontSize = 24.sp,
+            lineHeight = 30.sp,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center
         )
@@ -165,6 +167,7 @@ fun ActivePenaltyScreen(
             when {
                 !timerStarted -> {
                     Button(
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
                         onClick = {
                             timerStarted = true
                         },
@@ -220,6 +223,7 @@ fun ActivePenaltyScreen(
         Spacer(modifier = Modifier.weight(1f))
 
         Button(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = onDone,
             enabled = timerFinished,
             modifier = Modifier
@@ -240,12 +244,14 @@ fun ActivePenaltyScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         OutlinedButton(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = onStop,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp),
             colors = ButtonDefaults.outlinedButtonColors(
-                contentColor = MaterialTheme.colorScheme.error
+                containerColor = MaterialTheme.colorScheme.error,
+                contentColor = MaterialTheme.colorScheme.onError
             )
         ) {
             Text(

@@ -42,6 +42,7 @@ fun CountdownTimer(
         text = formattedTime,
         color = MaterialTheme.colorScheme.primary,
         fontSize = 28.sp,
+        lineHeight = 35.sp,
         fontWeight = FontWeight.Bold
     )
 }

@@ -16,8 +16,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -35,10 +33,6 @@ import com.onlysex.app.games.secretdesires.model.SwipeVote
 import com.onlysex.app.games.secretdesires.model.DesireCard
 import com.onlysex.app.games.secretdesires.model.DesireCategory
 import com.onlysex.app.core.model.Gender
-import com.onlysex.app.core.theme.OnlySexBackground
-import com.onlysex.app.core.theme.OnlySexSecondaryText
-import com.onlysex.app.core.theme.OnlySexSurface
-import com.onlysex.app.core.theme.OnlySexText
 import onlysex.shared.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -61,9 +55,11 @@ internal fun SwipeDeckView(
     val animatedX by animateFloatAsState(targetValue = offsetX)
     val animatedY by animateFloatAsState(targetValue = offsetY)
 
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val compact = maxHeight < 480.dp
     Column(
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 16.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -73,12 +69,12 @@ internal fun SwipeDeckView(
             Surface(
                 onClick = onExit,
                 shape = RoundedCornerShape(12.dp),
-                color = OnlySexSurface.copy(alpha = 0.7f),
+                color = DesiresSurface.copy(alpha = 0.7f),
                 border = BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))
             ) {
                 Text(
                     text = "✕",
-                    color = OnlySexText,
+                    color = DesiresText,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
@@ -89,7 +85,7 @@ internal fun SwipeDeckView(
                 Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(playerColor))
                 Text(
                     text = stringResource(Res.string.desires_partner_num, playerIndex + 1),
-                    color = OnlySexText,
+                    color = DesiresText,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -97,7 +93,7 @@ internal fun SwipeDeckView(
 
             Surface(
                 shape = RoundedCornerShape(10.dp),
-                color = OnlySexSurface
+                color = DesiresSurface
             ) {
                 Text(
                     text = "$cardNumber / $totalCards",
@@ -117,9 +113,9 @@ internal fun SwipeDeckView(
         ) {
             if (nextCard != null) {
                 Surface(
-                    shape = RoundedCornerShape(24.dp),
-                    color = OnlySexSurface.copy(alpha = 0.55f),
-                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f)),
+                    shape = RoundedCornerShape(20.dp),
+                    color = DesiresSurface.copy(alpha = 0.55f),
+                    border = BorderStroke(1.dp, DesiresOutline.copy(alpha = 0.35f)),
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(horizontal = 14.dp, vertical = 12.dp)
@@ -145,8 +141,8 @@ internal fun SwipeDeckView(
             }
 
             Surface(
-                shape = RoundedCornerShape(24.dp),
-                color = OnlySexSurface,
+                shape = RoundedCornerShape(20.dp),
+                color = DesiresSurface,
                 border = BorderStroke(2.dp, if (stampText != null) stampColor else playerColor.copy(alpha = 0.55f)),
                 modifier = Modifier
                     .fillMaxSize()
@@ -178,16 +174,12 @@ internal fun SwipeDeckView(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(playerColor.copy(alpha = 0.16f), OnlySexSurface, Color(0xFF140A10))
-                            )
-                        )
-                        .padding(24.dp)
+                        .background(DesiresSurface)
+                        .padding(if (compact) 8.dp else 24.dp)
                 ) {
                     Surface(
                         shape = RoundedCornerShape(10.dp),
-                        color = OnlySexBackground,
+                        color = DesiresBackground,
                         border = BorderStroke(1.dp, playerColor.copy(alpha = 0.4f)),
                         modifier = Modifier.align(Alignment.TopCenter)
                     ) {
@@ -213,37 +205,37 @@ internal fun SwipeDeckView(
                                 text = stampText,
                                 color = stampColor,
                                 fontSize = 16.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                             )
                         }
                     }
 
                     Column(
-                        modifier = Modifier.align(Alignment.Center),
+                        modifier = Modifier.align(Alignment.Center).fillMaxWidth().padding(top = 32.dp, bottom = 24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                        verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 16.dp)
                     ) {
                         Text(
                             text = if (isRu) card.titleRu else card.titleEn,
-                            color = OnlySexText,
-                            fontSize = 25.sp,
-                            fontWeight = FontWeight.ExtraBold,
+                            color = DesiresText,
+                            fontSize = if (compact) 18.sp else 25.sp,
+                            fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center,
-                            lineHeight = 32.sp
+                            lineHeight = if (compact) 23.sp else 32.sp
                         )
                         Text(
                             text = if (isRu) card.descriptionRu else card.descriptionEn,
-                            color = OnlySexSecondaryText,
-                            fontSize = 15.sp,
+                            color = DesiresSecondaryText,
+                            fontSize = if (compact) 12.sp else 15.sp,
                             textAlign = TextAlign.Center,
-                            lineHeight = 22.sp
+                            lineHeight = if (compact) 16.sp else 22.sp
                         )
                     }
 
                     Text(
                         text = stringResource(Res.string.desires_swipe_hint),
-                        color = OnlySexSecondaryText.copy(alpha = 0.6f),
+                        color = DesiresSecondaryText.copy(alpha = 0.6f),
                         fontSize = 13.sp,
                         modifier = Modifier.align(Alignment.BottomCenter)
                     )
@@ -260,24 +252,25 @@ internal fun SwipeDeckView(
                 symbol = "✕",
                 label = stringResource(Res.string.desires_btn_no),
                 color = Color(0xFF94A3B8),
-                sizeDp = 64,
+                sizeDp = if (compact) 48 else 64,
                 onClick = { onVote(SwipeVote.NO) }
             )
             SwipeActionButton(
-                symbol = "★",
+                symbol = "☆",
                 label = stringResource(Res.string.desires_btn_maybe),
                 color = DesiresCyan,
-                sizeDp = 58,
+                sizeDp = if (compact) 48 else 58,
                 onClick = { onVote(SwipeVote.MAYBE) }
             )
             SwipeActionButton(
-                symbol = "♥",
+                symbol = "♡",
                 label = stringResource(Res.string.desires_btn_yes),
                 color = DesiresPink,
-                sizeDp = 64,
+                sizeDp = if (compact) 48 else 64,
                 onClick = { onVote(SwipeVote.YES) }
             )
         }
+    }
     }
 }
 
@@ -292,15 +285,15 @@ internal fun SwipeActionButton(
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Surface(
             onClick = onClick,
-            shape = CircleShape,
+            shape = RoundedCornerShape(20.dp),
             color = color.copy(alpha = 0.16f),
-            border = BorderStroke(2.dp, color),
+            border = BorderStroke(1.dp, color),
             modifier = Modifier.size(sizeDp.dp)
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Text(text = symbol, color = color, fontSize = 24.sp, fontWeight = FontWeight.Bold)
             }
         }
-        Text(text = label, color = OnlySexSecondaryText, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        Text(text = label, color = DesiresSecondaryText, fontSize = 12.sp, fontWeight = FontWeight.Bold)
     }
 }

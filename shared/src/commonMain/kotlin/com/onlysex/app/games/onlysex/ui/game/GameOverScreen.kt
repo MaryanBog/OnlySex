@@ -38,6 +38,7 @@ fun GameOverScreen(
             text = stringResource(Res.string.onlysex_game_over_title),
             color = MaterialTheme.colorScheme.primary,
             fontSize = 32.sp,
+            lineHeight = 40.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
@@ -48,12 +49,14 @@ fun GameOverScreen(
             text = stringResource(Res.string.onlysex_game_over_message),
             color = MaterialTheme.colorScheme.onBackground,
             fontSize = 20.sp,
+            lineHeight = 25.sp,
             textAlign = TextAlign.Center
         )
 
         Spacer(modifier = Modifier.weight(1f))
 
         Button(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = onEndSession,
             modifier = Modifier
                 .fillMaxWidth()

@@ -16,8 +16,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -35,10 +33,6 @@ import com.onlysex.app.games.secretdesires.model.SwipeVote
 import com.onlysex.app.games.secretdesires.model.DesireCard
 import com.onlysex.app.games.secretdesires.model.DesireCategory
 import com.onlysex.app.core.model.Gender
-import com.onlysex.app.core.theme.OnlySexBackground
-import com.onlysex.app.core.theme.OnlySexSecondaryText
-import com.onlysex.app.core.theme.OnlySexSurface
-import com.onlysex.app.core.theme.OnlySexText
 import onlysex.shared.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -57,27 +51,15 @@ fun DesiresScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(OnlySexBackground)
+            .background(DesiresBackground)
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(260.dp)
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            DesiresCyan.copy(alpha = 0.16f),
-                            DesiresViolet.copy(alpha = 0.08f),
-                            Color.Transparent
-                        )
-                    )
-                )
-        )
 
         Column(
             modifier = Modifier
+                .align(Alignment.TopCenter)
+                .widthIn(max = 680.dp)
                 .fillMaxSize()
-                .padding(24.dp)
+                .padding(horizontal = 18.dp, vertical = 16.dp)
         ) {
             when (phase) {
                 DesiresPhase.WELCOME -> {

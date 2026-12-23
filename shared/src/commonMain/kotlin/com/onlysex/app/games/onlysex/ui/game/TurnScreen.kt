@@ -66,6 +66,7 @@ fun TurnScreen(
                 text = activePlayerName,
                 color = MaterialTheme.colorScheme.primary,
                 fontSize = 40.sp,
+                lineHeight = 50.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
@@ -90,6 +91,7 @@ fun TurnScreen(
                 (1..5).forEach { level ->
                     if (level == intensityLevel) {
                         Button(
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
                             onClick = {
                                 onIntensityLevelChange(level)
                             },
@@ -103,6 +105,7 @@ fun TurnScreen(
                         }
                     } else {
                         OutlinedButton(
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
                             onClick = {
                                 onIntensityLevelChange(level)
                             },
@@ -123,6 +126,7 @@ fun TurnScreen(
                 ),
                 color = MaterialTheme.colorScheme.onBackground,
                 fontSize = 20.sp,
+                lineHeight = 25.sp,
                 textAlign = TextAlign.Center
             )
 
@@ -141,6 +145,7 @@ fun TurnScreen(
             Spacer(modifier = Modifier.height(40.dp))
 
             Button(
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
                 onClick = onRequestTask,
                 modifier = Modifier
                     .fillMaxWidth()

@@ -35,10 +35,11 @@ import com.onlysex.app.core.model.Gender
 import com.onlysex.app.games.onlysex.model.Player
 import com.onlysex.app.games.onlysex.model.Totem
 import com.onlysex.app.games.onlysex.model.Toy
-import com.onlysex.app.core.theme.OnlySexAccent
-import com.onlysex.app.core.theme.OnlySexBackground
-import com.onlysex.app.core.theme.OnlySexSecondaryText
-import com.onlysex.app.core.theme.OnlySexText
+import com.onlysex.app.games.onlysex.ui.ModuleOnAccent
+import com.onlysex.app.games.onlysex.ui.ModuleAccent
+import com.onlysex.app.games.onlysex.ui.ModuleBackground
+import com.onlysex.app.games.onlysex.ui.ModuleSecondary
+import com.onlysex.app.games.onlysex.ui.ModuleText
 import onlysex.shared.generated.resources.Res
 import onlysex.shared.generated.resources.common_back
 import onlysex.shared.generated.resources.common_gender_female
@@ -82,7 +83,7 @@ fun SetupSummaryScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(OnlySexBackground)
+            .background(ModuleBackground)
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -93,8 +94,9 @@ fun SetupSummaryScreen(
             text = stringResource(
                 Res.string.onlysex_summary_title
             ),
-            color = OnlySexText,
+            color = ModuleText,
             fontSize = 30.sp,
+            lineHeight = 38.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
@@ -107,14 +109,14 @@ fun SetupSummaryScreen(
                 top = 12.dp,
                 bottom = 28.dp
             ),
-            color = OnlySexSecondaryText,
+            color = ModuleSecondary,
             fontSize = 16.sp,
             textAlign = TextAlign.Center
         )
 
         if (!contentLoaded) {
             CircularProgressIndicator(
-                color = OnlySexAccent
+                color = ModuleAccent
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -164,14 +166,15 @@ fun SetupSummaryScreen(
         Spacer(modifier = Modifier.height(32.dp))
 
         Button(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = onStartGame,
             enabled = contentLoaded,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(60.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = OnlySexAccent,
-                contentColor = OnlySexText
+                containerColor = ModuleAccent,
+                contentColor = ModuleOnAccent
             )
         ) {
             Text(
@@ -186,6 +189,7 @@ fun SetupSummaryScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         OutlinedButton(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = onBack,
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -193,7 +197,7 @@ fun SetupSummaryScreen(
                 text = stringResource(
                     Res.string.common_back
                 ),
-                color = OnlySexText
+                color = ModuleText
             )
         }
 
@@ -247,7 +251,7 @@ private fun PlayerSummary(
                 Res.string.onlysex_player_number,
                 player.number
             ),
-            color = OnlySexAccent,
+            color = ModuleAccent,
             fontSize = 15.sp,
             fontWeight = FontWeight.Bold
         )
@@ -258,15 +262,16 @@ private fun PlayerSummary(
                     Res.string.onlysex_summary_no_totem
                 ),
             modifier = Modifier.padding(top = 6.dp),
-            color = OnlySexText,
+            color = ModuleText,
             fontSize = 22.sp,
+            lineHeight = 28.sp,
             fontWeight = FontWeight.Bold
         )
 
         Text(
             text = genderName,
             modifier = Modifier.padding(top = 4.dp),
-            color = OnlySexSecondaryText,
+            color = ModuleSecondary,
             fontSize = 15.sp
         )
 
@@ -275,7 +280,7 @@ private fun PlayerSummary(
                 Res.string.onlysex_summary_penalty_private
             ),
             modifier = Modifier.padding(top = 8.dp),
-            color = OnlySexSecondaryText,
+            color = ModuleSecondary,
             fontSize = 13.sp
         )
     }
@@ -292,7 +297,7 @@ private fun SummarySection(
     ) {
         Text(
             text = title,
-            color = OnlySexAccent,
+            color = ModuleAccent,
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold
         )
@@ -300,7 +305,7 @@ private fun SummarySection(
         Text(
             text = value,
             modifier = Modifier.padding(top = 6.dp),
-            color = OnlySexText,
+            color = ModuleText,
             fontSize = 17.sp,
             textAlign = TextAlign.Center
         )

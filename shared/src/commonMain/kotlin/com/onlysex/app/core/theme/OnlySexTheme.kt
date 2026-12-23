@@ -46,16 +46,16 @@ fun OnlySexTheme(
     )
 
     val customTypography = Typography(
-        displayLarge = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.Bold, fontSize = 34.sp),
-        headlineLarge = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.Bold, fontSize = 28.sp),
-        headlineMedium = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.Bold, fontSize = 24.sp),
-        titleLarge = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp),
-        titleMedium = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp),
+        displayLarge = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.Bold, fontSize = 34.sp, lineHeight = 42.sp),
+        headlineLarge = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 35.sp),
+        headlineMedium = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 30.sp),
+        titleLarge = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp, lineHeight = 26.sp),
+        titleMedium = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 22.sp),
         bodyLarge = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 23.sp, letterSpacing = 0.2.sp),
         bodyMedium = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.2.sp),
-        labelLarge = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, letterSpacing = 0.3.sp),
-        labelMedium = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, letterSpacing = 0.2.sp),
-        labelSmall = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.Normal, fontSize = 11.sp, letterSpacing = 0.2.sp)
+        labelLarge = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp, letterSpacing = 0.3.sp),
+        labelMedium = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, lineHeight = 17.sp, letterSpacing = 0.2.sp),
+        labelSmall = TextStyle(fontFamily = appFontFamily, fontWeight = FontWeight.Normal, fontSize = 11.sp, lineHeight = 16.sp, letterSpacing = 0.2.sp)
     )
 
     MaterialTheme(

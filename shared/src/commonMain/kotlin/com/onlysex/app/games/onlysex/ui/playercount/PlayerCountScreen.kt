@@ -1,6 +1,8 @@
 package com.onlysex.app.games.onlysex.ui.playercount
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -19,10 +21,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.onlysex.app.core.theme.OnlySexAccent
-import com.onlysex.app.core.theme.OnlySexBackground
-import com.onlysex.app.core.theme.OnlySexSecondaryText
-import com.onlysex.app.core.theme.OnlySexText
+import com.onlysex.app.games.onlysex.ui.ModuleOnAccent
+import com.onlysex.app.games.onlysex.ui.ModuleAccent
+import com.onlysex.app.games.onlysex.ui.ModuleBackground
+import com.onlysex.app.games.onlysex.ui.ModuleSecondary
+import com.onlysex.app.games.onlysex.ui.ModuleText
 import onlysex.shared.generated.resources.Res
 import onlysex.shared.generated.resources.common_back
 import onlysex.shared.generated.resources.onlysex_player_count_description
@@ -40,7 +43,8 @@ fun PlayerCountScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(OnlySexBackground)
+            .background(ModuleBackground)
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -49,8 +53,9 @@ fun PlayerCountScreen(
             text = stringResource(
                 Res.string.onlysex_player_count_title
             ),
-            color = OnlySexText,
+            color = ModuleText,
             fontSize = 28.sp,
+            lineHeight = 35.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
@@ -61,9 +66,9 @@ fun PlayerCountScreen(
             ),
             modifier = Modifier.padding(
                 top = 12.dp,
-                bottom = 36.dp
+                bottom = 20.dp
             ),
-            color = OnlySexSecondaryText,
+            color = ModuleSecondary,
             fontSize = 17.sp,
             textAlign = TextAlign.Center
         )
@@ -99,9 +104,10 @@ fun PlayerCountScreen(
             }
         )
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         OutlinedButton(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = onBack,
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -109,7 +115,7 @@ fun PlayerCountScreen(
                 text = stringResource(
                     Res.string.common_back
                 ),
-                color = OnlySexText
+                color = ModuleText
             )
         }
     }
@@ -121,18 +127,20 @@ private fun PlayerCountButton(
     onClick: () -> Unit
 ) {
     Button(
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
             .height(64.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = OnlySexAccent,
-            contentColor = OnlySexText
+            containerColor = ModuleAccent,
+            contentColor = ModuleOnAccent
         )
     ) {
         Text(
             text = text,
             fontSize = 20.sp,
+            lineHeight = 25.sp,
             fontWeight = FontWeight.Bold
         )
     }

@@ -1,6 +1,7 @@
 package com.onlysex.app.navigation
 
 import androidx.compose.runtime.*
+import com.onlysex.app.games.onlysex.ui.OnlySexModuleTheme
 import com.onlysex.app.games.intimatesignals.IntimateSignalsScreen
 import com.onlysex.app.core.localization.AppLanguage
 import com.onlysex.app.core.localization.LocalAppLanguage
@@ -55,6 +56,7 @@ fun AppNavigation() {
     var selectedIntensityLevel by remember { mutableStateOf(1) }
 
     CompositionLocalProvider(LocalAppLanguage provides selectedLanguage) {
+        OnlySexModuleTheme(currentScreen != AppScreen.HUB && currentScreen != AppScreen.DESIRES && currentScreen != AppScreen.INTIMATE_SIGNALS) {
         when (currentScreen) {
             AppScreen.HUB -> {
                 HubScreen(
@@ -185,5 +187,6 @@ fun AppNavigation() {
                 )
             }
         }
+    }
     }
 }

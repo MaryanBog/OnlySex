@@ -167,6 +167,7 @@ fun TaskScreen(
             text = if (partner1Name == null) activePlayerName else "$activePlayerName — ${formatTaskRole(task.activeRole)}",
             color = MaterialTheme.colorScheme.primary,
             fontSize = 20.sp,
+            lineHeight = 25.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
@@ -209,6 +210,7 @@ fun TaskScreen(
             ),
             color = MaterialTheme.colorScheme.onBackground,
             fontSize = 24.sp,
+            lineHeight = 30.sp,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center
         )
@@ -219,6 +221,7 @@ fun TaskScreen(
             when {
                 !timerStarted -> {
                     Button(
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
                         onClick = {
                             timerStarted = true
                         },
@@ -274,6 +277,7 @@ fun TaskScreen(
         Spacer(modifier = Modifier.weight(1f))
 
         Button(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = onDone,
             enabled = timerFinished,
             modifier = Modifier
@@ -298,6 +302,7 @@ fun TaskScreen(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             OutlinedButton(
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
                 onClick = onPass,
                 modifier = Modifier
                     .weight(1f)
@@ -309,12 +314,14 @@ fun TaskScreen(
             }
 
             Button(
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
                 onClick = onStop,
                 modifier = Modifier
                     .weight(1f)
                     .height(52.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError
                 )
             ) {
                 Text(

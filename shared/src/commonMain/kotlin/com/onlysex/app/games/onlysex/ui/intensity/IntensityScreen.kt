@@ -24,10 +24,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.onlysex.app.core.theme.OnlySexAccent
-import com.onlysex.app.core.theme.OnlySexBackground
-import com.onlysex.app.core.theme.OnlySexSecondaryText
-import com.onlysex.app.core.theme.OnlySexText
+import com.onlysex.app.games.onlysex.ui.ModuleSelected
+import com.onlysex.app.games.onlysex.ui.ModuleSurface
+import com.onlysex.app.games.onlysex.ui.ModuleOnAccent
+import com.onlysex.app.games.onlysex.ui.ModuleAccent
+import com.onlysex.app.games.onlysex.ui.ModuleBackground
+import com.onlysex.app.games.onlysex.ui.ModuleSecondary
+import com.onlysex.app.games.onlysex.ui.ModuleText
 import onlysex.shared.generated.resources.Res
 import onlysex.shared.generated.resources.common_back
 import onlysex.shared.generated.resources.common_continue_button
@@ -93,7 +96,7 @@ fun IntensityScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(OnlySexBackground)
+            .background(ModuleBackground)
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -102,8 +105,9 @@ fun IntensityScreen(
 
         Text(
             text = stringResource(Res.string.onlysex_intensity_title),
-            color = OnlySexText,
+            color = ModuleText,
             fontSize = 28.sp,
+            lineHeight = 35.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
@@ -114,7 +118,7 @@ fun IntensityScreen(
                 top = 12.dp,
                 bottom = 24.dp
             ),
-            color = OnlySexSecondaryText,
+            color = ModuleSecondary,
             fontSize = 16.sp,
             textAlign = TextAlign.Center
         )
@@ -134,6 +138,7 @@ fun IntensityScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = {
                 selectedLevel?.let(onContinue)
             },
@@ -142,8 +147,8 @@ fun IntensityScreen(
                 .fillMaxWidth()
                 .height(56.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = OnlySexAccent,
-                contentColor = OnlySexText
+                containerColor = ModuleAccent,
+                contentColor = ModuleOnAccent
             )
         ) {
             Text(
@@ -156,12 +161,13 @@ fun IntensityScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         OutlinedButton(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = onBack,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
                 text = stringResource(Res.string.common_back),
-                color = OnlySexText
+                color = ModuleText
             )
         }
 
@@ -176,15 +182,17 @@ private fun IntensityButton(
     onClick: () -> Unit
 ) {
     OutlinedButton(
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
+        border = androidx.compose.foundation.BorderStroke(1.dp, if (selected) ModuleAccent else ModuleSurface),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = if (selected) {
-                OnlySexAccent
+                ModuleSelected
             } else {
-                OnlySexBackground
+                ModuleSurface
             },
-            contentColor = OnlySexText
+            contentColor = ModuleText
         )
     ) {
         Column(
@@ -212,9 +220,9 @@ private fun IntensityButton(
                 text = stringResource(option.descriptionResource),
                 modifier = Modifier.padding(top = 4.dp),
                 color = if (selected) {
-                    OnlySexText
+                    ModuleText
                 } else {
-                    OnlySexSecondaryText
+                    ModuleSecondary
                 },
                 fontSize = 14.sp,
                 textAlign = TextAlign.Center

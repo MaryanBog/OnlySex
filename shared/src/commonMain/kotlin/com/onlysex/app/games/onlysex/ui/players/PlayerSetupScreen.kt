@@ -29,10 +29,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.onlysex.app.core.model.Gender
 import com.onlysex.app.games.onlysex.model.Player
-import com.onlysex.app.core.theme.OnlySexAccent
-import com.onlysex.app.core.theme.OnlySexBackground
-import com.onlysex.app.core.theme.OnlySexSecondaryText
-import com.onlysex.app.core.theme.OnlySexText
+import com.onlysex.app.games.onlysex.ui.ModuleSelected
+import com.onlysex.app.games.onlysex.ui.ModuleSurface
+import com.onlysex.app.games.onlysex.ui.ModuleOnAccent
+import com.onlysex.app.games.onlysex.ui.ModuleAccent
+import com.onlysex.app.games.onlysex.ui.ModuleBackground
+import com.onlysex.app.games.onlysex.ui.ModuleSecondary
+import com.onlysex.app.games.onlysex.ui.ModuleText
 import onlysex.shared.generated.resources.Res
 import onlysex.shared.generated.resources.common_back
 import onlysex.shared.generated.resources.common_continue_button
@@ -65,7 +68,7 @@ fun PlayerSetupScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(OnlySexBackground)
+            .background(ModuleBackground)
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -76,8 +79,9 @@ fun PlayerSetupScreen(
             text = stringResource(
                 Res.string.onlysex_player_setup_title
             ),
-            color = OnlySexText,
+            color = ModuleText,
             fontSize = 28.sp,
+            lineHeight = 35.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
@@ -90,7 +94,7 @@ fun PlayerSetupScreen(
                 top = 12.dp,
                 bottom = 28.dp
             ),
-            color = OnlySexSecondaryText,
+            color = ModuleSecondary,
             fontSize = 16.sp,
             textAlign = TextAlign.Center
         )
@@ -112,6 +116,7 @@ fun PlayerSetupScreen(
         }
 
         Button(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = {
                 val players = selectedGenders.mapIndexed { index, gender ->
                     Player(
@@ -127,8 +132,8 @@ fun PlayerSetupScreen(
                 .fillMaxWidth()
                 .height(56.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = OnlySexAccent,
-                contentColor = OnlySexText
+                containerColor = ModuleAccent,
+                contentColor = ModuleOnAccent
             )
         ) {
             Text(
@@ -143,6 +148,7 @@ fun PlayerSetupScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         OutlinedButton(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = onBack,
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -150,7 +156,7 @@ fun PlayerSetupScreen(
                 text = stringResource(
                     Res.string.common_back
                 ),
-                color = OnlySexText
+                color = ModuleText
             )
         }
 
@@ -174,7 +180,7 @@ private fun PlayerGenderSelector(
                 playerNumber
             ),
             modifier = Modifier.fillMaxWidth(),
-            color = OnlySexAccent,
+            color = ModuleAccent,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
@@ -211,6 +217,7 @@ private fun PlayerGenderSelector(
                 }
 
                 OutlinedButton(
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
                     onClick = {
                         onGenderSelected(gender)
                     },
@@ -222,13 +229,14 @@ private fun PlayerGenderSelector(
                         horizontal = 14.dp,
                         vertical = 10.dp
                     ),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, if (selected) ModuleAccent else ModuleSurface),
                     colors = ButtonDefaults.outlinedButtonColors(
                         containerColor = if (selected) {
-                            OnlySexAccent
+                            ModuleSelected
                         } else {
-                            OnlySexBackground
+                            ModuleSurface
                         },
-                        contentColor = OnlySexText
+                        contentColor = ModuleText
                     )
                 ) {
                     Text(

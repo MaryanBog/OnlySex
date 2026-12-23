@@ -1,5 +1,7 @@
 package com.onlysex.app.games.intimatesignals
 
+import com.onlysex.app.core.theme.ModuleCanvas
+import com.onlysex.app.core.theme.ModuleCardRadius
 import onlysex.shared.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.StringResource
@@ -22,7 +24,7 @@ internal enum class SignalsPage { HOME, BEFORE, DURING, AFTER, SETTINGS;
     fun back(): SignalsPage = HOME
     fun open(target: SignalsPage): SignalsPage = if (this == HOME) target else this
 }
-private val Background = Color(0xFF101719)
+private val Background = ModuleCanvas
 private val Accent = Color(0xFF5EEAD4)
 
 @Composable
@@ -93,7 +95,7 @@ internal fun <T> SignalOptionRows(options: List<T>, wide: Boolean, content: @Com
 
 @Composable
 private fun SectionCard(glyph: SignalGlyph, title: String, subtitle: String, background: Color, accent: Color, onClick: () -> Unit) {
-    Surface(onClick = onClick, modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth(), color = background, shape = RoundedCornerShape(20.dp)) {
+    Surface(onClick = onClick, modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth(), color = background, shape = RoundedCornerShape(ModuleCardRadius)) {
         Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             SignalIcon(glyph, accent, Modifier.size(36.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {

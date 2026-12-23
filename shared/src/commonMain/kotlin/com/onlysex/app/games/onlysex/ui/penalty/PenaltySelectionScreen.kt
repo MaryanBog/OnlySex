@@ -30,10 +30,13 @@ import com.onlysex.app.games.onlysex.data.ContentDatabaseRepository
 import com.onlysex.app.games.onlysex.engine.PenaltySelector
 import com.onlysex.app.games.onlysex.model.Penalty
 import com.onlysex.app.games.onlysex.model.Player
-import com.onlysex.app.core.theme.OnlySexAccent
-import com.onlysex.app.core.theme.OnlySexBackground
-import com.onlysex.app.core.theme.OnlySexSecondaryText
-import com.onlysex.app.core.theme.OnlySexText
+import com.onlysex.app.games.onlysex.ui.ModuleSelected
+import com.onlysex.app.games.onlysex.ui.ModuleSurface
+import com.onlysex.app.games.onlysex.ui.ModuleOnAccent
+import com.onlysex.app.games.onlysex.ui.ModuleAccent
+import com.onlysex.app.games.onlysex.ui.ModuleBackground
+import com.onlysex.app.games.onlysex.ui.ModuleSecondary
+import com.onlysex.app.games.onlysex.ui.ModuleText
 import onlysex.shared.generated.resources.Res
 import onlysex.shared.generated.resources.common_back
 import onlysex.shared.generated.resources.onlysex_confirm_and_pass_phone
@@ -126,7 +129,7 @@ fun PenaltySelectionScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(OnlySexBackground)
+            .background(ModuleBackground)
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -138,7 +141,7 @@ fun PenaltySelectionScreen(
                 Res.string.onlysex_player_number,
                 currentPlayer.number
             ),
-            color = OnlySexAccent,
+            color = ModuleAccent,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold
         )
@@ -148,8 +151,9 @@ fun PenaltySelectionScreen(
                 Res.string.onlysex_penalty_selection_title
             ),
             modifier = Modifier.padding(top = 8.dp),
-            color = OnlySexText,
+            color = ModuleText,
             fontSize = 28.sp,
+            lineHeight = 35.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
@@ -162,7 +166,7 @@ fun PenaltySelectionScreen(
                 top = 12.dp,
                 bottom = 24.dp
             ),
-            color = OnlySexSecondaryText,
+            color = ModuleSecondary,
             fontSize = 16.sp,
             textAlign = TextAlign.Center
         )
@@ -184,7 +188,7 @@ fun PenaltySelectionScreen(
                 text = stringResource(
                     Res.string.onlysex_no_compatible_penalties
                 ),
-                color = OnlySexText,
+                color = ModuleText,
                 fontSize = 16.sp,
                 textAlign = TextAlign.Center
             )
@@ -193,6 +197,7 @@ fun PenaltySelectionScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = {
                 val updatedPlayers = configuredPlayers
                     .toMutableList()
@@ -216,8 +221,8 @@ fun PenaltySelectionScreen(
                 .fillMaxWidth()
                 .height(56.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = OnlySexAccent,
-                contentColor = OnlySexText
+                containerColor = ModuleAccent,
+                contentColor = ModuleOnAccent
             )
         ) {
             Text(
@@ -239,12 +244,13 @@ fun PenaltySelectionScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         OutlinedButton(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = onBack,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
                 text = stringResource(Res.string.common_back),
-                color = OnlySexText
+                color = ModuleText
             )
         }
 
@@ -259,15 +265,17 @@ private fun PenaltyButton(
     onClick: () -> Unit
 ) {
     OutlinedButton(
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
+        border = androidx.compose.foundation.BorderStroke(1.dp, if (selected) ModuleAccent else ModuleSurface),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = if (selected) {
-                OnlySexAccent
+                ModuleSelected
             } else {
-                OnlySexBackground
+                ModuleSurface
             },
-            contentColor = OnlySexText
+            contentColor = ModuleText
         )
     ) {
         Column(
@@ -289,9 +297,9 @@ private fun PenaltyButton(
                     ),
                     modifier = Modifier.padding(top = 6.dp),
                     color = if (selected) {
-                        OnlySexText
+                        ModuleText
                     } else {
-                        OnlySexSecondaryText
+                        ModuleSecondary
                     },
                     fontSize = 14.sp
                 )
@@ -302,9 +310,9 @@ private fun PenaltyButton(
                     text = safetyNote,
                     modifier = Modifier.padding(top = 6.dp),
                     color = if (selected) {
-                        OnlySexText
+                        ModuleText
                     } else {
-                        OnlySexSecondaryText
+                        ModuleSecondary
                     },
                     fontSize = 13.sp,
                     textAlign = TextAlign.Center
@@ -319,13 +327,13 @@ private fun LoadingScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(OnlySexBackground),
+            .background(ModuleBackground),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(modifier = Modifier.height(200.dp))
 
         CircularProgressIndicator(
-            color = OnlySexAccent
+            color = ModuleAccent
         )
     }
 }
@@ -338,7 +346,7 @@ private fun ErrorScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(OnlySexBackground)
+            .background(ModuleBackground)
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -346,8 +354,9 @@ private fun ErrorScreen(
 
         Text(
             text = stringResource(Res.string.common_database_error),
-            color = OnlySexAccent,
+            color = ModuleAccent,
             fontSize = 24.sp,
+            lineHeight = 30.sp,
             fontWeight = FontWeight.Bold
         )
 
@@ -357,17 +366,18 @@ private fun ErrorScreen(
                 top = 16.dp,
                 bottom = 24.dp
             ),
-            color = OnlySexText,
+            color = ModuleText,
             textAlign = TextAlign.Center
         )
 
         OutlinedButton(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onClick = onBack,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
                 text = stringResource(Res.string.common_back),
-                color = OnlySexText
+                color = ModuleText
             )
         }
     }

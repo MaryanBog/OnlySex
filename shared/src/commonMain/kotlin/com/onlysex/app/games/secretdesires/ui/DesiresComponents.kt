@@ -1,5 +1,7 @@
 package com.onlysex.app.games.secretdesires.ui
 
+import com.onlysex.app.core.theme.ModuleCanvas
+import com.onlysex.app.core.theme.ModuleCardRadius
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -16,8 +18,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -35,18 +35,19 @@ import com.onlysex.app.games.secretdesires.model.SwipeVote
 import com.onlysex.app.games.secretdesires.model.DesireCard
 import com.onlysex.app.games.secretdesires.model.DesireCategory
 import com.onlysex.app.core.model.Gender
-import com.onlysex.app.core.theme.OnlySexBackground
-import com.onlysex.app.core.theme.OnlySexSecondaryText
-import com.onlysex.app.core.theme.OnlySexSurface
-import com.onlysex.app.core.theme.OnlySexText
 import onlysex.shared.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
-internal val DesiresCyan = Color(0xFF38BDF8)
-internal val DesiresViolet = Color(0xFFA855F7)
-internal val DesiresPink = Color(0xFFFF3D7F)
-internal val DesiresGradient = listOf(DesiresCyan, DesiresViolet)
+internal val DesiresBackground = ModuleCanvas
+internal val DesiresSurface = Color(0xFF292735)
+internal val DesiresText = Color(0xFFF3EFF8)
+internal val DesiresSecondaryText = Color(0xFFC9C3D3)
+internal val DesiresOutline = Color(0xFF9385AC)
+internal val DesiresCyan = Color(0xFFA8C8E8)
+internal val DesiresViolet = Color(0xFFC4B1E8)
+internal val DesiresPink = Color(0xFFE6A2BA)
+
 
 internal val PartnerColors = listOf(
     DesiresCyan,
@@ -55,21 +56,21 @@ internal val PartnerColors = listOf(
 )
 
 internal fun categoryAccent(category: DesireCategory): Color = when (category) {
-    DesireCategory.ROMANCE -> Color(0xFFFF6B9D)
+    DesireCategory.ROMANCE -> Color(0xFFE6A2BA)
     DesireCategory.ORAL -> DesiresCyan
-    DesireCategory.DOMINATION -> Color(0xFFFF1744)
-    DesireCategory.BONDAGE -> Color(0xFFF59E0B)
-    DesireCategory.BOLD -> Color(0xFF10B981)
+    DesireCategory.DOMINATION -> Color(0xFFE7A0A0)
+    DesireCategory.BONDAGE -> Color(0xFFE5BB79)
+    DesireCategory.BOLD -> Color(0xFF91C9B5)
     DesireCategory.ROLEPLAY -> DesiresViolet
 }
 
 internal fun categoryIcon(category: DesireCategory): String = when (category) {
-    DesireCategory.ROMANCE -> "♥"
+    DesireCategory.ROMANCE -> "♡"
     DesireCategory.ORAL -> "✦"
     DesireCategory.DOMINATION -> "⚡"
     DesireCategory.BONDAGE -> "◈"
-    DesireCategory.BOLD -> "🔥"
-    DesireCategory.ROLEPLAY -> "🎭"
+    DesireCategory.BOLD -> "◇"
+    DesireCategory.ROLEPLAY -> "◎"
 }
 
 @Composable
@@ -93,65 +94,63 @@ internal fun categoryTitle(category: DesireCategory): String = stringResource(wh
 })
 
 @Composable
-internal fun ModernGradientButton(
+internal fun DesiresPrimaryButton(
     text: String,
     onClick: () -> Unit,
-    colors: List<Color> = DesiresGradient,
+    accent: Color = DesiresViolet,
     modifier: Modifier = Modifier
 ) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(16.dp),
-        color = Color.Transparent,
+        shape = RoundedCornerShape(ModuleCardRadius),
+        color = accent,
         modifier = modifier
             .fillMaxWidth()
-            .height(56.dp)
-            .shadow(
-                elevation = 14.dp,
-                shape = RoundedCornerShape(16.dp),
-                ambientColor = colors.first().copy(alpha = 0.45f),
-                spotColor = colors.last().copy(alpha = 0.45f)
-            )
+            .heightIn(min = 52.dp)
     ) {
         Box(
             modifier = Modifier
-                .fillMaxSize()
-                .background(Brush.horizontalGradient(colors)),
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = text,
-                color = Color(0xFF07050A),
-                fontSize = 16.sp,
-                fontWeight = FontWeight.ExtraBold
+                color = DesiresBackground,
+                fontSize = 15.sp,
+                lineHeight = 20.sp,
+                textAlign = TextAlign.Center,
+                fontWeight = FontWeight.Bold
             )
         }
     }
 }
 
 @Composable
-internal fun ModernGlassButton(
+internal fun DesiresSecondaryButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(16.dp),
-        color = OnlySexSurface.copy(alpha = 0.55f),
+        shape = RoundedCornerShape(ModuleCardRadius),
+        color = DesiresSurface.copy(alpha = 0.55f),
         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.14f)),
         modifier = modifier
             .fillMaxWidth()
-            .height(52.dp)
+            .heightIn(min = 48.dp)
     ) {
         Box(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = text,
-                color = OnlySexText,
+                color = DesiresText,
                 fontSize = 15.sp,
+                lineHeight = 20.sp,
+                textAlign = TextAlign.Center,
                 fontWeight = FontWeight.SemiBold
             )
         }

@@ -16,8 +16,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -35,10 +33,6 @@ import com.onlysex.app.games.secretdesires.model.SwipeVote
 import com.onlysex.app.games.secretdesires.model.DesireCard
 import com.onlysex.app.games.secretdesires.model.DesireCategory
 import com.onlysex.app.core.model.Gender
-import com.onlysex.app.core.theme.OnlySexBackground
-import com.onlysex.app.core.theme.OnlySexSecondaryText
-import com.onlysex.app.core.theme.OnlySexSurface
-import com.onlysex.app.core.theme.OnlySexText
 import onlysex.shared.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -70,9 +64,10 @@ internal fun MatchesResultView(
         ) {
             Text(
                 text = stringResource(Res.string.desires_result_title),
-                color = OnlySexText,
-                fontSize = 28.sp,
-                fontWeight = FontWeight.ExtraBold,
+                color = DesiresText,
+                fontSize = 20.sp,
+                lineHeight = 26.sp,
+                fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
             Text(
@@ -81,16 +76,16 @@ internal fun MatchesResultView(
                 } else {
                     stringResource(Res.string.desires_result_empty_sub)
                 },
-                color = OnlySexSecondaryText,
+                color = DesiresSecondaryText,
                 fontSize = 14.sp
             )
         }
 
         if (combinedPool.isEmpty()) {
             Surface(
-                shape = RoundedCornerShape(24.dp),
-                color = OnlySexSurface,
-                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.1f)),
+                shape = RoundedCornerShape(20.dp),
+                color = DesiresSurface,
+                border = BorderStroke(1.dp, DesiresOutline.copy(alpha = 0.4f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -100,14 +95,14 @@ internal fun MatchesResultView(
                 ) {
                     Text(
                         text = stringResource(Res.string.desires_no_overlap_title),
-                        color = OnlySexText,
+                        color = DesiresText,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center
                     )
                     Text(
                         text = stringResource(Res.string.desires_no_overlap_sub),
-                        color = OnlySexSecondaryText,
+                        color = DesiresSecondaryText,
                         fontSize = 14.sp,
                         textAlign = TextAlign.Center,
                         lineHeight = 20.sp
@@ -128,25 +123,15 @@ internal fun MatchesResultView(
             ) {
                 if (!showAllList) {
                     Surface(
-                        shape = RoundedCornerShape(26.dp),
-                        color = OnlySexSurface,
+                        shape = RoundedCornerShape(20.dp),
+                        color = DesiresSurface,
                         border = BorderStroke(2.dp, cardAccent),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .shadow(
-                                elevation = 20.dp,
-                                shape = RoundedCornerShape(26.dp),
-                                ambientColor = cardAccent.copy(alpha = 0.4f),
-                                spotColor = cardAccent.copy(alpha = 0.4f)
-                            )
                     ) {
                         Column(
                             modifier = Modifier
-                                .background(
-                                    Brush.verticalGradient(
-                                        listOf(cardAccent.copy(alpha = 0.22f), OnlySexSurface)
-                                    )
-                                )
+                                .background(DesiresSurface)
                                 .padding(24.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -164,7 +149,7 @@ internal fun MatchesResultView(
                                     },
                                     color = cardAccent,
                                     fontSize = 11.sp,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Bold,
                                     letterSpacing = 0.8.sp,
                                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
                                 )
@@ -172,16 +157,16 @@ internal fun MatchesResultView(
 
                             Text(
                                 text = if (isRu) winnerCard.titleRu else winnerCard.titleEn,
-                                color = OnlySexText,
+                                color = DesiresText,
                                 fontSize = 24.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 textAlign = TextAlign.Center,
                                 lineHeight = 30.sp
                             )
 
                             Text(
                                 text = if (isRu) winnerCard.descriptionRu else winnerCard.descriptionEn,
-                                color = OnlySexSecondaryText,
+                                color = DesiresSecondaryText,
                                 fontSize = 15.sp,
                                 textAlign = TextAlign.Center,
                                 lineHeight = 22.sp
@@ -192,7 +177,7 @@ internal fun MatchesResultView(
                                 Surface(
                                     onClick = { currentWinnerIndex = (currentWinnerIndex + 1) % combinedPool.size },
                                     shape = RoundedCornerShape(12.dp),
-                                    color = OnlySexBackground,
+                                    color = DesiresBackground,
                                     border = BorderStroke(1.dp, cardAccent.copy(alpha = 0.5f))
                                 ) {
                                     Text(
@@ -201,7 +186,7 @@ internal fun MatchesResultView(
                                             (currentWinnerIndex % combinedPool.size) + 1,
                                             combinedPool.size
                                         ),
-                                        color = OnlySexText,
+                                        color = DesiresText,
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Bold,
                                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
@@ -218,21 +203,21 @@ internal fun MatchesResultView(
                         items(combinedPool) { item ->
                             val itemColor = if (item in exactMatches) DesiresPink else DesiresCyan
                             Surface(
-                                shape = RoundedCornerShape(16.dp),
-                                color = OnlySexSurface,
+                                shape = RoundedCornerShape(20.dp),
+                                color = DesiresSurface,
                                 border = BorderStroke(1.dp, itemColor.copy(alpha = 0.5f)),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Text(
                                         text = if (isRu) item.titleRu else item.titleEn,
-                                        color = OnlySexText,
+                                        color = DesiresText,
                                         fontSize = 16.sp,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
                                         text = if (isRu) item.descriptionRu else item.descriptionEn,
-                                        color = OnlySexSecondaryText,
+                                        color = DesiresSecondaryText,
                                         fontSize = 13.sp,
                                         lineHeight = 18.sp
                                     )
@@ -261,11 +246,11 @@ internal fun MatchesResultView(
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-            ModernGradientButton(
+            DesiresPrimaryButton(
                 text = stringResource(Res.string.desires_play_again),
                 onClick = onPlayAgain
             )
-            ModernGlassButton(
+            DesiresSecondaryButton(
                 text = stringResource(Res.string.desires_back_table),
                 onClick = onBackToHub
             )

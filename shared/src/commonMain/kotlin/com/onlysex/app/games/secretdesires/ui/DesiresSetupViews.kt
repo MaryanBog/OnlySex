@@ -16,8 +16,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -35,10 +33,6 @@ import com.onlysex.app.games.secretdesires.model.SwipeVote
 import com.onlysex.app.games.secretdesires.model.DesireCard
 import com.onlysex.app.games.secretdesires.model.DesireCategory
 import com.onlysex.app.core.model.Gender
-import com.onlysex.app.core.theme.OnlySexBackground
-import com.onlysex.app.core.theme.OnlySexSecondaryText
-import com.onlysex.app.core.theme.OnlySexSurface
-import com.onlysex.app.core.theme.OnlySexText
 import onlysex.shared.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -49,8 +43,8 @@ internal fun DesiresWelcomeView(
     onBack: () -> Unit
 ) {
     Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.SpaceBetween
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -76,15 +70,16 @@ internal fun DesiresWelcomeView(
 
             Text(
                 text = stringResource(Res.string.hub_desires_title),
-                color = OnlySexText,
-                fontSize = 32.sp,
-                fontWeight = FontWeight.ExtraBold,
+                color = DesiresText,
+                fontSize = 20.sp,
+                lineHeight = 26.sp,
+                fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
 
             Text(
                 text = stringResource(Res.string.desires_tagline),
-                color = OnlySexSecondaryText,
+                color = DesiresSecondaryText,
                 fontSize = 15.sp,
                 textAlign = TextAlign.Center,
                 lineHeight = 22.sp
@@ -115,11 +110,11 @@ internal fun DesiresWelcomeView(
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            ModernGradientButton(
+            DesiresPrimaryButton(
                 text = stringResource(Res.string.desires_start_btn),
                 onClick = onStart
             )
-            ModernGlassButton(
+            DesiresSecondaryButton(
                 text = stringResource(Res.string.desires_back_table),
                 onClick = onBack
             )
@@ -135,9 +130,9 @@ internal fun HowItWorksStep(
     accent: Color
 ) {
     Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = OnlySexSurface.copy(alpha = 0.75f),
-        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f)),
+        shape = RoundedCornerShape(20.dp),
+        color = DesiresSurface.copy(alpha = 0.75f),
+        border = BorderStroke(1.dp, DesiresOutline.copy(alpha = 0.35f)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
@@ -156,19 +151,19 @@ internal fun HowItWorksStep(
                     text = number,
                     color = accent,
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.ExtraBold
+                    fontWeight = FontWeight.Bold
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = title,
-                    color = OnlySexText,
+                    color = DesiresText,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = subtitle,
-                    color = OnlySexSecondaryText,
+                    color = DesiresSecondaryText,
                     fontSize = 12.sp,
                     lineHeight = 17.sp
                 )
@@ -187,8 +182,8 @@ internal fun DesiresPlayersView(
     onBack: () -> Unit
 ) {
     Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.SpaceBetween
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
@@ -199,22 +194,23 @@ internal fun DesiresPlayersView(
             )
             Text(
                 text = stringResource(Res.string.desires_who_playing),
-                color = OnlySexText,
-                fontSize = 28.sp,
-                fontWeight = FontWeight.ExtraBold
+                color = DesiresText,
+                fontSize = 20.sp,
+                lineHeight = 26.sp,
+                fontWeight = FontWeight.Bold
             )
             Text(
                 text = stringResource(Res.string.desires_tap_gender),
-                color = OnlySexSecondaryText,
+                color = DesiresSecondaryText,
                 fontSize = 14.sp
             )
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
             Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = OnlySexSurface,
-                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f)),
+                shape = RoundedCornerShape(20.dp),
+                color = DesiresSurface,
+                border = BorderStroke(1.dp, DesiresOutline.copy(alpha = 0.35f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(modifier = Modifier.padding(5.dp)) {
@@ -232,7 +228,7 @@ internal fun DesiresPlayersView(
                         ) {
                             Text(
                                 text = stringResource(Res.string.desires_players_count, count),
-                                color = if (selected) DesiresCyan else OnlySexSecondaryText,
+                                color = if (selected) DesiresCyan else DesiresSecondaryText,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold,
                                 textAlign = TextAlign.Center,
@@ -255,8 +251,8 @@ internal fun DesiresPlayersView(
 
                     Surface(
                         onClick = { onGenderCycle(i) },
-                        shape = RoundedCornerShape(18.dp),
-                        color = OnlySexSurface.copy(alpha = 0.85f),
+                        shape = RoundedCornerShape(20.dp),
+                        color = DesiresSurface.copy(alpha = 0.85f),
                         border = BorderStroke(1.5.dp, dotColor.copy(alpha = 0.55f)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -269,7 +265,7 @@ internal fun DesiresPlayersView(
                                 Box(modifier = Modifier.size(14.dp).clip(CircleShape).background(dotColor))
                                 Text(
                                     text = stringResource(Res.string.desires_partner_num, i + 1),
-                                    color = OnlySexSecondaryText,
+                                    color = DesiresSecondaryText,
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.SemiBold
                                 )
@@ -280,7 +276,7 @@ internal fun DesiresPlayersView(
                             ) {
                                 Text(
                                     text = "$genderLabel  ↻",
-                                    color = OnlySexText,
+                                    color = DesiresText,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
@@ -293,11 +289,11 @@ internal fun DesiresPlayersView(
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            ModernGradientButton(
+            DesiresPrimaryButton(
                 text = stringResource(Res.string.desires_continue),
                 onClick = onContinue
             )
-            ModernGlassButton(
+            DesiresSecondaryButton(
                 text = stringResource(Res.string.desires_back),
                 onClick = onBack
             )
@@ -338,9 +334,10 @@ internal fun DesiresCategoriesView(
                 )
                 Text(
                     text = stringResource(Res.string.desires_deck_vibes),
-                    color = OnlySexText,
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.ExtraBold
+                    color = DesiresText,
+                    fontSize = 20.sp,
+                    lineHeight = 26.sp,
+                    fontWeight = FontWeight.Bold
                 )
             }
 
@@ -349,11 +346,11 @@ internal fun DesiresCategoriesView(
                     Surface(
                         onClick = onSelectAll,
                         shape = RoundedCornerShape(10.dp),
-                        color = OnlySexSurface
+                        color = DesiresSurface
                     ) {
                         Text(
                             text = stringResource(Res.string.desires_all),
-                            color = OnlySexSecondaryText,
+                            color = DesiresSecondaryText,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
@@ -397,18 +394,18 @@ internal fun DesiresCategoriesView(
                         Surface(
                             onClick = { onToggleCategory(cat) },
                             shape = RoundedCornerShape(20.dp),
-                            color = if (checked) accent.copy(alpha = 0.18f) else OnlySexSurface.copy(alpha = 0.55f),
+                            color = if (checked) accent.copy(alpha = 0.18f) else DesiresSurface.copy(alpha = 0.55f),
                             border = BorderStroke(
                                 width = if (checked) 1.5.dp else 1.dp,
-                                color = if (checked) accent else Color.White.copy(alpha = 0.08f)
+                                color = if (checked) accent else DesiresOutline.copy(alpha = 0.35f)
                             ),
                             modifier = Modifier
                                 .weight(1f)
-                                .height(132.dp)
+                                .heightIn(min = 132.dp)
                         ) {
                             Column(
                                 modifier = Modifier
-                                    .fillMaxSize()
+                                    .fillMaxWidth()
                                     .padding(14.dp),
                                 verticalArrangement = Arrangement.SpaceBetween
                             ) {
@@ -419,16 +416,16 @@ internal fun DesiresCategoriesView(
                                 ) {
                                     Text(
                                         text = categoryIcon(cat),
-                                        color = if (checked) accent else OnlySexSecondaryText.copy(alpha = 0.4f),
+                                        color = if (checked) accent else DesiresSecondaryText.copy(alpha = 0.4f),
                                         fontSize = 18.sp
                                     )
                                     Surface(
                                         shape = CircleShape,
-                                        color = if (checked) accent.copy(alpha = 0.25f) else OnlySexBackground
+                                        color = if (checked) accent.copy(alpha = 0.25f) else DesiresBackground
                                     ) {
                                         Text(
                                             text = if (checked) "✓ $countInCat" else "$countInCat",
-                                            color = if (checked) accent else OnlySexSecondaryText,
+                                            color = if (checked) accent else DesiresSecondaryText,
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold,
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
@@ -439,7 +436,7 @@ internal fun DesiresCategoriesView(
                                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Text(
                                         text = categoryTitle(cat),
-                                        color = OnlySexText,
+                                        color = DesiresText,
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Bold,
                                         lineHeight = 19.sp,
@@ -448,7 +445,7 @@ internal fun DesiresCategoriesView(
                                     )
                                     Text(
                                         text = categoryTag(cat),
-                                        color = OnlySexSecondaryText,
+                                        color = DesiresSecondaryText,
                                         fontSize = 12.sp,
                                         lineHeight = 16.sp,
                                         maxLines = 2,
@@ -463,11 +460,11 @@ internal fun DesiresCategoriesView(
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            ModernGradientButton(
+            DesiresPrimaryButton(
                 text = stringResource(Res.string.desires_start_swiping, roundCount),
                 onClick = onStartSwiping
             )
-            ModernGlassButton(
+            DesiresSecondaryButton(
                 text = stringResource(Res.string.desires_back),
                 onClick = onBack
             )
@@ -490,15 +487,15 @@ internal fun PassDeviceView(
     }
 
     Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(modifier = Modifier.height(12.dp))
 
         Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = OnlySexSurface,
+            shape = RoundedCornerShape(20.dp),
+            color = DesiresSurface,
             border = BorderStroke(2.dp, color),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -510,19 +507,20 @@ internal fun PassDeviceView(
                 Box(modifier = Modifier.size(20.dp).clip(CircleShape).background(color))
                 Text(
                     text = stringResource(Res.string.desires_pass_phone),
-                    color = OnlySexSecondaryText,
+                    color = DesiresSecondaryText,
                     fontSize = 16.sp
                 )
                 Text(
                     text = stringResource(Res.string.desires_partner_gender, playerIndex + 1, genderLabel),
-                    color = OnlySexText,
-                    fontSize = 26.sp,
+                    color = DesiresText,
+                    fontSize = 20.sp,
+                    lineHeight = 26.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
                 Text(
                     text = stringResource(Res.string.desires_pass_hint),
-                    color = OnlySexSecondaryText,
+                    color = DesiresSecondaryText,
                     fontSize = 14.sp,
                     textAlign = TextAlign.Center,
                     lineHeight = 20.sp
@@ -531,12 +529,12 @@ internal fun PassDeviceView(
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-            ModernGradientButton(
+            DesiresPrimaryButton(
                 text = stringResource(Res.string.desires_ready_btn),
                 onClick = onReady,
-                colors = listOf(color, DesiresViolet)
+                accent = color
             )
-            ModernGlassButton(
+            DesiresSecondaryButton(
                 text = stringResource(Res.string.desires_back),
                 onClick = onBack
             )
