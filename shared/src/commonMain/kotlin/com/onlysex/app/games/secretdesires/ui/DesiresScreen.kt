@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import com.onlysex.app.navigation.SystemBack
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,6 +49,15 @@ fun DesiresScreen(
     val (phase, playerCount, playerGenders, selectedCategories, activeDeck,
         currentPlayerIndex, currentCardIndex, allVotes) = session
 
+    SystemBack(true) {
+        when (phase) {
+            DesiresPhase.WELCOME, DesiresPhase.RESULTS -> onBackToHub()
+            DesiresPhase.PLAYERS -> session = session.copy(phase = DesiresPhase.WELCOME)
+            DesiresPhase.CATEGORIES -> session = session.copy(phase = DesiresPhase.PLAYERS)
+            DesiresPhase.PASS_DEVICE, DesiresPhase.SWIPING -> session = DesiresEngine.resetRound(session)
+        }
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -78,7 +88,7 @@ fun DesiresScreen(
                         onGenderCycle = { idx ->
                             session = DesiresEngine.cycleGender(session, idx)
                         },
-                        onContinue = { session = session.copy(phase = DesiresPhase.CATEGORIES) },
+                        onContinue = { session = DesiresEngine.resetRound(session) },
                         onBack = { session = session.copy(phase = DesiresPhase.WELCOME) }
                     )
                 }
@@ -108,7 +118,7 @@ fun DesiresScreen(
                         onReady = {
                             session = DesiresEngine.ready(session)
                         },
-                        onBack = { session = session.copy(phase = DesiresPhase.CATEGORIES) }
+                        onBack = { session = DesiresEngine.resetRound(session) }
                     )
                 }
 
@@ -127,7 +137,7 @@ fun DesiresScreen(
                             onVote = { vote ->
                                 session = DesiresEngine.vote(session, vote)
                             },
-                            onExit = { session = session.copy(phase = DesiresPhase.CATEGORIES) }
+                            onExit = { session = DesiresEngine.resetRound(session) }
                         )
                     }
                 }
@@ -138,7 +148,7 @@ fun DesiresScreen(
                         deck = activeDeck,
                         playerCount = playerCount,
                         allVotes = allVotes,
-                        onPlayAgain = { session = session.copy(phase = DesiresPhase.CATEGORIES) },
+                        onPlayAgain = { session = DesiresEngine.resetRound(session) },
                         onBackToHub = onBackToHub
                     )
                 }

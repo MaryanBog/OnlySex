@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import com.onlysex.app.navigation.SystemBack
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -31,6 +32,7 @@ private val Accent = Color(0xFF5EEAD4)
 fun IntimateSignalsScreen(onBackToHub: () -> Unit) {
     val controls = rememberSignalControls()
     var page by remember { mutableStateOf(SignalsPage.HOME) }
+    SystemBack(true) { if (page == SignalsPage.HOME) onBackToHub() else page = page.back() }
     if (page == SignalsPage.DURING) {
         DuringScreen(controls) { page = page.back() }
         return

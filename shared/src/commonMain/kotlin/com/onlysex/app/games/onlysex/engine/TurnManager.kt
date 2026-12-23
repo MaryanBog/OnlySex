@@ -14,6 +14,7 @@ object TurnManager {
         playerCount: Int
     ): Int {
         require(playerCount in 1..3)
+        require(currentPlayerIndex in 0 until playerCount)
         return (currentPlayerIndex + 1) % playerCount
     }
 }

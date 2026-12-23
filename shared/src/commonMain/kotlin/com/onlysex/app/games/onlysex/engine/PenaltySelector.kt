@@ -21,6 +21,7 @@ object PenaltySelector {
         availableToyIds: Set<String>,
         optionCount: Int = 3
     ): List<Penalty> {
+        if (players.size !in 1..3 || activePlayerIndex !in players.indices || optionCount <= 0) return emptyList()
         val activePlayer = players[activePlayerIndex]
 
         val compatiblePenalties = penalties.filter { penalty ->
@@ -77,6 +78,7 @@ object PenaltySelector {
         players: List<Player>,
         activePlayerIndex: Int
     ): SelectedPenalty? {
+        if (players.size !in 1..3 || activePlayerIndex !in players.indices) return null
         val otherPlayerIndices = players.indices
             .filter { index ->
                 index != activePlayerIndex

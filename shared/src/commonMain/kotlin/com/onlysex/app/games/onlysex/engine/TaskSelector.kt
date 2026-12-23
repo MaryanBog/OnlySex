@@ -23,6 +23,7 @@ object TaskSelector {
         usedTaskIds: Set<String>,
         lastTaskId: String?
     ): SelectedGameTask? {
+        if (players.size !in 1..3 || activePlayerIndex !in players.indices) return null
         val compatibleTasks = tasks
             .filter { task ->
                 task.level == intensityLevel &&

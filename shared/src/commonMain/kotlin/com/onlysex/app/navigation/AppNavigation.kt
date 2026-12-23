@@ -21,7 +21,7 @@ import com.onlysex.app.games.onlysex.ui.totems.TotemSelectionScreen
 import com.onlysex.app.games.onlysex.ui.toys.ToySelectionScreen
 import com.onlysex.app.games.onlysex.ui.welcome.WelcomeScreen
 
-private enum class AppScreen {
+internal enum class AppScreen {
     HUB,
     WELCOME,
     PLAYER_COUNT,
@@ -35,6 +35,18 @@ private enum class AppScreen {
     GAME_OVER,
     DESIRES,
     INTIMATE_SIGNALS
+}
+
+internal fun AppScreen.back(playerCount: Int): AppScreen = when (this) {
+    AppScreen.HUB, AppScreen.WELCOME, AppScreen.PLAYER_COUNT, AppScreen.GAME_OVER,
+    AppScreen.DESIRES, AppScreen.INTIMATE_SIGNALS -> AppScreen.HUB
+    AppScreen.PLAYER_SETUP -> AppScreen.PLAYER_COUNT
+    AppScreen.TOTEM_SELECTION -> AppScreen.PLAYER_SETUP
+    AppScreen.TOY_SELECTION -> AppScreen.TOTEM_SELECTION
+    AppScreen.INTENSITY -> AppScreen.TOY_SELECTION
+    AppScreen.PENALTY_SELECTION -> AppScreen.INTENSITY
+    AppScreen.SETUP_SUMMARY -> if (playerCount == 1) AppScreen.INTENSITY else AppScreen.PENALTY_SELECTION
+    AppScreen.GAME -> AppScreen.GAME_OVER
 }
 
 @Composable
@@ -55,6 +67,18 @@ fun AppNavigation() {
     var selectedToyIds by remember { mutableStateOf<Set<String>>(emptySet()) }
     var selectedIntensityLevel by remember { mutableStateOf(1) }
 
+    fun returnToHub() {
+        players = emptyList()
+        selectedToyIds = emptySet()
+        selectedIntensityLevel = 1
+        selectedPlayerCount = 2
+        currentScreen = AppScreen.HUB
+    }
+    SystemBack(currentScreen !in setOf(AppScreen.HUB, AppScreen.DESIRES, AppScreen.INTIMATE_SIGNALS)) {
+        val target = currentScreen.back(selectedPlayerCount)
+        if (target == AppScreen.HUB) returnToHub() else currentScreen = target
+    }
+
     CompositionLocalProvider(LocalAppLanguage provides selectedLanguage) {
         OnlySexModuleTheme(currentScreen != AppScreen.HUB && currentScreen != AppScreen.DESIRES && currentScreen != AppScreen.INTIMATE_SIGNALS) {
         when (currentScreen) {
@@ -73,7 +97,7 @@ fun AppNavigation() {
                     selectedLanguage = selectedLanguage,
                     onLanguageChange = { language -> customAppLocale = language.code },
                     onStartGame = { currentScreen = AppScreen.PLAYER_COUNT },
-                    onBackToHub = { currentScreen = AppScreen.HUB }
+                    onBackToHub = { returnToHub() }
                 )
             }
 
@@ -83,7 +107,7 @@ fun AppNavigation() {
                         selectedPlayerCount = playerCount
                         currentScreen = AppScreen.PLAYER_SETUP
                     },
-                    onBack = { currentScreen = AppScreen.HUB }
+                    onBack = { returnToHub() }
                 )
             }
 
@@ -167,23 +191,19 @@ fun AppNavigation() {
             AppScreen.GAME_OVER -> {
                 GameOverScreen(
                     onEndSession = {
-                        players = emptyList()
-                        selectedToyIds = emptySet()
-                        selectedIntensityLevel = 1
-                        selectedPlayerCount = 2
-                        currentScreen = AppScreen.HUB
+                        returnToHub()
                     }
                 )
             }
 
             AppScreen.INTIMATE_SIGNALS -> IntimateSignalsScreen(
-                onBackToHub = { currentScreen = AppScreen.HUB }
+                onBackToHub = { returnToHub() }
             )
 
             AppScreen.DESIRES -> {
                 DesiresScreen(
                     selectedLanguage = selectedLanguage,
-                    onBackToHub = { currentScreen = AppScreen.HUB }
+                    onBackToHub = { returnToHub() }
                 )
             }
         }

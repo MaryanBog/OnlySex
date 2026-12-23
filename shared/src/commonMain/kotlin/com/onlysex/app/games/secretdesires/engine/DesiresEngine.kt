@@ -11,6 +11,7 @@ internal object DesiresEngine {
         DefaultDesireDeck.filter { it.category in categories && (playerCount == 2 || it.supportsTrio) }
 
     fun cycleGender(state: DesiresSession, index: Int): DesiresSession {
+        if (index !in state.playerGenders.indices) return state
         val genders = Gender.entries
         val next = genders[(genders.indexOf(state.playerGenders[index]) + 1) % genders.size]
         return state.copy(playerGenders = state.playerGenders.toMutableList().apply { set(index, next) })
@@ -27,7 +28,13 @@ internal object DesiresEngine {
         currentPlayerIndex = 0, currentCardIndex = 0, allVotes = emptyMap(), phase = DesiresPhase.PASS_DEVICE
     )
 
-    fun ready(state: DesiresSession) = state.copy(currentCardIndex = 0, phase = DesiresPhase.SWIPING)
+    fun resetRound(state: DesiresSession) = state.copy(
+        phase = DesiresPhase.CATEGORIES, activeDeck = emptyList(),
+        currentPlayerIndex = 0, currentCardIndex = 0, allVotes = emptyMap()
+    )
+
+    fun ready(state: DesiresSession) = if (state.phase == DesiresPhase.PASS_DEVICE)
+        state.copy(currentCardIndex = 0, phase = DesiresPhase.SWIPING) else state
 
     fun advancePlayer(state: DesiresSession) = if (state.currentPlayerIndex + 1 < state.playerCount)
         state.copy(currentPlayerIndex = state.currentPlayerIndex + 1, phase = DesiresPhase.PASS_DEVICE)

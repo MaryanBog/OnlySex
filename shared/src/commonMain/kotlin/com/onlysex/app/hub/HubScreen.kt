@@ -12,6 +12,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -121,7 +122,7 @@ fun HubScreen(
                         imageRes = Res.drawable.card_onlysex,
                         borderColor = Color(0xFFFF3D7F),
                         onClick = onOpenGame,
-                        modifier = Modifier.weight(1f).height(cardHeight)
+                        modifier = Modifier.testTag("hub_onlysex").weight(1f).height(cardHeight)
                     )
 
                     TableArtCard(
@@ -131,7 +132,7 @@ fun HubScreen(
                         imageRes = Res.drawable.card_secret_desires,
                         borderColor = Color(0xFF38BDF8),
                         onClick = onOpenSecretDesires,
-                        modifier = Modifier.weight(1f).height(cardHeight)
+                        modifier = Modifier.testTag("hub_desires").weight(1f).height(cardHeight)
                     )
 
                     TableArtCard(
@@ -141,7 +142,7 @@ fun HubScreen(
                         imageRes = Res.drawable.card_edging_duel,
                         borderColor = Color(0xFF5EEAD4),
                         onClick = onOpenIntimateSignals,
-                        modifier = Modifier.weight(1f).height(cardHeight)
+                        modifier = Modifier.testTag("hub_signals").weight(1f).height(cardHeight)
                     )
                 }
             } else {
@@ -158,7 +159,7 @@ fun HubScreen(
                         imageRes = Res.drawable.card_onlysex,
                         borderColor = Color(0xFFFF3D7F),
                         onClick = onOpenGame,
-                        modifier = Modifier.weight(1f).height(cardHeight)
+                        modifier = Modifier.testTag("hub_onlysex").weight(1f).height(cardHeight)
                     )
 
                     TableArtCard(
@@ -168,7 +169,7 @@ fun HubScreen(
                         imageRes = Res.drawable.card_secret_desires,
                         borderColor = Color(0xFF38BDF8),
                         onClick = onOpenSecretDesires,
-                        modifier = Modifier.weight(1f).height(cardHeight)
+                        modifier = Modifier.testTag("hub_desires").weight(1f).height(cardHeight)
                     )
                 }
 
@@ -179,7 +180,7 @@ fun HubScreen(
                     imageRes = Res.drawable.card_edging_duel,
                     borderColor = Color(0xFF5EEAD4),
                     onClick = onOpenIntimateSignals,
-                    modifier = Modifier.widthIn(max = 184.dp).fillMaxWidth().height(cardHeight)
+                    modifier = Modifier.testTag("hub_signals").widthIn(max = 184.dp).fillMaxWidth().height(cardHeight)
                 )
             }
         }
