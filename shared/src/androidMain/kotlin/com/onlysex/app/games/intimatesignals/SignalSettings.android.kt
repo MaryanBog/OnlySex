@@ -17,8 +17,8 @@ import com.onlysex.app.core.localization.LocalAppLanguage
     val prefs = remember(context) { context.getSharedPreferences("intimate_signals_settings", Context.MODE_PRIVATE) }
     var engine by remember { mutableStateOf<TextToSpeech?>(null) }
     val controls = remember(prefs, view) {
-        SignalControls(SignalSettings(prefs.getBoolean("voice", false), prefs.getBoolean("vibration", false), prefs.getBoolean("awake", true), prefs.getBoolean("dim", true)),
-            { s -> prefs.edit().putBoolean("voice", s.voice).putBoolean("vibration", s.vibration).putBoolean("awake", s.awake).putBoolean("dim", s.dim).apply() },
+        SignalControls(readSignalSettings { key, fallback -> prefs.getBoolean(key, fallback) },
+            { s -> val editor = prefs.edit(); writeSignalSettings(s) { key, value -> editor.putBoolean(key, value) }; editor.apply() },
             { message -> engine?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "signal") },
             { view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS) }, { engine?.stop() })
     }

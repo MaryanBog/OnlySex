@@ -17,9 +17,9 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun SignalSummaryCards(wide: Boolean, accent: Color, labels: List<StringResource>, glyphs: List<SignalGlyph>, limits: Boolean, values: @Composable (Int, Int) -> List<String>) {
     @Composable fun Partner(player: Int, modifier: Modifier) {
-        Surface(modifier = modifier, color = Color(0xFF1C292B), shape = RoundedCornerShape(18.dp)) {
+        Surface(modifier = modifier, color = Color(0xFF1C292B), shape = RoundedCornerShape(20.dp)) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(stringResource(Res.string.signals_002, player + 1), color = accent, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Text(stringResource(Res.string.signals_002, player + 1), color = accent, fontWeight = FontWeight.Bold, fontSize = 20.sp)
                 for (index in labels.indices) {
                     val items = values(player, index)
                     val tint = if (limits && index == 2) Color(0xFFF1ADB9) else if (index == 1) Color(0xFFA8E2CF) else accent
@@ -46,7 +46,7 @@ internal fun SignalSummaryCards(wide: Boolean, accent: Color, labels: List<Strin
 
 @Composable
 internal fun SignalSummaryAdvice(accent: Color, advice: StringResource) {
-    Surface(color = accent.copy(alpha = 0.10f), shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+    Surface(color = accent.copy(alpha = 0.10f), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             SignalIcon(SignalGlyph.TALK, accent, Modifier.size(24.dp))
             Text(stringResource(advice), color = Color(0xFFE7F7F3), modifier = Modifier.weight(1f))

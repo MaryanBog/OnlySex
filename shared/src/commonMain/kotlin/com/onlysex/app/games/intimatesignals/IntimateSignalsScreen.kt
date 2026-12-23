@@ -18,7 +18,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private enum class SignalsPage { HOME, BEFORE, DURING, AFTER, SETTINGS }
+internal enum class SignalsPage { HOME, BEFORE, DURING, AFTER, SETTINGS;
+    fun back(): SignalsPage = HOME
+    fun open(target: SignalsPage): SignalsPage = if (this == HOME) target else this
+}
 private val Background = Color(0xFF101719)
 private val Accent = Color(0xFF5EEAD4)
 
@@ -27,7 +30,7 @@ fun IntimateSignalsScreen(onBackToHub: () -> Unit) {
     val controls = rememberSignalControls()
     var page by remember { mutableStateOf(SignalsPage.HOME) }
     if (page == SignalsPage.DURING) {
-        DuringScreen(controls) { page = SignalsPage.HOME }
+        DuringScreen(controls) { page = page.back() }
         return
     }
     val pageAccent = if (page == SignalsPage.BEFORE) Color(0xFFE5BB79) else Accent
@@ -41,12 +44,12 @@ fun IntimateSignalsScreen(onBackToHub: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(if (wide) 8.dp else 16.dp)
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { if (page == SignalsPage.HOME) onBackToHub() else page = SignalsPage.HOME }) {
+            TextButton(onClick = { if (page == SignalsPage.HOME) onBackToHub() else page = page.back() }) {
                 SignalIcon(SignalGlyph.BACK, pageAccent, Modifier.size(20.dp))
                 Text(stringResource(Res.string.signals_064), color = pageAccent)
             }
             Spacer(Modifier.weight(1f))
-            if (page == SignalsPage.HOME) TextButton(onClick = { page = SignalsPage.SETTINGS }) {
+            if (page == SignalsPage.HOME) TextButton(onClick = { page = page.open(SignalsPage.SETTINGS) }) {
                 SignalIcon(SignalGlyph.SETTINGS, Accent, Modifier.size(20.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(Res.string.signals_105), color = Accent)
@@ -57,18 +60,18 @@ fun IntimateSignalsScreen(onBackToHub: () -> Unit) {
         when (page) {
             SignalsPage.HOME -> {
                 Text(stringResource(Res.string.signals_106), color = Color(0xFF91B4AD))
-                SectionCard(SignalGlyph.SUN, stringResource(Res.string.signals_024), stringResource(Res.string.signals_107), Color(0xFF302B24), Color(0xFFE5BB79)) { page = SignalsPage.BEFORE }
-                SectionCard(SignalGlyph.PULSE, stringResource(Res.string.signals_108), stringResource(Res.string.signals_109), Color(0xFF32252D), Color(0xFFE6A2BA)) { page = SignalsPage.DURING }
-                SectionCard(SignalGlyph.TALK, stringResource(Res.string.signals_085), stringResource(Res.string.signals_110), Color(0xFF1B3433), Accent) { page = SignalsPage.AFTER }
+                SectionCard(SignalGlyph.SUN, stringResource(Res.string.signals_024), stringResource(Res.string.signals_107), Color(0xFF302B24), Color(0xFFE5BB79)) { page = page.open(SignalsPage.BEFORE) }
+                SectionCard(SignalGlyph.PULSE, stringResource(Res.string.signals_108), stringResource(Res.string.signals_109), Color(0xFF32252D), Color(0xFFE6A2BA)) { page = page.open(SignalsPage.DURING) }
+                SectionCard(SignalGlyph.TALK, stringResource(Res.string.signals_085), stringResource(Res.string.signals_110), Color(0xFF1B3433), Accent) { page = page.open(SignalsPage.AFTER) }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     SignalIcon(SignalGlyph.SHIELD, Color(0xFF91B4AD), Modifier.size(18.dp))
                     Text(stringResource(Res.string.signals_111), color = Color(0xFF91B4AD), fontSize = 12.sp)
                 }
             }
-            SignalsPage.BEFORE -> BeforeScreen(wide) { page = SignalsPage.HOME }
+            SignalsPage.BEFORE -> BeforeScreen(wide) { page = page.back() }
             SignalsPage.DURING -> Unit
-            SignalsPage.AFTER -> AfterScreen(wide) { page = SignalsPage.HOME }
-            SignalsPage.SETTINGS -> SignalSettingsScreen(controls)
+            SignalsPage.AFTER -> AfterScreen(wide) { page = page.back() }
+            SignalsPage.SETTINGS -> SignalSettingsScreen(controls, wide)
         }
     }
     }

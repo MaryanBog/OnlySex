@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.onlysex.app.games.onlysex.ui.game.KeepScreenAwake
 
-private enum class Signal(val label: StringResource, val message: StringResource, val glyph: SignalGlyph, val color: Long, val tint: Long) {
+internal enum class Signal(val label: StringResource, val message: StringResource, val glyph: SignalGlyph, val color: Long, val tint: Long) {
     LIKE(Res.string.signals_044, Res.string.signals_045, SignalGlyph.HEART, 0xFF1B3631, 0xFF83D9BD),
     CONTINUE(Res.string.signals_046, Res.string.signals_047, SignalGlyph.CHECK, 0xFF1B3631, 0xFF83D9BD),
     SLOWER(Res.string.signals_048, Res.string.signals_049, SignalGlyph.DOWN, 0xFF253340, 0xFF9DC5E7),
@@ -31,17 +31,40 @@ private enum class Signal(val label: StringResource, val message: StringResource
     STOP(Res.string.signals_058, Res.string.signals_058, SignalGlyph.STOP, 0xFF872B3D, 0xFFFFFFFF)
 }
 
+internal class DuringSession(private val controls: SignalControls) {
+    var selected by mutableStateOf<Signal?>(null)
+        private set
+    val keepAwake get() = controls.settings.awake && selected != Signal.STOP
+    val dim get() = controls.settings.dim && controls.dimSupported && selected != Signal.STOP
+
+    fun send(item: Signal, message: String) {
+        if (selected == Signal.STOP) return
+        selected = item
+        controls.send(message)
+    }
+
+    fun resume() {
+        if (selected == Signal.STOP) return
+        controls.stopVoice()
+        selected = null
+    }
+
+    fun finish(onFinish: () -> Unit) {
+        controls.stopVoice()
+        onFinish()
+    }
+}
+
 @Composable
 internal fun DuringScreen(controls: SignalControls, onFinish: () -> Unit) {
-    var selected by remember { mutableStateOf<Signal?>(null) }
-    val signal = selected
-    if (controls.settings.awake && signal != Signal.STOP) KeepScreenAwake()
-    SignalBrightness(controls.settings.dim && signal != Signal.STOP)
+    val session = remember(controls) { DuringSession(controls) }
+    val signal = session.selected
+    if (session.keepAwake) KeepScreenAwake()
+    SignalBrightness(session.dim)
     DisposableEffect(controls) { onDispose { controls.stopVoice() } }
     val spoken = Signal.entries.map { stringResource(it.label) }
     fun send(item: Signal) {
-        selected = item
-        controls.send(spoken[item.ordinal])
+        session.send(item, spoken[item.ordinal])
     }
     BoxWithConstraints(Modifier.fillMaxSize().background(Color(0xFF101719)).safeDrawingPadding()) {
     val wide = maxWidth > maxHeight && maxWidth >= 600.dp
@@ -52,28 +75,28 @@ internal fun DuringScreen(controls: SignalControls, onFinish: () -> Unit) {
         if (signal != null) {
             Surface(
                 modifier = Modifier.weight(1f).fillMaxWidth(),
-                color = Color(signal.color), shape = RoundedCornerShape(24.dp)
+                color = Color(signal.color), shape = RoundedCornerShape(20.dp)
             ) {
-                Column(Modifier.padding(20.dp).verticalScroll(rememberScrollState()),
+                Column(Modifier.padding(horizontal = 24.dp, vertical = 20.dp).verticalScroll(rememberScrollState()),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
                     SignalIcon(signal.glyph, Color(signal.tint), Modifier.size(64.dp))
-                    Text(stringResource(signal.message), color = Color(signal.tint), fontSize = 36.sp,
-                        fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                    Text(stringResource(signal.message), color = Color(signal.tint), fontSize = 32.sp, lineHeight = 40.sp,
+                        fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, softWrap = true)
                     if (signal == Signal.STOP) Text(stringResource(Res.string.signals_059), color = Color.White, textAlign = TextAlign.Center)
                     if (signal == Signal.PAUSE) Text(stringResource(Res.string.signals_060), color = Color.White, textAlign = TextAlign.Center)
                 }
             }
             Spacer(Modifier.height(12.dp))
             if (signal != Signal.STOP) {
-                Button(onClick = { controls.stopVoice(); selected = null }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE6A2BA), contentColor = Color(0xFF101719))) { Text(stringResource(Res.string.signals_061)) }
+                Button(onClick = { session.resume() }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE6A2BA), contentColor = Color(0xFF101719))) { Text(stringResource(Res.string.signals_061)) }
                 SignalButton(Signal.STOP, Modifier.fillMaxWidth()) { send(Signal.STOP) }
             } else {
-                Button(onClick = { selected = null; onFinish() }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE6A2BA), contentColor = Color(0xFF101719))) { Text(stringResource(Res.string.signals_043)) }
+                Button(onClick = { session.finish(onFinish) }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE6A2BA), contentColor = Color(0xFF101719))) { Text(stringResource(Res.string.signals_043)) }
             }
         } else {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onFinish) {
+                TextButton(onClick = { session.finish(onFinish) }) {
                     SignalIcon(SignalGlyph.BACK, Color(0xFFE6A2BA), Modifier.size(20.dp))
                     Text(stringResource(Res.string.signals_064), color = Color(0xFFE6A2BA))
                 }
@@ -83,7 +106,7 @@ internal fun DuringScreen(controls: SignalControls, onFinish: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(if (wide) 8.dp else 12.dp)) {
                 if (!wide) SignalIcon(SignalGlyph.PULSE, Color(0xFFE6A2BA), Modifier.size(48.dp))
                 Text(stringResource(Res.string.signals_title), color = Color(0xFFE7F7F3), fontSize = 28.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                Text(stringResource(Res.string.signals_108), color = Color(0xFFE6A2BA), fontWeight = FontWeight.Bold)
+                Text(stringResource(Res.string.signals_108), color = Color(0xFFE6A2BA), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Text(stringResource(Res.string.signals_062), color = Color(0xFF91B4AD), textAlign = TextAlign.Center)
                 Column(Modifier.widthIn(max = if (wide) 760.dp else 480.dp).fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(10.dp)) {
