@@ -33,11 +33,13 @@ fun WelcomeScreen(
         mutableStateOf(false)
     }
 
+    BoxWithConstraints(Modifier.fillMaxSize().background(ModuleBackground).safeDrawingPadding()) {
+    val wide = maxWidth > maxHeight && maxWidth >= 520.dp
     Column(
-        modifier = Modifier.fillMaxSize().background(ModuleBackground)
-            .verticalScroll(rememberScrollState()).padding(20.dp),
+        modifier = Modifier.fillMaxSize()
+            .verticalScroll(rememberScrollState()).padding(if (wide) 8.dp else 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(if (wide) 6.dp else 16.dp)
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onBackToHub) {
@@ -59,7 +61,7 @@ fun WelcomeScreen(
                 }
             }
         }
-        SignalIcon(SignalGlyph.HEART, ModuleAccent, Modifier.size(48.dp))
+        if (!wide) SignalIcon(SignalGlyph.HEART, ModuleAccent, Modifier.size(48.dp))
         Text("OnlySex", color = ModuleText, fontSize = 28.sp, lineHeight = 35.sp, fontWeight = FontWeight.Bold)
         Surface(onClick = onStartGame, modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth(),
             color = ModuleSurface, shape = RoundedCornerShape(20.dp)) {
@@ -76,4 +78,5 @@ fun WelcomeScreen(
             }
         }
     }
+}
 }

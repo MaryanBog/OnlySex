@@ -52,6 +52,7 @@ fun DesiresScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(DesiresBackground)
+            .safeDrawingPadding()
     ) {
 
         Column(

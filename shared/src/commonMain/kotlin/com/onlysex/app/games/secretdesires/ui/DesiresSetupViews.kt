@@ -42,17 +42,11 @@ internal fun DesiresWelcomeView(
     onStart: () -> Unit,
     onBack: () -> Unit
 ) {
-    Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
-    ) {
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val wide = maxWidth > maxHeight && maxWidth >= 520.dp
+        val heading: @Composable () -> Unit = {
+            Column(horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(if (wide) 6.dp else 12.dp)) {
             Surface(
                 shape = CircleShape,
                 color = DesiresCyan.copy(alpha = 0.15f),
@@ -85,8 +79,9 @@ internal fun DesiresWelcomeView(
                 lineHeight = 22.sp
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
-
+            }
+        }
+        val instructions: @Composable () -> Unit = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 HowItWorksStep(
                     number = "1",
@@ -108,8 +103,8 @@ internal fun DesiresWelcomeView(
                 )
             }
         }
-
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        val actions: @Composable () -> Unit = {
+            Column(verticalArrangement = Arrangement.spacedBy(if (wide) 6.dp else 12.dp)) {
             DesiresPrimaryButton(
                 text = stringResource(Res.string.desires_start_btn),
                 onClick = onStart
@@ -118,6 +113,27 @@ internal fun DesiresWelcomeView(
                 text = stringResource(Res.string.desires_back_table),
                 onClick = onBack
             )
+            }
+        }
+        if (wide) {
+            Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    heading()
+                    actions()
+                }
+                Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())) {
+                    instructions()
+                }
+            }
+        } else {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                Spacer(Modifier.height(8.dp))
+                heading()
+                instructions()
+                actions()
+            }
         }
     }
 }
