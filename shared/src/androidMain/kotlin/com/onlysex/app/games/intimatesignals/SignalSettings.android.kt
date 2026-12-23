@@ -3,7 +3,9 @@ package com.onlysex.app.games.intimatesignals
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
-import android.speech.tts.TextToSpeech
+import android.media.MediaPlayer
+import android.media.AudioAttributes
+import com.onlysex.app.shared.R
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -11,15 +13,13 @@ import android.os.VibratorManager
 import android.annotation.SuppressLint
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import com.onlysex.app.core.localization.LocalAppLanguage
 
 @Composable internal actual fun rememberSignalControls(): SignalControls {
     val context = LocalContext.current.applicationContext
-    val view = LocalView.current
     val language = LocalAppLanguage.current.code
     val prefs = remember(context) { context.getSharedPreferences("intimate_signals_settings", Context.MODE_PRIVATE) }
-    var engine by remember { mutableStateOf<TextToSpeech?>(null) }
+    val player = remember(context) { EmbeddedSignalPlayer(context) }
     val vibrator = remember(context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
             context.getSystemService(VibratorManager::class.java)?.defaultVibrator
@@ -28,26 +28,16 @@ import com.onlysex.app.core.localization.LocalAppLanguage
             context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
         }
     }
-    val controls = remember(prefs, view, vibrator) {
+    val controls = remember(prefs, vibrator, language, player) {
         SignalControls(readSignalSettings { key, fallback -> prefs.getBoolean(key, fallback) },
             { s -> val editor = prefs.edit(); writeSignalSettings(s) { key, value -> editor.putBoolean(key, value) }; editor.apply() },
-            { message -> engine?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "signal") },
-            { feedback -> playSignalVibration(vibrator, feedback) }, { engine?.stop() },
+            { message -> player.play(language, message) },
+            { feedback -> playSignalVibration(vibrator, feedback) }, { player.stop() },
             vibrationSupported = vibrator?.hasVibrator() == true)
     }
-    DisposableEffect(context, controls, language) {
-        var disposed = false
-        val tts = TextToSpeech(context) { status ->
-            view.post {
-                if (!disposed && status == TextToSpeech.SUCCESS) {
-                    val current = engine
-                    val offline = current?.voices?.firstOrNull { it.locale.language == language && !it.isNetworkConnectionRequired && "notInstalled" !in it.features }
-                    controls.voiceReady = offline != null && current?.setVoice(offline) == TextToSpeech.SUCCESS
-                }
-            }
-        }
-        engine = tts
-        onDispose { disposed = true; controls.voiceReady = false; tts.stop(); tts.shutdown(); engine = null }
+    DisposableEffect(controls) {
+        controls.voiceReady = true
+        onDispose { controls.voiceReady = false; player.stop() }
     }
     return controls
 }
@@ -81,5 +71,39 @@ private fun playSignalVibration(vibrator: Vibrator?, feedback: SignalFeedback) {
     } else {
         @Suppress("DEPRECATION")
         vibrator.vibrate(pattern, -1)
+    }
+}
+
+private class EmbeddedSignalPlayer(private val context: Context) {
+    private var active: MediaPlayer? = null
+
+    fun stop() {
+        val previous = active
+        active = null
+        previous?.release()
+    }
+
+    fun play(language: String, key: String) {
+        stop()
+        val id = when (key) {
+            "LIKE" -> if (language == "ru") R.raw.signal_ru_like else R.raw.signal_en_like
+            "CONTINUE" -> if (language == "ru") R.raw.signal_ru_continue else R.raw.signal_en_continue
+            "SLOWER" -> if (language == "ru") R.raw.signal_ru_slower else R.raw.signal_en_slower
+            "FASTER" -> if (language == "ru") R.raw.signal_ru_faster else R.raw.signal_en_faster
+            "CHANGE" -> if (language == "ru") R.raw.signal_ru_change else R.raw.signal_en_change
+            "TALK" -> if (language == "ru") R.raw.signal_ru_talk else R.raw.signal_en_talk
+            "PAUSE" -> if (language == "ru") R.raw.signal_ru_pause else R.raw.signal_en_pause
+            "STOP" -> if (language == "ru") R.raw.signal_ru_stop else R.raw.signal_en_stop
+            else -> return
+        }
+        val attributes = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+            .build()
+        val next = runCatching { MediaPlayer.create(context, id, attributes, 0) }.getOrNull() ?: return
+        active = next
+        next.setOnCompletionListener { if (active === it) stop() }
+        next.setOnErrorListener { media, _, _ -> if (active === media) stop(); true }
+        try { next.start() } catch (_: IllegalStateException) { stop() }
     }
 }

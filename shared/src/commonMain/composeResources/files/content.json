@@ -195,7 +195,7 @@
       "duration_seconds": 60,
       "orgasm_allowed": false,
       "text_en": "Warm some massage oil in your palms and slowly rub it into your chest, stomach, hips and thighs.",
-      "text_ru": "Согрейте массажное масло в ладонях и медленно вотрите его в грудь, живот, бёдра и ягодицы.",
+      "text_ru": "Согрейте массажное масло в ладонях и медленно вотрите его в грудь, живот, область таза и бёдра.",
       "safety_note": "Clean toys before and after use.",
       "safety_note_ru": "Очищайте игрушки до и после использования.",
       "enabled": true
@@ -239,7 +239,7 @@
       "duration_seconds": 40,
       "orgasm_allowed": false,
       "text_en": "Strip down to your underwear slowly, pausing after each item to caress your hips and thighs.",
-      "text_ru": "Медленно разденьтесь до белья, делая паузу после каждой вещи, чтобы погладить бёдра и талию.",
+      "text_ru": "Медленно разденьтесь до белья, делая паузу после каждой вещи, чтобы погладить бёдра и область таза.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -371,7 +371,7 @@
       "duration_seconds": 45,
       "orgasm_allowed": false,
       "text_en": "Stand or kneel in front of a mirror (or imagine one) and slowly touch your favorite parts of your body.",
-      "text_ru": "Встаньте или опуститесь на колени перед зеркалом (или представьте его) и медленно ласкайте самые привлекательные части своего тела.",
+      "text_ru": "Встаньте или опуститесь на колени перед зеркалом (или представьте его) и медленно ласкайте любимые части своего тела.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -415,7 +415,7 @@
       "duration_seconds": 30,
       "orgasm_allowed": false,
       "text_en": "Whisper out loud to yourself what you want to do to your body once the warm-up ends.",
-      "text_ru": "Прошепчите себе вслух, что именно вы хотите сделать со своим телом, когда разогрев закончится.",
+      "text_ru": "Прошепчите себе, что именно вы хотите сделать со своим телом, когда разогрев закончится.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -459,7 +459,7 @@
       "duration_seconds": 40,
       "orgasm_allowed": false,
       "text_en": "Remove your remaining clothes completely and stretch out naked on the bed.",
-      "text_ru": "Снимите оставшуюся одежду полностью и потянитесь обнажённым на кровати.",
+      "text_ru": "Полностью снимите оставшуюся одежду и вытянитесь на кровати без одежды.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -859,7 +859,7 @@
       "duration_seconds": 45,
       "orgasm_allowed": false,
       "text_en": "Close your eyes and surrender control while your partner chooses three spots on your body for slow, lingering touches.",
-      "text_ru": "Закройте глаза и отдайтесь ощущениям, пока партнёр выбирает три точки на вашем теле для долгих, чувственных прикосновений.",
+      "text_ru": "Закройте глаза и позвольте партнёру взять инициативу, пока партнёр выбирает три точки на вашем теле для долгих, чувственных прикосновений.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -1015,7 +1015,7 @@
       "duration_seconds": 60,
       "orgasm_allowed": false,
       "text_en": "Put on a slow, seductive striptease for your partner, peeling off layers until you decide where to stop.",
-      "text_ru": "Устройте для партнёра медленный, соблазнительный стриптиз, снимая одежду до той грани, которую выберете сами.",
+      "text_ru": "Устройте для партнёра медленный, соблазнительный стриптиз, снимая одежду пока сами не решите остановиться.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -1081,7 +1081,7 @@
       "duration_seconds": 45,
       "orgasm_allowed": false,
       "text_en": "Press your bodies flush together and rock your hips in a slow, shared rhythm through your clothes.",
-      "text_ru": "Плотно прижмитесь телами друг к другу и двигайте бёрами в едином медленном ритме через одежду.",
+      "text_ru": "Плотно прижмитесь телами друг к другу и двигайте бёдрами в едином медленном ритме, оставаясь в одежде.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -1191,7 +1191,7 @@
       "duration_seconds": 30,
       "orgasm_allowed": false,
       "text_en": "Have your partner turn their back to you, press your body tight behind them and knead their buttocks with both hands.",
-      "text_ru": "Попросите партнёра повернуться спиной, плотно прижмитесь сзади и жадно разомните его ягодицы обеими руками.",
+      "text_ru": "Попросите партнёра повернуться спиной, плотно прижмитесь сзади и разомните его ягодицы обеими руками.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -1215,7 +1215,7 @@
       "duration_seconds": 60,
       "orgasm_allowed": false,
       "text_en": "Lie back and relax while your partner works warm oil into your back, thighs and buttocks with slow, teasing strokes.",
-      "text_ru": "Откиньтесь и расслабьтесь, пока партнёр втирает тёплое масло в вашу спину, бёдра и ягодицы медленными дразнящими движениями.",
+      "text_ru": "Откиньтесь и расслабьтесь, пока партнёр втирает тёплое масло в вашу спину, бёдра и ягодицы медленными, дразнящими движениями.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -1237,7 +1237,7 @@
       "duration_seconds": 45,
       "orgasm_allowed": false,
       "text_en": "Pin both of your partner’s wrists behind their back with one hand and kiss them deeply while forbidding them to touch you.",
-      "text_ru": "Удерживайте оба запястья партнёра за его спиной и глубоко целуйте, запрещая прикасаться к вам в ответ.",
+      "text_ru": "Удерживайте оба запястья партнёра одной рукой за его спиной и глубоко целуйте, запрещая прикасаться к вам в ответ.",
       "safety_note": "Do not restrain tightly; your partner must be able to pull away immediately.",
       "safety_note_ru": "Не удерживайте партнёра слишком сильно: он должен иметь возможность немедленно освободиться.",
       "enabled": true
@@ -1259,7 +1259,7 @@
       "duration_seconds": 60,
       "orgasm_allowed": false,
       "text_en": "Take turns undressing each other one item at a time, sealing every removed piece with a slow, lingering kiss.",
-      "text_ru": "По очереди снимайте друг с друга по одному предмету одежды, закрепляя каждую снятую вещь долгим поцелуем.",
+      "text_ru": "По очереди снимайте друг с друга по одному предмету одежды, сопровождая снятие каждой вещи долгим поцелуем.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -1347,7 +1347,7 @@
       "duration_seconds": 40,
       "orgasm_allowed": false,
       "text_en": "Kiss your partner's collarbone, shoulders and behind their ears using slow, warm breaths.",
-      "text_ru": "Целуйте ключицы, плечи и за ушами партнёра, согревая кожу медленным дыханием между поцелуями.",
+      "text_ru": "Целуйте партнёра в ключицы, плечи и за ушами, согревая кожу медленным дыханием между поцелуями.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -1369,7 +1369,7 @@
       "duration_seconds": 40,
       "orgasm_allowed": false,
       "text_en": "Tilt your head back and let your partner kiss your neck and jawline without using your hands.",
-      "text_ru": "Откиньте голову назад и позвольте партнёру целовать вашу шею и линию подбородка, не помогая себе руками.",
+      "text_ru": "Откиньте голову назад и позвольте партнёру целовать вашу шею и линию нижней челюсти, не помогая себе руками.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -1413,7 +1413,7 @@
       "duration_seconds": 45,
       "orgasm_allowed": false,
       "text_en": "Slide off one piece of your partner's clothing using only your teeth and one hand.",
-      "text_ru": "Расстегните или снимите с партнёра один предмет одежды, используя только зубы и одну руку.",
+      "text_ru": "Снимите с партнёра один предмет одежды, используя только зубы и одну руку.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -1567,7 +1567,7 @@
       "duration_seconds": 40,
       "orgasm_allowed": false,
       "text_en": "Arch your back and let your partner tease your chest and nipples with their lips and fingers.",
-      "text_ru": "Прогнитесь в спине и позвольте партнёру дразнить вашу грудь и соски губами и пальцами.",
+      "text_ru": "Прогните спину и позвольте партнёру дразнить вашу грудь и соски губами и пальцами.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -1699,7 +1699,7 @@
       "duration_seconds": 30,
       "orgasm_allowed": false,
       "text_en": "Tell your partner one secret fantasy you want to try with them while they caress your body.",
-      "text_ru": "Расскажите партнёру об одной тайной фантазии, которую хотели с ним попробовать, пока он ласкает ваше тело.",
+      "text_ru": "Расскажите партнёру об одной тайной фантазии, которую хотите с ним осуществить, пока он ласкает ваше тело.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -1787,7 +1787,7 @@
       "duration_seconds": 60,
       "orgasm_allowed": false,
       "text_en": "Run one hand down each partner’s body at the same time, tracing from their shoulders to the curve of their hips.",
-      "text_ru": "Проведите по телу каждого партнёра одновременно — по одной руке от плеч до изгиба бёдер.",
+      "text_ru": "Одновременно проведите руками по телам обоих партнёров — каждой рукой от плеч до изгиба бёдер.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -1875,7 +1875,7 @@
       "duration_seconds": 40,
       "orgasm_allowed": false,
       "text_en": "Hold a seductive, provocative pose while one partner circles you slowly and the other watches from where they sit.",
-      "text_ru": "Замрите в соблазнительной, провокационной позе, пока один партнёр медленно обходит вас кругом, а второй наблюдает со стороны.",
+      "text_ru": "Замрите в соблазнительной, провокационной позе, пока один партнёр медленно обходит вас, а второй наблюдает со стороны.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -2097,7 +2097,7 @@
       "duration_seconds": 60,
       "orgasm_allowed": false,
       "text_en": "Work warm oil into one partner’s back and buttocks with slow, heavy strokes while the other watches up close.",
-      "text_ru": "Втирайте тёплое масло в спину и ягодицы одного партнёра медленными, глубокими движениями, пока второй наблюдает вплотную.",
+      "text_ru": "Втирайте тёплое масло в спину и ягодицы одного партнёра медленными, глубокими движениями, пока второй наблюдает с близкого расстояния.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -2121,7 +2121,7 @@
       "duration_seconds": 75,
       "orgasm_allowed": false,
       "text_en": "Sit between both partners and massage each of their thighs and shoulders simultaneously with oiled hands.",
-      "text_ru": "Сядьте между обоими партнёрами и одновременно массируйте промасленными руками бёдра и плечи каждого из них.",
+      "text_ru": "Сядьте между обоими партнёрами и одновременно массируйте руками, смазанными маслом бёдра и плечи каждого из них.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -2387,7 +2387,7 @@
       "duration_seconds": 75,
       "orgasm_allowed": false,
       "text_en": "Press close together and explore each other’s bodies with hands and lips, switching partners every time someone says 'switch'.",
-      "text_ru": "Прижмитесь тесно друг к другу и исследуйте тела руками и губами, меняясь партнёрами каждый раз по команде «Смена».",
+      "text_ru": "Прижмитесь друг к другу и исследуйте тела руками и губами, меняясь партнёрами каждый раз по команде «Смена».",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -2519,7 +2519,7 @@
       "duration_seconds": 50,
       "orgasm_allowed": false,
       "text_en": "Press all three bodies close together and move your hips in a slow, shared rhythm.",
-      "text_ru": "Прижмитесь всеми тремя телами вплотную друг к другу и двигайте бёдрами в едином медленном ритме.",
+      "text_ru": "Прижмитесь втроём друг к другу и двигайте бёдрами в едином медленном ритме.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -2607,7 +2607,7 @@
       "duration_seconds": 40,
       "orgasm_allowed": false,
       "text_en": "Describe out loud to the observing partner what you want to do to the other partner tonight.",
-      "text_ru": "Вслух опишите наблюдающему партнёру, что именно хотите сделать со вторым партнёром сегодня.",
+      "text_ru": "Вслух опишите наблюдающему партнёру, что именно хотите сделать со вторым партнёром сегодня вечером.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -2763,7 +2763,7 @@
       "duration_seconds": 60,
       "orgasm_allowed": false,
       "text_en": "Hold a vibrator on its lowest setting against your inner thighs first, then slowly move it onto your genitals.",
-      "text_ru": "Приложите вибратор на минимальной скорости сначала к внутренней стороне бёдер, а затем переведите на гениталии.",
+      "text_ru": "Приложите вибратор на минимальной мощности сначала к внутренней стороне бёдер, а затем переведите на гениталии.",
       "safety_note": "Clean toys before and after use.",
       "safety_note_ru": "Очищайте игрушки до и после использования.",
       "enabled": true
@@ -3169,7 +3169,7 @@
       "duration_seconds": 60,
       "orgasm_allowed": false,
       "text_en": "Sit on the edge of the bed with feet flat on the floor and masturbate slowly with open eyes.",
-      "text_ru": "Сядьте на край кровати, упритесь стопами в пол и медленно мастурбируйте с открытыми глазами.",
+      "text_ru": "Сядьте на край кровати, поставьте стопы на пол и медленно мастурбируйте с открытыми глазами.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -3259,7 +3259,7 @@
       "duration_seconds": 60,
       "orgasm_allowed": false,
       "text_en": "Place a vibrator between your thighs and squeeze your legs together to control the pressure.",
-      "text_ru": "Зажмите вибратор между бёдер и сжимайте ноги, регулируя силу давления.",
+      "text_ru": "Зажмите вибратор между бёдрами и сжимайте ноги, регулируя силу давления.",
       "safety_note": "Clean toys before and after use.",
       "safety_note_ru": "Очищайте игрушки до и после использования.",
       "enabled": true
@@ -3753,7 +3753,7 @@
       "text_en": "Blindfold your partner and alternate kisses, fingertip touches and genital teasing so they cannot predict what comes next.",
       "text_ru": "Завяжите партнёру глаза и чередуйте поцелуи, прикосновения кончиками пальцев и дразнящую стимуляцию гениталий, чтобы он не мог предугадать следующее действие.",
       "safety_note": "Agree on permitted areas and a nonverbal stop signal first.",
-      "safety_note_ru": "Сначала согласуйте разрешённые части тела и невербальный сигнал остановки.",
+      "safety_note_ru": "Заранее согласуйте допустимые зоны прикосновений и невербальный сигнал остановки.",
       "enabled": true
     },
     {
@@ -3959,7 +3959,7 @@
       "text_en": "Let your partner secure your wrists and choose when you may receive direct genital stimulation.",
       "text_ru": "Позвольте партнёру зафиксировать ваши запястья и решать, когда вы получите прямую стимуляцию гениталий.",
       "safety_note": "Agree on a stop signal and keep the release mechanism accessible.",
-      "safety_note_ru": "Согласуйте сигнал остановки и держите механизм освобождения доступным.",
+      "safety_note_ru": "Согласуйте сигнал остановки и обеспечьте свободный доступ к механизму освобождения.",
       "enabled": true
     },
     {
@@ -4287,7 +4287,7 @@
       "duration_seconds": 60,
       "orgasm_allowed": false,
       "text_en": "Follow your partner's exact instructions on how to touch your own body while they watch.",
-      "text_ru": "Выполняйте точные указания партнёра о том, как ласкать собственное тело под его взглядом.",
+      "text_ru": "Выполняйте точные указания партнёра относительно того, как ласкать собственное тело под его взглядом.",
       "safety_note": null,
       "safety_note_ru": null,
       "enabled": true
@@ -4825,7 +4825,7 @@
       "text_en": "Blindfold one partner and tease their body while the observing partner silently points to the next chest, thighs or buttocks.",
       "text_ru": "Завяжите одному партнёру глаза и дразните его тело, пока наблюдающий партнёр молча указывает следующую разрешённую часть тела.",
       "safety_note": "Agree on permitted areas and a nonverbal stop signal first.",
-      "safety_note_ru": "Сначала согласуйте разрешённые части тела и невербальный сигнал остановки.",
+      "safety_note_ru": "Заранее согласуйте допустимые зоны прикосновений и невербальный сигнал остановки.",
       "enabled": true
     },
     {
@@ -4963,7 +4963,7 @@
       "text_en": "Secure one partner’s wrists with soft handcuffs and tease their body while the other partner watches.",
       "text_ru": "Зафиксируйте запястья одного партнёра мягкими наручниками и дразните его тело, пока второй наблюдает.",
       "safety_note": "Monitor circulation and keep the release mechanism accessible.",
-      "safety_note_ru": "Следите за кровообращением и держите механизм освобождения доступным.",
+      "safety_note_ru": "Следите за кровообращением и обеспечьте свободный доступ к механизму освобождения.",
       "enabled": true
     },
     {
@@ -6639,7 +6639,7 @@
       "text_en": "Let your partner secure your wrists and choose how to stimulate you until orgasm.",
       "text_ru": "Позвольте партнёру зафиксировать ваши запястья и выбрать способ стимуляции до оргазма.",
       "safety_note": "Agree on a stop signal and keep the release mechanism accessible.",
-      "safety_note_ru": "Согласуйте сигнал остановки и держите механизм освобождения доступным.",
+      "safety_note_ru": "Согласуйте сигнал остановки и обеспечьте свободный доступ к механизму освобождения.",
       "enabled": true
     },
     {
@@ -7641,7 +7641,7 @@
       "text_en": "Let one partner restrain your wrists while both partners stimulate you until orgasm.",
       "text_ru": "Позвольте одному партнёру зафиксировать ваши запястья, пока оба партнёра стимулируют вас до оргазма.",
       "safety_note": "Monitor circulation and keep the release accessible.",
-      "safety_note_ru": "Следите за кровообращением и держите механизм освобождения доступным.",
+      "safety_note_ru": "Следите за кровообращением и обеспечьте свободный доступ к механизму освобождения.",
       "enabled": true
     },
     {
@@ -9673,7 +9673,7 @@
       "text_en": "Tease and massage your partner's anus with your tongue and a lubricated finger while stroking their genitals.",
       "text_ru": "Дразните и массируйте анус партнёра языком и пальцем со смазкой, одновременно лаская гениталии.",
       "safety_note": "Use plenty of lubricant and clean hands.",
-      "safety_note_ru": "Используйте достаточное количество лубриканта и чистые руки.",
+      "safety_note_ru": "Используйте достаточное количество лубриканта. Руки должны быть чистыми.",
       "enabled": true
     },
     {
@@ -9941,7 +9941,7 @@
       "text_en": "Let one partner restrain your wrists while both partners edge you repeatedly, then allow both partners to stimulate you to orgasm.",
       "text_ru": "Позвольте одному партнёру зафиксировать ваши запястья, пока оба многократно доводят вас почти до оргазма, а затем стимулируют до оргазма.",
       "safety_note": "Monitor circulation and keep the release accessible.",
-      "safety_note_ru": "Следите за кровообращением и держите механизм освобождения доступным.",
+      "safety_note_ru": "Следите за кровообращением и обеспечьте свободный доступ к механизму освобождения.",
       "enabled": true
     },
     {
@@ -10661,7 +10661,7 @@
       "text_en": "Tease and penetrate one partner's anus with a lubricated finger while the observing partner strokes their genitals.",
       "text_ru": "Ласкайте и проникните в анус одного партнёра пальцем со смазкой, пока наблюдающий ласкает гениталии.",
       "safety_note": "Use plenty of lubricant and clean hands.",
-      "safety_note_ru": "Используйте достаточное количество лубриканта и чистые руки.",
+      "safety_note_ru": "Используйте достаточное количество лубриканта. Руки должны быть чистыми.",
       "enabled": true
     },
     {
@@ -10683,7 +10683,7 @@
       "text_en": "Receive slow anal finger stimulation from one partner while the second partner pleasures you orally.",
       "text_ru": "Получайте медленную анальную стимуляцию пальцем от одного партнёра, пока второй ласкает вас ртом.",
       "safety_note": "Use plenty of lubricant and clean hands.",
-      "safety_note_ru": "Используйте достаточное количество лубриканта и чистые руки.",
+      "safety_note_ru": "Используйте достаточное количество лубриканта. Руки должны быть чистыми.",
       "enabled": true
     },
     {
@@ -11597,7 +11597,7 @@
       "text_en": "Tie your partner securely in a chosen exposed position and use hands, mouth or toys on them.",
       "text_ru": "Надёжно свяжите партнёра в выбранной открытой позе и используйте руки, рот или игрушки.",
       "safety_note": "Avoid the neck and joints; keep safety scissors nearby.",
-      "safety_note_ru": "Избегайте шеи и суставов, держите рядом безопасные ножницы.",
+      "safety_note_ru": "Избегайте шеи и суставов. Держите под рукой ножницы с тупыми концами.",
       "enabled": true
     },
     {
@@ -12384,7 +12384,7 @@
       "text_en": "Use three fingers inside your partner's vagina while stimulating their clitoris with your thumb until climax.",
       "text_ru": "Стимулируйте влагалище партнёра тремя пальцами, одновременно работая большим пальцем по клитору до оргазма.",
       "safety_note": "Use plenty of lubricant and clean hands.",
-      "safety_note_ru": "Используйте достаточное количество лубриканта и чистые руки.",
+      "safety_note_ru": "Используйте достаточное количество лубриканта. Руки должны быть чистыми.",
       "enabled": true
     },
     {
@@ -12652,7 +12652,7 @@
       "text_en": "Let one partner restrain your wrists while both partners use selected stimulation and control your orgasm.",
       "text_ru": "Позвольте одному партнёру зафиксировать ваши запястья, пока оба используют разрешённые способы стимуляции и контролируют ваш оргазм.",
       "safety_note": "Monitor circulation and keep the release mechanism accessible.",
-      "safety_note_ru": "Следите за кровообращением и держите механизм освобождения доступным.",
+      "safety_note_ru": "Следите за кровообращением и обеспечьте свободный доступ к механизму освобождения.",
       "enabled": true
     },
     {
@@ -13373,7 +13373,7 @@
       "text_en": "Receive deep anal finger stimulation from one partner while the other gives relentless oral pleasure until climax.",
       "text_ru": "Получайте глубокую анальную стимуляцию пальцами от одного партнёра, пока второй неустанно ласкает ртом до оргазма.",
       "safety_note": "Use plenty of lubricant and clean hands.",
-      "safety_note_ru": "Используйте достаточное количество лубриканта и чистые руки.",
+      "safety_note_ru": "Используйте достаточное количество лубриканта. Руки должны быть чистыми.",
       "enabled": true
     },
     {
@@ -13637,7 +13637,7 @@
       "text_en": "Wear a blindfold and let your partner touch your body wherever you have permitted.",
       "text_ru": "Наденьте повязку на глаза и позвольте партнёру прикасаться к разрешённым частям вашего тела.",
       "safety_note": "Agree on forbidden areas and a stop signal first.",
-      "safety_note_ru": "Сначала согласуйте запретные части тела и сигнал остановки.",
+      "safety_note_ru": "Заранее согласуйте зоны, которых нельзя касаться, и сигнал остановки.",
       "enabled": true
     },
     {
@@ -13883,7 +13883,7 @@
       "text_en": "Let your partner tie you in an agreed position and stimulate you.",
       "text_ru": "Позвольте партнёру связать вас в согласованной позе и стимулировать.",
       "safety_note": "Avoid the neck and joints; keep safety scissors nearby.",
-      "safety_note_ru": "Избегайте шеи и суставов, держите рядом безопасные ножницы.",
+      "safety_note_ru": "Избегайте шеи и суставов. Держите под рукой ножницы с тупыми концами.",
       "enabled": true
     },
     {
@@ -14160,7 +14160,7 @@
       "text_en": "Be tied in an exposed position while your partner uses approved methods to stimulate you.",
       "text_ru": "Позвольте связать вас в открытой позе, пока партнёр использует согласованные способы стимуляции.",
       "safety_note": "Avoid the neck and joints and keep safety scissors nearby.",
-      "safety_note_ru": "Избегайте шеи и суставов, держите рядом безопасные ножницы.",
+      "safety_note_ru": "Избегайте шеи и суставов. Держите под рукой ножницы с тупыми концами.",
       "enabled": true
     },
     {
@@ -14915,7 +14915,7 @@
       "name_male_ru": "Волк",
       "name_female_ru": "Волчица",
       "name_neutral_ru": "Волк",
-      "description_ru": "Страстный, доминирующий и инстинктивный.",
+      "description_ru": "Страстный, уверенный, полагается на инстинкты.",
       "image_asset": "totem_wolf",
       "sort_order": 3,
       "enabled": true
@@ -14957,7 +14957,7 @@
       "name_male_ru": "Змея",
       "name_female_ru": "Змея",
       "name_neutral_ru": "Змея",
-      "description_ru": "Гибкая, искушающая и загадочная.",
+      "description_ru": "Гибкая, притягательная и загадочная.",
       "image_asset": "totem_snake",
       "sort_order": 6,
       "enabled": true
@@ -14985,7 +14985,7 @@
       "name_male_ru": "Чёрная кошка",
       "name_female_ru": "Чёрная кошка",
       "name_neutral_ru": "Чёрная кошка",
-      "description_ru": "Игривая, провокационная и загадочная.",
+      "description_ru": "Игривая, дерзкая и загадочная.",
       "image_asset": "totem_black_cat",
       "sort_order": 8,
       "enabled": true
@@ -15001,7 +15001,7 @@
       "safety_note": "Check skin compatibility; some oils damage latex condoms.",
       "name_ru": "Массажное масло",
       "description_ru": "Масло или лосьон для чувственного массажа тела.",
-      "safety_note_ru": "Проверьте совместимость с кожей: некоторые масла повреждают латексные презервативы.",
+      "safety_note_ru": "Убедитесь, что масло подходит вашей коже. Некоторые масла повреждают латексные презервативы.",
       "image_asset": "toy_massage_oil",
       "enabled": true
     },
@@ -15027,7 +15027,7 @@
       "safety_note": "It must not restrict breathing and must be removable immediately.",
       "name_ru": "Повязка на глаза",
       "description_ru": "Мягкая повязка, ограничивающая зрение.",
-      "safety_note_ru": "Она не должна мешать дыханию, и её должно быть возможно немедленно снять.",
+      "safety_note_ru": "Повязка не должна мешать дыханию. Её нужно иметь возможность быстро снять.",
       "image_asset": "toy_blindfold",
       "enabled": true
     },
@@ -15079,7 +15079,7 @@
       "safety_note": "Do not restrict circulation; keep the release mechanism accessible.",
       "name_ru": "Мягкие наручники",
       "description_ru": "Мягкие фиксаторы для ограничения движения запястий.",
-      "safety_note_ru": "Не нарушайте кровообращение и держите механизм освобождения доступным.",
+      "safety_note_ru": "Не допускайте нарушения кровообращения. Механизм снятия должен быть доступен.",
       "image_asset": "toy_handcuffs",
       "enabled": true
     },
@@ -15130,7 +15130,7 @@
       "content_type": "both",
       "description_en": "Kissing the lips, neck or body.",
       "name_ru": "Поцелуи",
-      "description_ru": "Поцелуи губ, шеи или тела.",
+      "description_ru": "Поцелуи в губы, шею или другие части тела.",
       "enabled": true
     },
     {
@@ -15175,7 +15175,7 @@
       "content_type": "task",
       "description_en": "Touching or kissing the inner thighs.",
       "name_ru": "Внутренняя сторона бёдер",
-      "description_ru": "Прикосновения или поцелуи внутренней стороны бёдер.",
+      "description_ru": "Прикосновения к внутренней стороне бёдер или поцелуи.",
       "enabled": true
     },
     {
@@ -15301,7 +15301,7 @@
       "content_type": "both",
       "description_en": "Consensual restraint or restriction of movement.",
       "name_ru": "Связывание",
-      "description_ru": "Согласованная фиксация или ограничение движений.",
+      "description_ru": "Ограничение движений по взаимному согласию.",
       "enabled": true
     },
     {

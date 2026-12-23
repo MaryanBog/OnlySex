@@ -10,8 +10,8 @@ CONTENT_FILE = PROJECT_ROOT / Path(
 )
 
 EXPECTED_COUNTS = {
-    "tasks": 300,
-    "penalties": 50,
+    "tasks": 600,
+    "penalties": 80,
     "totems": 8,
     "toys": 10,
     "categories": 24,
@@ -32,6 +32,7 @@ ALLOWED_LEVELS = {
 }
 
 ALLOWED_MODES = {
+    1,
     2,
     3,
 }
@@ -177,7 +178,7 @@ for task in tasks:
     if not isinstance(participant_count, int):
         error(f"{item_name}: invalid participant_count")
     elif mode in ALLOWED_MODES and not (
-        2 <= participant_count <= mode
+        1 <= participant_count <= mode
     ):
         error(
             f"{item_name}: participant_count "
@@ -202,8 +203,12 @@ for task in tasks:
     )
 
     require_text(task, "active_role", item_name)
-    require_text(task, "partner_1_role", item_name)
+    if mode != 1:
+        require_text(task, "partner_1_role", item_name)
     require_text(task, "text_en", item_name)
+    require_text(task, "text_ru", item_name)
+    if bool(task.get("safety_note")) != bool(task.get("safety_note_ru")):
+        error(f"{item_name}: incomplete safety note translation")
 
     if participant_count == 3:
         require_text(task, "partner_2_role", item_name)
@@ -259,7 +264,7 @@ for penalty in penalties:
             f"{item_name}: invalid intensity_level: {level}"
         )
 
-    if mode not in ALLOWED_MODES:
+    if mode not in {2, 3}:
         error(f"{item_name}: invalid mode: {mode}")
 
     if not isinstance(recipient_count, int):
@@ -293,6 +298,7 @@ for penalty in penalties:
     )
 
     require_text(penalty, "text_en", item_name)
+    require_text(penalty, "text_ru", item_name)
 
     if penalty.get("category_id") not in category_ids:
         error(
@@ -391,23 +397,33 @@ penalty_levels = Counter(
 )
 
 for level in ALLOWED_LEVELS:
-    if task_levels[level] != 60:
+    if task_levels[level] != 120:
         error(
-            f"tasks: level {level} must contain 60 tasks, "
+            f"tasks: level {level} must contain 120 tasks, "
             f"found {task_levels[level]}"
         )
 
-if task_modes[2] != 150:
-    error(
-        f"tasks: mode 2 must contain 150 tasks, "
-        f"found {task_modes[2]}"
-    )
+for mode, expected in {1: 150, 2: 240, 3: 210}.items():
+    if task_modes[mode] != expected:
+        error(f"tasks: mode {mode}: expected {expected}, found {task_modes[mode]}")
 
-if task_modes[3] != 150:
-    error(
-        f"tasks: mode 3 must contain 150 tasks, "
-        f"found {task_modes[3]}"
-    )
+for section, items, id_field in (
+    ("tasks", tasks, "task_id"),
+    ("penalties", penalties, "penalty_id"),
+):
+    for field in ("text_en", "text_ru"):
+        seen = {}
+        for item in items:
+            value = item.get(field)
+            if not isinstance(value, str):
+                continue
+            item_id = item.get(id_field)
+            if value != value.strip() or any(ord(c) < 32 for c in value):
+                error(f"{item_id}: invalid whitespace in {field}")
+            normalized = " ".join(value.casefold().split())
+            if normalized in seen:
+                error(f"{section}: duplicate {field}: {seen[normalized]}, {item_id}")
+            seen[normalized] = item_id
 
 for text, count in task_texts.items():
     if count > 1:

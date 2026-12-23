@@ -14,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -66,12 +67,12 @@ internal fun DuringScreen(controls: SignalControls, onFinish: () -> Unit) {
     if (session.keepAwake) KeepScreenAwake()
     SignalBrightness(session.dim)
     DisposableEffect(controls) { onDispose { controls.stopVoice() } }
-    val spoken = Signal.entries.map { stringResource(it.label) }
     fun send(item: Signal) {
-        session.send(item, spoken[item.ordinal])
+        session.send(item, item.name)
     }
     BoxWithConstraints(Modifier.fillMaxSize().background(Color(0xFF101719)).safeDrawingPadding()) {
     val wide = maxWidth > maxHeight && maxWidth >= 600.dp
+    val cardHeight = 112.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
     Column(
         Modifier.fillMaxSize().padding(if (wide) 12.dp else 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -93,10 +94,11 @@ internal fun DuringScreen(controls: SignalControls, onFinish: () -> Unit) {
             }
             Spacer(Modifier.height(12.dp))
             if (signal != Signal.STOP) {
-                Button(onClick = { session.resume() }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE6A2BA), contentColor = Color(0xFF101719))) { Text(stringResource(Res.string.signals_061)) }
+                SignalActionButton(stringResource(Res.string.signals_061), SignalGlyph.BACK, Color(0xFF352932), Color(0xFFE6A2BA)) { session.resume() }
+                Spacer(Modifier.height(10.dp))
                 SignalButton(Signal.STOP, Modifier.fillMaxWidth()) { send(Signal.STOP) }
             } else {
-                Button(onClick = { session.finish(onFinish) }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE6A2BA), contentColor = Color(0xFF101719))) { Text(stringResource(Res.string.signals_043)) }
+                SignalActionButton(stringResource(Res.string.signals_043), SignalGlyph.CHECK, Color(0xFF352932), Color(0xFFE6A2BA)) { session.finish(onFinish) }
             }
         } else {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -115,8 +117,8 @@ internal fun DuringScreen(controls: SignalControls, onFinish: () -> Unit) {
                 Column(Modifier.widthIn(max = if (wide) 760.dp else 480.dp).fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Signal.entries.take(6).chunked(if (wide) 3 else 2).forEach { pair ->
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            pair.forEach { item -> SignalButton(item, Modifier.weight(1f).heightIn(min = if (wide) 64.dp else 88.dp)) { send(item) } }
+                        Row(Modifier.fillMaxWidth().height(cardHeight), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            pair.forEach { item -> SignalButton(item, Modifier.weight(1f).fillMaxHeight()) { send(item) } }
                         }
                     }
                     SignalButton(Signal.PAUSE, Modifier.fillMaxWidth()) { send(Signal.PAUSE) }
@@ -132,12 +134,30 @@ internal fun DuringScreen(controls: SignalControls, onFinish: () -> Unit) {
 
 @Composable
 private fun SignalButton(signal: Signal, modifier: Modifier, onClick: () -> Unit) {
+    if (signal == Signal.STOP || signal == Signal.PAUSE) {
+        SignalActionButton(stringResource(signal.label), signal.glyph, Color(signal.color), Color(signal.tint), modifier, onClick)
+        return
+    }
     Surface(onClick = onClick, modifier = modifier.heightIn(min = 56.dp),
         color = Color(signal.color), shape = RoundedCornerShape(20.dp)) {
         Column(Modifier.padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
-            SignalIcon(signal.glyph, Color(signal.tint), Modifier.size(if (signal == Signal.STOP || signal == Signal.PAUSE) 24.dp else 32.dp))
+            SignalIcon(signal.glyph, Color(signal.tint), Modifier.size(32.dp))
             Text(stringResource(signal.label), color = Color(signal.tint), fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+@Composable
+private fun SignalActionButton(label: String, glyph: SignalGlyph, background: Color, tint: Color,
+    modifier: Modifier = Modifier.fillMaxWidth(), onClick: () -> Unit) {
+    Surface(onClick = onClick, modifier = modifier.heightIn(min = 60.dp), color = background,
+        shape = RoundedCornerShape(20.dp)) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically) {
+            SignalIcon(glyph, tint, Modifier.size(24.dp))
+            Text(label, color = tint, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
         }
     }
 }

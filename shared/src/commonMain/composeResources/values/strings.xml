@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="onlysex_welcome_tagline">No questions. No truth.\nOnly action.</string>
+    <string name="onlysex_welcome_tagline">No questions. No truth.&#10;Only action.</string>
     <string name="onlysex_start_game">START GAME</string>
 
     <string name="onlysex_player_count_title">HOW MANY PLAYERS?</string>
@@ -9,7 +9,7 @@
     <string name="onlysex_two_players">2 PLAYERS</string>
     <string name="onlysex_three_players">3 PLAYERS</string>
 
-    <string name="onlysex_player_setup_title">CHOOSE EACH PLAYER</string>
+    <string name="onlysex_player_setup_title">PLAYER SETUP</string>
     <string name="onlysex_player_setup_description">Select the gender used to match game roles.</string>
     <string name="onlysex_player_number">PLAYER %1$d</string>
     <string name="common_gender_male">MALE</string>
@@ -89,7 +89,7 @@
     <string name="onlysex_continue_game">CONTINUE</string>
 
     <string name="onlysex_game_over_title">GAME OVER</string>
-    <string name="onlysex_game_over_message">Tonight isn\'t the night — board games are still an option 😏</string>
+    <string name="onlysex_game_over_message">Tonight isn’t the night — board games are still an option 😏</string>
     <string name="onlysex_end_session">END SESSION</string>
 
     <string name="common_loading_game">Loading game...</string>
@@ -97,7 +97,7 @@
     <string name="onlysex_no_compatible_task_hint">Try another level or change the available toys.</string>
 
     <!-- Hub / Table -->
-    <string name="hub_subtitle">Choose an experience on the table</string>
+    <string name="hub_subtitle">Choose a mode to get started</string>
     <string name="hub_onlysex_subtitle">Solo, 2 or 3 Players • Timed actions</string>
     <string name="hub_play">Play</string>
     <string name="hub_desires_title">Secret Desires</string>
@@ -106,15 +106,15 @@
 
     <!-- Secret Desires -->
     <string name="desires_badge">100% PRIVATE • 15 CARDS PER ROUND</string>
-    <string name="desires_tagline">Discover what you both crave without awkward conversations</string>
-    <string name="desires_step1_title">Pick players &amp; deck vibes</string>
+    <string name="desires_tagline">Discover shared desires without awkward conversations</string>
+    <string name="desires_step1_title">Choose players and themes</string>
     <string name="desires_step1_sub">For 2 or 3 people, from romance to domination</string>
-    <string name="desires_step2_title">Swipe 15 cards in secret</string>
-    <string name="desires_step2_sub">Nobody ever sees what you swiped No on</string>
-    <string name="desires_step3_title">Get your tonight\'s match</string>
-    <string name="desires_step3_sub">App picks one top mutual match for tonight</string>
+    <string name="desires_step2_title">Swipe through 15 cards privately</string>
+    <string name="desires_step2_sub">Individual votes stay private</string>
+    <string name="desires_step3_title">Discover a shared preference</string>
+    <string name="desires_step3_sub">The app selects a match for you to discuss</string>
     <string name="desires_start_btn">Start Game</string>
-    <string name="desires_back_table">← Back to Table</string>
+    <string name="desires_back_table">← Main menu</string>
     <string name="desires_back">← Back</string>
     <string name="desires_step_1_of_2">Step 1 of 2</string>
     <string name="desires_step_2_of_2">Step 2 of 2</string>
@@ -126,30 +126,30 @@
     <string name="desires_gender_woman">Woman</string>
     <string name="desires_gender_nb">Non-binary</string>
     <string name="desires_continue">Continue →</string>
-    <string name="desires_deck_vibes">Deck Vibes</string>
+    <string name="desires_deck_vibes">Deck themes</string>
     <string name="desires_all">All</string>
     <string name="desires_pool_count">%1$d of %2$d</string>
     <string name="desires_start_swiping">Start Swiping (%1$d cards)</string>
     <string name="desires_pass_phone">Pass the phone</string>
     <string name="desires_partner_gender">Partner %1$d (%2$s)</string>
-    <string name="desires_pass_hint">Others shouldn\'t look at the screen. Only mutual matches will be revealed at the end.</string>
-    <string name="desires_ready_btn">I\'m ready — Show cards</string>
+    <string name="desires_pass_hint">Others shouldn’t look at the screen. Only mutual matches will be revealed at the end.</string>
+    <string name="desires_ready_btn">I’m ready — Show cards</string>
     <string name="desires_stamp_yes">YES ♥</string>
     <string name="desires_stamp_no">NO ✕</string>
-    <string name="desires_stamp_maybe">MAYBE ★</string>
-    <string name="desires_swipe_hint">← No   •   ↑ Maybe   •   Yes →</string>
+    <string name="desires_stamp_maybe">DISCUSS ★</string>
+    <string name="desires_swipe_hint">← No   •   ↑ Discuss   •   Yes →</string>
     <string name="desires_btn_no">No</string>
-    <string name="desires_btn_maybe">Maybe</string>
+    <string name="desires_btn_maybe">Discuss</string>
     <string name="desires_btn_yes">Yes</string>
-    <string name="desires_result_title">Tonight\'s Result</string>
+    <string name="desires_result_title">Round results</string>
     <string name="desires_result_count">Total mutual matches: %1$d</string>
     <string name="desires_result_empty_sub">No mutual matches found</string>
     <string name="desires_no_overlap_title">No overlapping desires this round</string>
     <string name="desires_no_overlap_sub">Try another round — there are 60 cards in the deck!</string>
-    <string name="desires_winner_yes">♥ TONIGHT\'S PICK (100% YES)</string>
-    <string name="desires_winner_maybe">★ OPEN TO DISCUSS</string>
+    <string name="desires_winner_yes">♥ EVERYONE VOTED YES</string>
+    <string name="desires_winner_maybe">★ OPEN TO DISCUSSION</string>
     <string name="desires_reroll">↻ Pick another match (%1$d/%2$d)</string>
-    <string name="desires_back_single">Back to single card</string>
+    <string name="desires_back_single">Back to featured match</string>
     <string name="desires_view_all">View all matches (%1$d)</string>
     <string name="desires_play_again">Play Again</string>
     <string name="desires_category_romance_tag">Massage, kisses &amp; touch</string>
@@ -163,7 +163,7 @@
     <string name="desires_category_domination_title">Domination &amp; Control</string>
     <string name="desires_category_bondage_title">Bondage &amp; Toys</string>
     <string name="desires_category_bold_title">Bold &amp; Anal Play</string>
-    <string name="desires_category_roleplay_title">Roleplay &amp; Dirty Talk</string>
+    <string name="desires_category_roleplay_title">Roleplay &amp; conversation</string>
     <string name="duel_subtitle">Tactics, timing and teamwork</string>
     <string name="duel_intro">A game for two adults with tactical cards, mini-games and surprises. Agree on boundaries before playing.</string>
     <string name="duel_quick">Quick setup</string>
@@ -250,8 +250,8 @@
     <string name="duel_tut_3_body">Before tapping READY, tap the lock bar at the bottom to view and activate your private Tactical Cards. Mini-games and events appear automatically between rounds.</string>
     <string name="duel_tut_next">Next</string>
     <string name="duel_tut_got_it">Got it!</string>
-    <string name="signals_001">Player %1$d · %2$d/3</string>
-    <string name="signals_002">Player %1$d</string>
+    <string name="signals_001">Partner %1$d · %2$d/3</string>
+    <string name="signals_002">Partner %1$d</string>
     <string name="signals_003">What atmosphere suits you today?</string>
     <string name="signals_004">Relaxed</string>
     <string name="signals_005">Playful</string>
@@ -266,7 +266,7 @@
     <string name="signals_014">New shared experiences</string>
     <string name="signals_015">Relaxing together</string>
     <string name="signals_016">Time without phones or distractions</string>
-    <string name="signals_017">Is there anything you don\'t want today?</string>
+    <string name="signals_017">Is there anything you don’t want today?</string>
     <string name="signals_018">Intense activity</string>
     <string name="signals_019">Rushing</string>
     <string name="signals_020">Surprises</string>
@@ -274,11 +274,11 @@
     <string name="signals_022">Physical intimacy</string>
     <string name="signals_023">No specific limits to share</string>
     <string name="signals_024">BEFORE</string>
-    <string name="signals_025">Pass the phone to Player 2</string>
+    <string name="signals_025">Pass the phone to Partner 2</string>
     <string name="signals_026">Review together</string>
     <string name="signals_027">Pass the phone so your partner can answer privately.</string>
     <string name="signals_028">Only shared recommendations will be shown, not individual answers.</string>
-    <string name="signals_029">I\'m ready</string>
+    <string name="signals_029">I’m ready</string>
     <string name="signals_030">Show recommendations</string>
     <string name="signals_031">Choose what applies to you. Individual answers are not shown. You can skip any question.</string>
     <string name="signals_034">Continue</string>
@@ -299,14 +299,14 @@
     <string name="signals_049">SLOWER</string>
     <string name="signals_050">Faster</string>
     <string name="signals_051">FASTER</string>
-    <string name="signals_052">Let\'s change</string>
-    <string name="signals_053">LET\'S CHANGE</string>
+    <string name="signals_052">Let’s try something different</string>
+    <string name="signals_053">LET’S TRY SOMETHING DIFFERENT</string>
     <string name="signals_054">Talk to me</string>
     <string name="signals_055">TALK TO ME</string>
     <string name="signals_056">I need a moment</string>
     <string name="signals_057">I NEED A MOMENT</string>
     <string name="signals_058">STOP</string>
-    <string name="signals_059">Session ended. Stop and respect your partner\'s request.</string>
+    <string name="signals_059">Session ended. Stop and respect your partner’s request.</string>
     <string name="signals_060">Pause and check in with each other.</string>
     <string name="signals_061">Return to signals</string>
     <string name="signals_062">Share how you feel</string>
@@ -339,11 +339,11 @@
     <string name="signals_090">Your moment together</string>
     <string name="signals_091">A partner shared discomfort. Give them space and listen if they wish to talk. There is no obligation to continue or explain.</string>
     <string name="signals_092">No answers were shared. You can finish without discussing anything.</string>
-    <string name="signals_093">If you both wish, share what you appreciated and listen to each other\'s wishes for next time.</string>
+    <string name="signals_093">If you both wish, share what you appreciated and listen to each other’s wishes for next time.</string>
     <string name="signals_094">Your answers will not be saved.</string>
     <string name="signals_095">Voice signals</string>
-    <string name="signals_096">Speak selected messages offline</string>
-    <string name="signals_097">Offline voice unavailable or initializing</string>
+    <string name="signals_096">Play built-in voice signals offline</string>
+    <string name="signals_097">Voice playback is unavailable</string>
     <string name="signals_098">Vibration</string>
     <string name="signals_099">Vibrate when sending a signal</string>
     <string name="signals_100">Keep screen awake</string>
@@ -353,7 +353,7 @@
     <string name="signals_104">Privacy · Only technical settings are saved. Your intimate answers are never saved.</string>
     <string name="signals_105">Settings</string>
     <string name="signals_106">Connect. Communicate. Understand.</string>
-    <string name="signals_107">Understand each other\'s needs</string>
+    <string name="signals_107">Understand each other’s needs</string>
     <string name="signals_108">DURING</string>
     <string name="signals_109">Express how you feel</string>
     <string name="signals_110">Reflect and grow together</string>
@@ -372,11 +372,11 @@
     <string name="signals_result_empty">There is not enough information for a shared recommendation. Talk only if you both want to.</string>
     <string name="signals_result_slow">Pace: unhurried, with the option to pause.</string>
     <string name="signals_result_play">Atmosphere: light and playful, without obligations.</string>
-    <string name="signals_result_calm">Make time for a quiet moment together, without expectations.</string>
+    <string name="signals_result_calm">Spend some quiet time together, without expectations.</string>
     <string name="signals_result_physical">Keep this time nonphysical. Choose conversation or a shared activity instead.</string>
-    <string name="signals_result_novel">Boundaries: avoid unexpected actions and unagreed changes.</string>
+    <string name="signals_result_novel">Boundaries: avoid surprises and changes you haven’t agreed on.</string>
     <string name="signals_result_unknown">Check what feels comfortable before making plans; do not assume agreement.</string>
-    <string name="signals_result_base">Choose a pace that suits you both and check in along the way.</string>
+    <string name="signals_result_base">Choose a pace that suits you both and check in with each other.</string>
     <string name="signals_result_affection">Atmosphere: arrange a small date without obligations.</string>
     <string name="signals_result_talk">Before starting, discuss what each person wants and what to avoid.</string>
     <string name="signals_result_connect">If both currently want physical intimacy, agree on a comfortable format and the option to stop at any time.</string>
@@ -384,7 +384,7 @@
     <string name="signals_result_rest">Plan: choose a relaxing activity together without expectations.</string>
     <string name="signals_result_time">Preparation: set aside time without phones or other distractions.</string>
     <string name="signals_result_warm">Both appreciated foreplay and affection; keep time for them.</string>
-    <string name="signals_result_listen">Keep communicating about comfort and preferences during intimacy.</string>
+    <string name="signals_result_listen">Keep talking about comfort and preferences.</string>
     <string name="signals_result_attention">Keep paying attention to each other’s sensations.</string>
     <string name="signals_result_trust">Keep building trust at a comfortable pace.</string>
     <string name="signals_result_fun">Both appreciated variety; discuss what to repeat.</string>
@@ -399,7 +399,7 @@
     <string name="signals_result_positive">Both reported satisfaction or enjoyment. Keep checking in about comfort.</string>
     <string name="signals_result_reflect">Discuss satisfaction and comfort without pressure or assumptions.</string>
     <string name="signals_result_maintain">Keep what works and check in again next time.</string>
-    <string name="signals_result_no_match">Choose together what to focus on; there is no need to agree on everything.</string>
+    <string name="signals_result_no_match">Decide together what to focus on. You don’t have to agree on everything.</string>
     <string name="signals_result_initiative">Initiative: take turns suggesting ideas; either person can decline.</string>
     <string name="signals_result_check_first">No shared plan yet: first clarify both people’s wishes and boundaries.</string>
     <string name="signals_result_next_discuss">For next time, agree on one change that suits both.</string>
