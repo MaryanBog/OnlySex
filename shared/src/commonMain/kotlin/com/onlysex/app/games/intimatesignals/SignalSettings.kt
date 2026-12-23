@@ -1,5 +1,9 @@
 package com.onlysex.app.games.intimatesignals
 
+import onlysex.shared.generated.resources.*
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.StringResource
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -29,11 +33,11 @@ internal class SignalControls(initial: SignalSettings, private val save: (Signal
 
 @Composable internal fun SignalSettingsScreen(controls: SignalControls) {
     val s = controls.settings
-    SettingRow("Voice signals", if (controls.voiceReady) "Speak selected messages offline" else "Offline voice unavailable or initializing", s.voice && controls.voiceReady, controls.voiceReady) { controls.update(s.copy(voice = it)) }
-    SettingRow("Vibration", "Vibrate when sending a signal", s.vibration, controls.vibrationSupported) { controls.update(s.copy(vibration = it)) }
-    SettingRow("Keep screen awake", "During active sessions", s.awake, true) { controls.update(s.copy(awake = it)) }
-    SettingRow("Dim screen", "Reduce brightness during active sessions", s.dim && controls.dimSupported, controls.dimSupported) { controls.update(s.copy(dim = it)) }
-    Text("Privacy · Only technical settings are saved. Your intimate answers are never saved.", color = Color(0xFF91B4AD))
+    SettingRow(stringResource(Res.string.signals_095), if (controls.voiceReady) stringResource(Res.string.signals_096) else stringResource(Res.string.signals_097), s.voice && controls.voiceReady, controls.voiceReady) { controls.update(s.copy(voice = it)) }
+    SettingRow(stringResource(Res.string.signals_098), stringResource(Res.string.signals_099), s.vibration, controls.vibrationSupported) { controls.update(s.copy(vibration = it)) }
+    SettingRow(stringResource(Res.string.signals_100), stringResource(Res.string.signals_101), s.awake, true) { controls.update(s.copy(awake = it)) }
+    SettingRow(stringResource(Res.string.signals_102), stringResource(Res.string.signals_103), s.dim && controls.dimSupported, controls.dimSupported) { controls.update(s.copy(dim = it)) }
+    Text(stringResource(Res.string.signals_104), color = Color(0xFF91B4AD))
 }
 
 @Composable private fun SettingRow(title: String, description: String, checked: Boolean, enabled: Boolean, change: (Boolean) -> Unit) {
@@ -42,6 +46,6 @@ internal class SignalControls(initial: SignalSettings, private val save: (Signal
             Text(title, color = Color(0xFFE7F7F3))
             Text(description, color = Color(0xFF91B4AD))
         }
-        Switch(checked = checked, onCheckedChange = change, enabled = enabled)
+        Switch(checked = checked, onCheckedChange = change, enabled = enabled, colors = SwitchDefaults.colors(checkedThumbColor = Color(0xFF101719), checkedTrackColor = Color(0xFF5EEAD4), uncheckedThumbColor = Color(0xFFA8BDB8), uncheckedTrackColor = Color(0xFF263634), uncheckedBorderColor = Color(0xFF91B4AD)))
     }
 }

@@ -1,5 +1,9 @@
 package com.onlysex.app.games.intimatesignals
 
+import onlysex.shared.generated.resources.*
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.StringResource
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -26,41 +30,61 @@ fun IntimateSignalsScreen(onBackToHub: () -> Unit) {
         DuringScreen(controls) { page = SignalsPage.HOME }
         return
     }
+    val pageAccent = if (page == SignalsPage.BEFORE) Color(0xFFE5BB79) else Accent
+    BoxWithConstraints(Modifier.fillMaxSize().background(Background).safeDrawingPadding()) {
+    val wide = maxWidth > maxHeight && maxWidth >= 600.dp
+    val scroll = rememberScrollState()
+    LaunchedEffect(page) { scroll.scrollTo(0) }
     Column(
-        modifier = Modifier.fillMaxSize().background(Background).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(scroll).padding(if (wide) 12.dp else 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(if (wide) 8.dp else 16.dp)
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = { if (page == SignalsPage.HOME) onBackToHub() else page = SignalsPage.HOME }) {
-                SignalIcon(SignalGlyph.BACK, Accent, Modifier.size(20.dp))
-                Text("Back", color = Accent)
+                SignalIcon(SignalGlyph.BACK, pageAccent, Modifier.size(20.dp))
+                Text(stringResource(Res.string.signals_064), color = pageAccent)
             }
             Spacer(Modifier.weight(1f))
             if (page == SignalsPage.HOME) TextButton(onClick = { page = SignalsPage.SETTINGS }) {
                 SignalIcon(SignalGlyph.SETTINGS, Accent, Modifier.size(20.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Settings", color = Accent)
+                Text(stringResource(Res.string.signals_105), color = Accent)
             }
         }
-        if (page == SignalsPage.HOME) SignalIcon(SignalGlyph.HEART, Accent, Modifier.size(48.dp))
-        Text("Intimate Signals", color = Color(0xFFE7F7F3), fontSize = 28.sp, fontWeight = FontWeight.Bold)
+        if (page == SignalsPage.HOME && !wide) SignalIcon(SignalGlyph.HEART, Accent, Modifier.size(48.dp))
+        Text(stringResource(Res.string.signals_title), color = Color(0xFFE7F7F3), fontSize = 28.sp, fontWeight = FontWeight.Bold)
         when (page) {
             SignalsPage.HOME -> {
-                Text("Connect. Communicate. Understand.", color = Color(0xFF91B4AD))
-                SectionCard(SignalGlyph.SUN, "BEFORE", "Understand each other's needs", Color(0xFF302B24), Color(0xFFE5BB79)) { page = SignalsPage.BEFORE }
-                SectionCard(SignalGlyph.PULSE, "DURING", "Express how you feel", Color(0xFF32252D), Color(0xFFE6A2BA)) { page = SignalsPage.DURING }
-                SectionCard(SignalGlyph.TALK, "AFTER", "Reflect and grow together", Color(0xFF1B3433), Accent) { page = SignalsPage.AFTER }
+                Text(stringResource(Res.string.signals_106), color = Color(0xFF91B4AD))
+                SectionCard(SignalGlyph.SUN, stringResource(Res.string.signals_024), stringResource(Res.string.signals_107), Color(0xFF302B24), Color(0xFFE5BB79)) { page = SignalsPage.BEFORE }
+                SectionCard(SignalGlyph.PULSE, stringResource(Res.string.signals_108), stringResource(Res.string.signals_109), Color(0xFF32252D), Color(0xFFE6A2BA)) { page = SignalsPage.DURING }
+                SectionCard(SignalGlyph.TALK, stringResource(Res.string.signals_085), stringResource(Res.string.signals_110), Color(0xFF1B3433), Accent) { page = SignalsPage.AFTER }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     SignalIcon(SignalGlyph.SHIELD, Color(0xFF91B4AD), Modifier.size(18.dp))
-                    Text("Private · Offline · No saved answers", color = Color(0xFF91B4AD), fontSize = 12.sp)
+                    Text(stringResource(Res.string.signals_111), color = Color(0xFF91B4AD), fontSize = 12.sp)
                 }
             }
-            SignalsPage.BEFORE -> BeforeScreen { page = SignalsPage.HOME }
+            SignalsPage.BEFORE -> BeforeScreen(wide) { page = SignalsPage.HOME }
             SignalsPage.DURING -> Unit
-            SignalsPage.AFTER -> AfterScreen { page = SignalsPage.HOME }
+            SignalsPage.AFTER -> AfterScreen(wide) { page = SignalsPage.HOME }
             SignalsPage.SETTINGS -> SignalSettingsScreen(controls)
         }
+    }
+    }
+}
+
+@Composable
+internal fun <T> SignalOptionRows(options: List<T>, wide: Boolean, content: @Composable (T, Modifier) -> Unit) {
+    if (wide) {
+        options.chunked(2).forEach { pair ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                pair.forEach { option -> content(option, Modifier.weight(1f)) }
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
+    } else {
+        options.forEach { option -> content(option, Modifier.fillMaxWidth()) }
     }
 }
 

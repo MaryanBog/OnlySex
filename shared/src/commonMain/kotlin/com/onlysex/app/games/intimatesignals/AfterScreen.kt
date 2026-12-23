@@ -1,5 +1,9 @@
 package com.onlysex.app.games.intimatesignals
 
+import onlysex.shared.generated.resources.*
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.StringResource
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -11,52 +15,55 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private data class ReflectionQuestion(val title: String, val options: List<String>)
+private data class ReflectionQuestion(val title: StringResource, val options: List<StringResource>)
+private data class SharedReflection(val choices: List<StringResource>, val custom: String)
 private val reflectionQuestions = listOf(
-    ReflectionQuestion("How do you feel now?", listOf("Happy", "Connected", "Relaxed", "Excited", "Thoughtful", "Uncomfortable")),
-    ReflectionQuestion("What did you enjoy most?", listOf("Affection", "Communication", "Attention", "Trust", "Playfulness", "Feeling understood")),
-    ReflectionQuestion("What would you like next time?", listOf("More affection", "More communication", "More time", "More variety", "More spontaneity", "Something different", "Nothing to change"))
+    ReflectionQuestion(Res.string.signals_065, listOf(Res.string.signals_066, Res.string.signals_067, Res.string.signals_004, Res.string.signals_068, Res.string.signals_069, Res.string.signals_070)),
+    ReflectionQuestion(Res.string.signals_071, listOf(Res.string.signals_011, Res.string.signals_072, Res.string.signals_073, Res.string.signals_074, Res.string.signals_075, Res.string.signals_076)),
+    ReflectionQuestion(Res.string.signals_077, listOf(Res.string.signals_078, Res.string.signals_079, Res.string.signals_080, Res.string.signals_081, Res.string.signals_082, Res.string.signals_083, Res.string.signals_084))
 )
 private val AfterAccent = Color(0xFF5EEAD4)
 private val AfterLight = Color(0xFFE7F7F3)
 private val AfterMuted = Color(0xFFA8BDB8)
 
 @Composable
-internal fun AfterScreen(onFinish: () -> Unit) {
+internal fun AfterScreen(wide: Boolean, onFinish: () -> Unit) {
+    var started by remember { mutableStateOf(false) }
     var step by remember { mutableStateOf(0) }
     var handover by remember { mutableStateOf(false) }
-    var choices by remember { mutableStateOf(emptySet<String>()) }
+    var choices by remember { mutableStateOf(emptySet<StringResource>()) }
     var custom by remember { mutableStateOf("") }
-    var share by remember { mutableStateOf(false) }
-    var answers by remember { mutableStateOf(emptyMap<Int, List<String>>()) }
+
+    var answers by remember { mutableStateOf(emptyMap<Int, SharedReflection>()) }
 
     fun advance(skip: Boolean) {
-        if (!skip && share) {
-            val selected = choices.toList() + listOfNotNull(custom.trim().takeIf { it.isNotEmpty() })
-            if (selected.isNotEmpty()) answers = answers + (step to selected)
+        if (!skip) {
+            if (choices.isNotEmpty() || custom.isNotBlank()) answers = answers + (step to SharedReflection(choices.toList(), custom.trim()))
         }
         choices = emptySet()
         custom = ""
-        share = false
         step++
         if (step == 3 || step == 6) handover = true
     }
 
-    Column(Modifier.widthIn(max = 480.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("AFTER", color = AfterAccent, fontWeight = FontWeight.Bold)
-        if (handover) {
-            Text(if (step == 3) "Pass the phone to Player 2" else "Review together", color = AfterLight, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-            Text(if (step == 3) "Private answers have been cleared. Let your partner answer independently." else "Only answers explicitly marked for sharing will appear.", color = AfterMuted)
-            Button(onClick = { handover = false }, modifier = Modifier.fillMaxWidth()) {
-                Text(if (step == 3) "I'm ready" else "Show shared answers")
+    Column(Modifier.widthIn(max = if (wide) 760.dp else 480.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(Res.string.signals_085), color = AfterAccent, fontWeight = FontWeight.Bold)
+        if (!started) {
+            Text(stringResource(Res.string.signals_intro_title), color = AfterAccent, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(Res.string.signals_087), color = AfterMuted)
+            Button(onClick = { started = true }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = AfterAccent, contentColor = Color(0xFF101719))) { Text(stringResource(Res.string.signals_034)) }
+        } else if (handover) {
+            Text(if (step == 3) stringResource(Res.string.signals_025) else stringResource(Res.string.signals_026), color = AfterLight, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text(if (step == 3) stringResource(Res.string.signals_086) else stringResource(Res.string.signals_028), color = AfterMuted)
+            Button(onClick = { handover = false }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = AfterAccent, contentColor = Color(0xFF101719))) {
+                Text(if (step == 3) stringResource(Res.string.signals_029) else stringResource(Res.string.signals_030))
             }
         } else if (step < 6) {
             val q = reflectionQuestions[step % 3]
-            Text("Player ${step / 3 + 1} · ${step % 3 + 1}/3", color = AfterMuted)
-            LinearProgressIndicator(progress = { (step % 3 + 1) / 3f }, modifier = Modifier.fillMaxWidth(), color = AfterAccent)
-            Text(q.title, color = AfterLight, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-            Text("There is no right or wrong answer. Choose what applies to you.", color = AfterMuted)
-            q.options.forEach { option ->
+            Text(stringResource(Res.string.signals_001, step / 3 + 1, step % 3 + 1), color = AfterMuted)
+            LinearProgressIndicator(progress = { (step % 3 + 1) / 3f }, modifier = Modifier.fillMaxWidth(), color = AfterAccent, trackColor = AfterAccent.copy(alpha = 0.2f))
+            Text(stringResource(q.title), color = AfterLight, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            SignalOptionRows(q.options, wide) { option, optionModifier ->
                 val selected = option in choices
                 Surface(onClick = {
                     choices = when {
@@ -66,9 +73,9 @@ internal fun AfterScreen(onFinish: () -> Unit) {
                         else -> choices + option
                     }
                     if (step % 3 == 2 && option == q.options.last() && !selected) custom = ""
-                }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), color = if (selected) Color(0xFF24675B) else Color(0xFF292331)) {
+                }, modifier = optionModifier, shape = RoundedCornerShape(14.dp), color = if (selected) Color(0xFF24675B) else Color(0xFF292331)) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(option, color = AfterLight, modifier = Modifier.weight(1f))
+                        Text(stringResource(option), color = AfterLight, modifier = Modifier.weight(1f))
                         if (selected) SignalIcon(SignalGlyph.CHECK, AfterAccent, Modifier.size(22.dp))
                     }
                 }
@@ -76,42 +83,28 @@ internal fun AfterScreen(onFinish: () -> Unit) {
             OutlinedTextField(value = custom, onValueChange = {
                 custom = it.take(300)
                 if (step % 3 == 2 && custom.isNotBlank()) choices = choices - q.options.last()
-            }, label = { Text("Your own answer (optional)") }, modifier = Modifier.fillMaxWidth(), maxLines = 3)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = share, onCheckedChange = { share = it }, colors = CheckboxDefaults.colors(checkedColor = AfterAccent, checkmarkColor = Color(0xFF101719), uncheckedColor = Color(0xFFA8BDB8)))
-                Text("Share these answers with my partner", color = AfterLight)
-            }
-            Text("Unshared answers are discarded. You do not have to discuss anything you prefer to keep private.", color = AfterMuted, fontSize = 13.sp)
-            Button(onClick = { advance(false) }, enabled = choices.isNotEmpty() || custom.isNotBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp), colors = ButtonDefaults.buttonColors(containerColor = AfterAccent, contentColor = Color(0xFF101719))) { Text("Continue") }
-            TextButton(onClick = { advance(true) }, modifier = Modifier.fillMaxWidth()) { Text("Skip question", color = AfterAccent) }
+            }, label = { Text(stringResource(Res.string.signals_088)) }, modifier = Modifier.fillMaxWidth(), maxLines = 3, colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = AfterAccent, focusedLabelColor = AfterAccent, cursorColor = AfterAccent))
+            Button(onClick = { advance(false) }, enabled = choices.isNotEmpty() || custom.isNotBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp), colors = ButtonDefaults.buttonColors(containerColor = AfterAccent, contentColor = Color(0xFF101719))) { Text(stringResource(Res.string.signals_034)) }
+            TextButton(onClick = { advance(true) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(Res.string.signals_035), color = AfterAccent) }
         } else {
-            Text("Your moment together", color = AfterLight, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-            val discomfort = (answers[0].orEmpty() + answers[3].orEmpty()).contains("Uncomfortable")
-            if (discomfort) {
-                Surface(color = Color(0xFF42343A), shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-                    Text("A partner shared discomfort. Give them space and listen if they wish to talk. There is no obligation to continue or explain.", color = AfterLight, modifier = Modifier.padding(16.dp))
-                }
+            Text(stringResource(Res.string.signals_090), color = AfterLight, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            val discomfort = (answers[0]?.choices.orEmpty() + answers[3]?.choices.orEmpty()).contains(Res.string.signals_070)
+            SignalSummaryCards(wide, AfterAccent, listOf(Res.string.signals_summary_mood, Res.string.signals_summary_enjoyed, Res.string.signals_summary_next), listOf(SignalGlyph.SUN, SignalGlyph.HEART, SignalGlyph.TALK), false) { player, index ->
+                val answer = answers[player * 3 + index]
+                answer?.choices.orEmpty().map { stringResource(it) } + listOfNotNull(answer?.custom?.takeIf { it.isNotBlank() })
             }
-            if (answers.isEmpty()) Text("No answers were shared. You can finish without discussing anything.", color = AfterMuted)
-            for (player in 0..1) {
-                val shared = (0..2).mapNotNull { index -> answers[player * 3 + index]?.let { reflectionQuestions[index].title to it } }
-                if (shared.isNotEmpty()) {
-                    Text("Player ${player + 1}", color = AfterAccent, fontWeight = FontWeight.Bold)
-                    shared.forEach { (question, values) ->
-                        Text(question, color = AfterMuted, fontSize = 13.sp)
-                        Text(values.joinToString(" · "), color = AfterLight)
-                    }
-                }
-            }
-            if (answers.isNotEmpty() && !discomfort) Text("If you both wish, share what you appreciated and listen to each other's wishes for next time.", color = AfterLight)
-            Text("Your answers will not be saved.", color = AfterMuted, fontSize = 13.sp)
+            SignalSummaryAdvice(AfterAccent, when {
+                discomfort -> Res.string.signals_091
+                answers.isEmpty() -> Res.string.signals_092
+                else -> Res.string.signals_093
+            })
+            SignalSummaryPrivacy(AfterAccent)
             Button(onClick = {
                 answers = emptyMap()
                 choices = emptySet()
                 custom = ""
-                share = false
                 onFinish()
-            }, modifier = Modifier.fillMaxWidth()) { Text("Finish") }
+            }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = AfterAccent, contentColor = Color(0xFF101719))) { Text(stringResource(Res.string.signals_043)) }
         }
     }
 }

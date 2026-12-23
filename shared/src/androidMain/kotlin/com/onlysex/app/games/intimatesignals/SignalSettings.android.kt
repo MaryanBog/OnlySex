@@ -8,11 +8,12 @@ import android.view.HapticFeedbackConstants
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import java.util.Locale
+import com.onlysex.app.core.localization.LocalAppLanguage
 
 @Composable internal actual fun rememberSignalControls(): SignalControls {
     val context = LocalContext.current.applicationContext
     val view = LocalView.current
+    val language = LocalAppLanguage.current.code
     val prefs = remember(context) { context.getSharedPreferences("intimate_signals_settings", Context.MODE_PRIVATE) }
     var engine by remember { mutableStateOf<TextToSpeech?>(null) }
     val controls = remember(prefs, view) {
@@ -21,13 +22,13 @@ import java.util.Locale
             { message -> engine?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "signal") },
             { view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS) }, { engine?.stop() })
     }
-    DisposableEffect(context, controls) {
+    DisposableEffect(context, controls, language) {
         var disposed = false
         val tts = TextToSpeech(context) { status ->
             view.post {
                 if (!disposed && status == TextToSpeech.SUCCESS) {
                     val current = engine
-                    val offline = current?.voices?.firstOrNull { it.locale.language == Locale.ENGLISH.language && !it.isNetworkConnectionRequired && "notInstalled" !in it.features }
+                    val offline = current?.voices?.firstOrNull { it.locale.language == language && !it.isNetworkConnectionRequired && "notInstalled" !in it.features }
                     controls.voiceReady = offline != null && current?.setVoice(offline) == TextToSpeech.SUCCESS
                 }
             }

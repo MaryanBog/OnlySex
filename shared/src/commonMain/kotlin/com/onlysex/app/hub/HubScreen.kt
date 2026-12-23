@@ -135,8 +135,8 @@ fun HubScreen(
                     )
 
                     TableArtCard(
-                        title = "Intimate Signals",
-                        subtitle = "Connect. Communicate. Understand.",
+                        title = stringResource(Res.string.signals_title),
+                        subtitle = stringResource(Res.string.signals_106),
                         buttonText = stringResource(Res.string.hub_open),
                         imageRes = Res.drawable.card_edging_duel,
                         borderColor = Color(0xFF5EEAD4),
@@ -173,8 +173,8 @@ fun HubScreen(
                 }
 
                 TableArtCard(
-                    title = "Intimate Signals",
-                    subtitle = "Connect. Communicate. Understand.",
+                    title = stringResource(Res.string.signals_title),
+                    subtitle = stringResource(Res.string.signals_106),
                     buttonText = stringResource(Res.string.hub_open),
                     imageRes = Res.drawable.card_edging_duel,
                     borderColor = Color(0xFF5EEAD4),
