@@ -25,3 +25,5 @@ photo_*.jpg
 *.aab
 androidApp/release/
 build/.onlysex-tools/
+
+/screens/

@@ -25,7 +25,7 @@ android {
         applicationId = "com.onlysex.app"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 6
+        versionCode = 9
         versionName = "2.1"
     }
     packaging {
@@ -35,7 +35,12 @@ android {
     }
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
         }
     }
     compileOptions {
