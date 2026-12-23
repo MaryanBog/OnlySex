@@ -42,7 +42,7 @@ fun HubScreen(
     onLanguageChange: (AppLanguage) -> Unit,
     onOpenGame: () -> Unit,
     onOpenSecretDesires: () -> Unit,
-    onOpenEdgingDuel: () -> Unit
+    onOpenIntimateSignals: () -> Unit
 ) {
     BoxWithConstraints(
         modifier = Modifier
@@ -135,12 +135,12 @@ fun HubScreen(
                     )
 
                     TableArtCard(
-                        title = "Edging Duel",
-                        subtitle = stringResource(Res.string.duel_subtitle),
+                        title = "Intimate Signals",
+                        subtitle = "Connect. Communicate. Understand.",
                         buttonText = stringResource(Res.string.hub_open),
                         imageRes = Res.drawable.card_edging_duel,
-                        borderColor = Color(0xFFF59E0B),
-                        onClick = onOpenEdgingDuel,
+                        borderColor = Color(0xFF5EEAD4),
+                        onClick = onOpenIntimateSignals,
                         modifier = Modifier.weight(1f).height(cardHeight)
                     )
                 }
@@ -173,12 +173,12 @@ fun HubScreen(
                 }
 
                 TableArtCard(
-                    title = "Edging Duel",
-                    subtitle = stringResource(Res.string.duel_subtitle),
+                    title = "Intimate Signals",
+                    subtitle = "Connect. Communicate. Understand.",
                     buttonText = stringResource(Res.string.hub_open),
                     imageRes = Res.drawable.card_edging_duel,
-                    borderColor = Color(0xFFF59E0B),
-                    onClick = onOpenEdgingDuel,
+                    borderColor = Color(0xFF5EEAD4),
+                    onClick = onOpenIntimateSignals,
                     modifier = Modifier.widthIn(max = 184.dp).fillMaxWidth().height(cardHeight)
                 )
             }

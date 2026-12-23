@@ -1,10 +1,7 @@
 package com.onlysex.app.navigation
 
 import androidx.compose.runtime.*
-import com.onlysex.app.games.edgingduel.engine.DuelPlayerInfo
-import com.onlysex.app.games.edgingduel.model.DuelSettings
-import com.onlysex.app.games.edgingduel.ui.DuelGameScreen
-import com.onlysex.app.games.edgingduel.ui.DuelSetupScreen
+import com.onlysex.app.games.intimatesignals.IntimateSignalsScreen
 import com.onlysex.app.core.localization.AppLanguage
 import com.onlysex.app.core.localization.LocalAppLanguage
 import com.onlysex.app.core.localization.LocalAppLocale
@@ -36,8 +33,7 @@ private enum class AppScreen {
     GAME,
     GAME_OVER,
     DESIRES,
-    EDGING_DUEL,
-    EDGING_DUEL_GAME
+    INTIMATE_SIGNALS
 }
 
 @Composable
@@ -57,8 +53,6 @@ fun AppNavigation() {
     var players by remember { mutableStateOf<List<Player>>(emptyList()) }
     var selectedToyIds by remember { mutableStateOf<Set<String>>(emptySet()) }
     var selectedIntensityLevel by remember { mutableStateOf(1) }
-    var duelSettings by remember { mutableStateOf(DuelSettings()) }
-    var duelPlayers by remember { mutableStateOf<List<DuelPlayerInfo>>(emptyList()) }
 
     CompositionLocalProvider(LocalAppLanguage provides selectedLanguage) {
         when (currentScreen) {
@@ -68,7 +62,7 @@ fun AppNavigation() {
                     onLanguageChange = { language -> customAppLocale = language.code },
                     onOpenGame = { currentScreen = AppScreen.WELCOME },
                     onOpenSecretDesires = { currentScreen = AppScreen.DESIRES },
-                    onOpenEdgingDuel = { currentScreen = AppScreen.EDGING_DUEL }
+                    onOpenIntimateSignals = { currentScreen = AppScreen.INTIMATE_SIGNALS }
                 )
             }
 
@@ -180,24 +174,8 @@ fun AppNavigation() {
                 )
             }
 
-            AppScreen.EDGING_DUEL -> DuelSetupScreen(
-                onStartGame = { settings, playersList ->
-                    duelSettings = settings
-                    duelPlayers = playersList
-                    currentScreen = AppScreen.EDGING_DUEL_GAME
-                },
+            AppScreen.INTIMATE_SIGNALS -> IntimateSignalsScreen(
                 onBackToHub = { currentScreen = AppScreen.HUB }
-            )
-
-            AppScreen.EDGING_DUEL_GAME -> DuelGameScreen(
-                settings = duelSettings,
-                players = duelPlayers,
-                onBackToSetup = { currentScreen = AppScreen.EDGING_DUEL },
-                onExitAndClear = {
-                    duelSettings = DuelSettings()
-                    duelPlayers = emptyList()
-                    currentScreen = AppScreen.HUB
-                }
             )
 
             AppScreen.DESIRES -> {
